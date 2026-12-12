@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FUJIHENG 产品与 SEO 管理后台</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --white: #ffffff;
+      --ink: #111111;
+      --muted: #6e6e73;
+      --border: #e5e5ea;
+      --blue: #0070d5;
+      --blue-hover: #005bb0;
+      --green: #16a34a;
+      --red: #dc2626;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      height: 60px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: 0.04em; }
+    .brand img { height: 32px; mix-blend-mode: multiply; }
+    .brand span.tag { font-size: 12px; font-weight: 600; color: var(--blue); background: #eff6ff; padding: 3px 10px; border-radius: 99px; letter-spacing: 0; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--white); color: var(--ink);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; transition: all 0.15s;
+    }
+    .btn:hover { background: #f2f2f5; }
+    .btn-primary { background: var(--ink); color: var(--white); border-color: var(--ink); }
+    .btn-primary:hover { opacity: 0.88; background: var(--ink); }
+    .btn-blue { background: var(--blue); color: var(--white); border-color: var(--blue); }
+    .btn-blue:hover { background: var(--blue-hover); }
+    .btn-danger { color: var(--red); border-color: #fecaca; background: #fff; }
+    .btn-danger:hover { background: #fef2f2; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .workspace { flex: 1; display: flex; overflow: hidden; }
+    .sidebar {
+      width: 340px;
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .side-top { padding: 14px; border-bottom: 1px solid var(--border); }
+    .search-input {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 13px; outline: none; margin-bottom: 10px;
+    }
+    .search-input:focus { border-color: var(--blue); }
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cat-tab {
+      font-size: 11px; padding: 4px 9px; border-radius: 99px; border: 1px solid var(--border);
+      background: var(--white); color: var(--muted); cursor: pointer; font-weight: 500;
+    }
+    .cat-tab.active { background: var(--ink); color: var(--white); border-color: var(--ink); }
+    .prod-list { flex: 1; overflow-y: auto; padding: 8px; }
+    .prod-item {
+      display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 8px;
+      cursor: pointer; border: 1px solid transparent; margin-bottom: 4px; transition: all 0.12s;
+    }
+    .prod-item:hover { background: var(--bg); }
+    .prod-item.active { background: #eff6ff; border-color: #bfdbfe; }
+    .prod-thumb {
+      width: 48px; height: 48px; border-radius: 6px; background: #f8f9fa; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+    }
+    .prod-thumb img { max-width: 90%; max-height: 90%; object-fit: contain; mix-blend-mode: multiply; }
+    .prod-meta { min-width: 0; flex: 1; }
+    .prod-sku { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prod-cat { font-size: 11px; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 6px; }
+    .dot-edited { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
+
+    .editor { flex: 1; overflow-y: auto; padding: 28px 36px 80px; }
+    .editor-inner { max-width: 920px; margin: 0 auto; }
+    .editor-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+    .editor-head h1 { font-size: 24px; font-weight: 700; }
+    .editor-head .path-label { font-size: 12px; color: var(--muted); font-family: Consolas, monospace; margin-top: 4px; }
+
+    .card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px 24px; margin-bottom: 18px;
+    }
+    .card h2 { font-size: 15px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+    .card h2 small { font-size: 12px; font-weight: 400; color: var(--muted); }
+
+    .img-grid { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: center; }
+    .img-preview-box {
+      height: 200px; background: #f8f9fa; border: 1px solid var(--border); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 12px;
+    }
+    .img-preview-box img { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+    .drop-zone {
+      border: 2px dashed #cbd5e1; border-radius: 10px; padding: 26px 20px; text-align: center;
+      cursor: pointer; transition: all 0.15s; background: #fafbfc;
+    }
+    .drop-zone:hover, .drop-zone.drag { border-color: var(--blue); background: #eff6ff; }
+    .drop-zone p { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .drop-zone span { font-size: 12px; color: var(--muted); }
+    .img-tools { display: flex; gap: 10px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+    .img-url-tag { font-size: 11px; color: var(--muted); font-family: Consolas, monospace; }
+
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .field label span.hint { font-weight: 400; color: var(--muted); font-size: 12px; }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 13.5px; font-family: inherit; outline: none; background: var(--white);
+    }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--blue); }
+    .field textarea { resize: vertical; min-height: 76px; }
+
+    .spec-table { width: 100%; border-collapse: collapse; }
+    .spec-table td { padding: 5px 6px 5px 0; }
+    .spec-table input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; }
+    .spec-del { background: transparent; border: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 0 6px; }
+    .spec-del:hover { color: var(--red); }
+
+    .save-bar {
+      position: fixed; bottom: 0; left: 340px; right: 0;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border); padding: 14px 36px;
+      display: flex; align-items: center; justify-content: space-between; z-index: 20;
+    }
+    .status-text { font-size: 13px; color: var(--muted); }
+
+    .toast {
+      position: fixed; top: 74px; right: 24px; background: var(--ink); color: var(--white);
+      padding: 12px 18px; border-radius: 8px; font-size: 13px; font-weight: 500;
+      opacity: 0; transform: translateY(-8px); pointer-events: none; transition: all 0.2s; z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none;
+      align-items: center; justify-content: center; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--white); border-radius: 12px; width: 520px; max-width: 92vw;
+      padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    .modal h3 { font-size: 18px; margin-bottom: 16px; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="/assets/images/fsh-logo.jpg" alt="FSH">
+      <span>FUJIHENG 产品管理后台</span>
+      <span class="tag" id="totalBadge">加载中...</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="btnNewProd">+ 新增产品</button>
+      <button class="btn btn-blue" id="btnRebuildAll">⚡ 一键编译全站</button>
+      <a class="btn" href="http://localhost:8850/products/" target="_blank">打开前台产品页 ↗</a>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="side-top">
+        <input type="search" class="search-input" id="searchBox" placeholder="搜索型号、标题或关键词...">
+        <div class="cat-tabs" id="catTabs">
+          <button class="cat-tab active" data-cat="all">全部</button>
+          <button class="cat-tab" data-cat="engines">发动机</button>
+          <button class="cat-tab" data-cat="generators">发电机</button>
+          <button class="cat-tab" data-cat="water-pumps">水泵</button>
+          <button class="cat-tab" data-cat="construction-machinery">工程</button>
+          <button class="cat-tab" data-cat="agricultural-machinery">农机</button>
+          <button class="cat-tab" data-cat="garden-machinery">园林</button>
+        </div>
+      </div>
+      <div class="prod-list" id="prodList"></div>
+    </aside>
+
+    <main class="editor">
+      <div class="editor-inner" id="editorPanel" style="display:none;">
+        <div class="editor-head">
+          <div>
+            <h1 id="edSkuHeading">FSH160</h1>
+            <div class="path-label" id="edPathLabel">/products/engines/fsh160</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-danger" id="btnDeleteProd" type="button">🗑️ 删除此产品</button>
+            <a class="btn" id="btnPreviewPage" href="#" target="_blank">预览该产品页 ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>产品主图 <small>支持 JPG / PNG / WEBP，建议白底高清图</small></h2>
+          <div class="img-grid">
+            <div class="img-preview-box">
+              <img id="edImgPreview" src="" alt="Preview">
+            </div>
+            <div>
+              <div class="drop-zone" id="dropZone">
+                <p>点击选择图片，或将产品图拖拽到此处上传</p>
+                <span>上传后自动保存至 src/assets/images/products/ 并实时预览</span>
+                <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" style="display:none;">
+              </div>
+              <div class="img-tools">
+                <button class="btn btn-danger" id="btnResetImg" type="button">恢复默认图</button>
+                <span class="img-url-tag" id="edImgPath"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>SEO 标题、关键词与描述 <small>自动写入页面 Meta、JSON-LD 与站内搜索</small></h2>
+          <div class="field">
+            <label>SEO 页面标题 (Title) <span class="hint" id="titleLen">0 字符（建议 50–65）</span></label>
+            <input type="text" id="edTitle" placeholder="例如：FSH160 163cc 5.5HP Honda GX160 Replacement | FUJIHENG">
+          </div>
+          <div class="field">
+            <label>页面主标题 (H1)</label>
+            <input type="text" id="edH1" placeholder="例如：FSH160">
+          </div>
+          <div class="field">
+            <label>SEO 关键词 (Keywords) <span class="hint">多个关键词用英文逗号分隔</span></label>
+            <input type="text" id="edKeywords" placeholder="例如：FSH160, 163cc gasoline engine, Honda GX160 replacement, OEM engine China">
+          </div>
+          <div class="field">
+            <label>SEO 描述 (Meta Description) <span class="hint" id="descLen">0 字符（建议 120–160）</span></label>
+            <textarea id="edDesc" placeholder="简洁描述核心参数、适配场景与 OEM 供货优势..."></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>技术参数表 (Technical Specifications) <button class="btn" id="btnAddSpec" type="button">+ 添加参数行</button></h2>
+          <table class="spec-table">
+            <tbody id="specBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="save-bar" id="saveBar" style="display:none;">
+    <div class="status-text" id="statusText">就绪 · 修改后点击右侧按钮保存并生效</div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn" id="btnSaveOnly">仅保存草稿</button>
+      <button class="btn btn-primary" id="btnSaveRebuild">💾 保存并立即编译生效</button>
+    </div>
+  </div>
+
+  <!-- Add New Product Modal -->
+  <div class="modal-bg" id="newModal">
+    <div class="modal">
+      <h3>新增产品型号</h3>
+      <div class="field">
+        <label>所属分类</label>
+        <select id="newCat">
+          <option value="engines">发动机 (Engines)</option>
+          <option value="generators">发电机 (Generators)</option>
+          <option value="water-pumps">水泵 (Water Pumps)</option>
+          <option value="construction-machinery">工程机械 (Construction)</option>
+          <option value="agricultural-machinery">农业机械 (Agricultural)</option>
+          <option value="garden-machinery">园林与清洗机 (Garden)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>产品型号 / SKU *</label>
+        <input type="text" id="newSku" placeholder="例如：FSH460E">
+      </div>
+      <div class="field">
+        <label>SEO 页面标题 *</label>
+        <input type="text" id="newTitle" placeholder="例如：FSH460E 459cc 18HP Electric Start Gasoline Engine | FUJIHENG">
+      </div>
+      <div class="field">
+        <label>SEO 关键词</label>
+        <input type="text" id="newKw" placeholder="例如：FSH460E, 18HP gasoline engine, GX460 replacement">
+      </div>
+      <div class="field">
+        <label>产品简介 (Meta Description)</label>
+        <textarea id="newDesc" placeholder="简要说明功率、排量、应用场景与装箱优势..."></textarea>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" id="btnCancelNew">取消</button>
+        <button class="btn btn-primary" id="btnCreateProd">创建并进入编辑</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let allProducts = [];
+    let activeCat = 'all';
+    let current = null;
+    let uploadedCustomImg = '';
+
+    const CAT_CN = {
+      'engines': '发动机', 'generators': '发电机', 'water-pumps': '水泵',
+      'construction-machinery': '工程机械', 'agricultural-machinery': '农机', 'garden-machinery': '园林清洗'
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    async function loadProducts(selectPath = null) {
+      const res = await fetch('/api/products');
+      allProducts = await res.json();
+      document.getElementById('totalBadge').textContent = `共 ${allProducts.length} 款产品`;
+      renderList();
+      if (selectPath) {
+        const found = allProducts.find(p => p.path === selectPath);
+        if (found) selectProduct(found);
+      } else if (!current && allProducts.length) {
+        selectProduct(allProducts[0]);
+      }
+    }
+
+    function renderList() {
+      const q = document.getElementById('searchBox').value.trim().toLowerCase();
+      const filtered = allProducts.filter(p => {
+        if (activeCat !== 'all' && p.cat !== activeCat) return false;
+        if (!q) return true;
+        return (`${p.sku} ${p.title} ${p.keywords || ''} ${p.description || ''}`).toLowerCase().includes(q);
+      });
+      const list = document.getElementById('prodList');
+      list.innerHTML = filtered.map(p => `
+        <div class="prod-item ${current && current.path === p.path ? 'active' : ''}" data-path="${p.path}">
+          <div class="prod-thumb"><img src="${p.image}?t=${Date.now()}" alt=""></div>
+          <div class="prod-meta">
+            <div class="prod-sku">${p.sku}</div>
+            <div class="prod-cat">
+              <span>${CAT_CN[p.cat] || p.cat}</span>
+              ${p.hasOverride ? '<span class="dot-edited" title="已自定义"></span>' : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+      list.querySelectorAll('.prod-item').forEach(el => {
+        el.addEventListener('click', () => {
+          const item = allProducts.find(x => x.path === el.dataset.path);
+          if (item) selectProduct(item);
+        });
+      });
+    }
+
+    function selectProduct(p) {
+      current = p;
+      uploadedCustomImg = p.customImage || '';
+      document.getElementById('editorPanel').style.display = 'block';
+      document.getElementById('saveBar').style.display = 'flex';
+      document.getElementById('edSkuHeading').textContent = p.sku;
+      document.getElementById('edPathLabel').textContent = p.path;
+      document.getElementById('btnPreviewPage').href = `http://localhost:8850${p.path}`;
+      document.getElementById('edImgPreview').src = `${p.image}?t=${Date.now()}`;
+      document.getElementById('edImgPath').textContent = p.image;
+      document.getElementById('edTitle').value = p.title || '';
+      document.getElementById('edH1').value = p.h1 || p.sku;
+      document.getElementById('edKeywords').value = p.keywords || '';
+      document.getElementById('edDesc').value = p.description || '';
+      updateCounters();
+      renderSpecs(p.specs || []);
+      renderList();
+      document.getElementById('statusText').textContent = `正在编辑：${p.sku}`;
+    }
+
+    function updateCounters() {
+      document.getElementById('titleLen').textContent = `${document.getElementById('edTitle').value.length} 字符（建议 50–65）`;
+      document.getElementById('descLen').textContent = `${document.getElementById('edDesc').value.length} 字符（建议 120–160）`;
+    }
+
+    function renderSpecs(specs) {
+      const tbody = document.getElementById('specBody');
+      tbody.innerHTML = specs.map((s, idx) => `
+        <tr>
+          <td style="width:38%;"><input type="text" class="sp-name" value="${(s.name || '').replace(/"/g, '&quot;')}" placeholder="参数名称"></td>
+          <td><input type="text" class="sp-val" value="${(s.value || '').replace(/"/g, '&quot;')}" placeholder="参数值"></td>
+          <td style="width:36px;text-align:center;"><button class="spec-del" type="button" title="删除">×</button></td>
+        </tr>
+      `).join('');
+      tbody.querySelectorAll('.spec-del').forEach(btn => {
+        btn.addEventListener('click', () => btn.closest('tr').remove());
+      });
+    }
+
+    function collectSpecs() {
+      const rows = [];
+      document.querySelectorAll('#specBody tr').forEach(tr => {
+        const name = tr.querySelector('.sp-name').value.trim();
+        const value = tr.querySelector('.sp-val').value.trim();
+        if (name || value) rows.push({ '@type': 'PropertyValue', name, value });
+      });
+      return rows;
+    }
+
+    async function handleFileUpload(file) {
+      if (!file || !current) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        document.getElementById('statusText').textContent = '正在上传图片...';
+        const res = await fetch('/api/upload-image', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sku: current.sku, filename: file.name, dataUrl: reader.result })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          uploadedCustomImg = data.imageUrl;
+          document.getElementById('edImgPreview').src = `${data.imageUrl}?t=${Date.now()}`;
+          document.getElementById('edImgPath').textContent = data.imageUrl;
+          showToast('图片上传成功！请点击“保存并立即编译生效”');
+          document.getElementById('statusText').textContent = '新图片已上传，等待保存';
+        } else {
+          showToast('上传失败：' + (data.error || '未知错误'));
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveProduct(rebuild) {
+      if (!current) return;
+      const btn = rebuild ? document.getElementById('btnSaveRebuild') : document.getElementById('btnSaveOnly');
+      btn.disabled = true;
+      document.getElementById('statusText').textContent = rebuild ? '正在保存并编译全站（约 4 秒）...' : '正在保存...';
+      try {
+        const payload = {
+          path: current.path,
+          title: document.getElementById('edTitle').value.trim(),
+          h1: document.getElementById('edH1').value.trim(),
+          keywords: document.getElementById('edKeywords').value.trim(),
+          description: document.getElementById('edDesc').value.trim(),
+          customImage: uploadedCustomImg,
+          specs: collectSpecs(),
+          rebuild
+        };
+        const res = await fetch('/api/product/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showToast(rebuild ? '✅ 已保存并完成全站编译，前台页面已实时更新！' : '✅ 草稿已保存');
+          await loadProducts(current.path);
+          document.getElementById('statusText').textContent = rebuild ? '已同步至前台 399 页，可点击右上角预览' : '已保存草稿（尚未编译）';
+        } else {
+          showToast('保存失败：' + (data.error || ''));
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // Event wiring
+    document.getElementById('searchBox').addEventListener('input', renderList);
+    document.getElementById('catTabs').querySelectorAll('.cat-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
+        renderList();
+      });
+    });
+    document.getElementById('edTitle').addEventListener('input', updateCounters);
+    document.getElementById('edDesc').addEventListener('input', updateCounters);
+    document.getElementById('btnAddSpec').addEventListener('click', () => {
+      const tbody = document.getElementById('specBody');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td style="width:38%;"><input type="text" class="sp-name" placeholder="参数名称"></td><td><input type="text" class="sp-val" placeholder="参数值"></td><td style="width:36px;text-align:center;"><button class="spec-del" type="button">×</button></td>`;
+      tr.querySelector('.spec-del').addEventListener('click', () => tr.remove());
+      tbody.appendChild(tr);
+    });
+
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    dropZone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => handleFileUpload(e.target.files[0]));
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault(); dropZone.classList.remove('drag');
+      handleFileUpload(e.dataTransfer.files[0]);
+    });
+    document.getElementById('btnResetImg').addEventListener('click', () => {
+      uploadedCustomImg = '';
+      document.getElementById('edImgPreview').src = current.defaultImage;
+      document.getElementById('edImgPath').textContent = current.defaultImage + ' (默认图)';
+      showToast('已恢复默认图，请点击保存生效');
+    });
+
+    document.getElementById('btnSaveOnly').addEventListener('click', () => saveProduct(false));
+    document.getElementById('btnSaveRebuild').addEventListener('click', () => saveProduct(true));
+    document.getElementById('btnDeleteProd').addEventListener('click', async () => {
+      if (!current) return;
+      if (!confirm(`确定要删除产品「${current.sku}」吗？删除后将从列表和前台网站移除。`)) return;
+      const btn = document.getElementById('btnDeleteProd');
+      btn.disabled = true;
+      document.getElementById('statusText').textContent = `正在删除 ${current.sku} 并重新编译全站...`;
+      try {
+        const res = await fetch('/api/product/delete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ path: current.path, rebuild: true })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showToast(`✅ 已删除 ${current.sku} 并完成全站更新`);
+          current = null;
+          await loadProducts();
+        } else {
+          showToast('删除失败：' + (data.error || ''));
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    document.getElementById('btnRebuildAll').addEventListener('click', async () => {
+      const btn = document.getElementById('btnRebuildAll');
+      btn.disabled = true; btn.textContent = '编译中...';
+      try {
+        const res = await fetch('/api/rebuild', { method: 'POST' });
+        const data = await res.json();
+        showToast(data.ok ? '✅ 全站编译完成！' : '编译失败');
+      } finally {
+        btn.disabled = false; btn.textContent = '⚡ 一键编译全站';
+      }
+    });
+
+    // New product modal
+    const modal = document.getElementById('newModal');
+    document.getElementById('btnNewProd').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('btnCancelNew').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('btnCreateProd').addEventListener('click', async () => {
+      const sku = document.getElementById('newSku').value.trim();
+      const title = document.getElementById('newTitle').value.trim();
+      if (!sku || !title) { showToast('请填写型号和标题'); return; }
+      const res = await fetch('/api/product/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          cat: document.getElementById('newCat').value,
+          sku,
+          title,
+          keywords: document.getElementById('newKw').value.trim(),
+          description: document.getElementById('newDesc').value.trim()
+        })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        modal.classList.remove('open');
+        document.getElementById('newSku').value = '';
+        document.getElementById('newTitle').value = '';
+        document.getElementById('newKw').value = '';
+        document.getElementById('newDesc').value = '';
+        showToast(`✅ 已创建 ${sku}，现在可上传图片或编译发布`);
+        await loadProducts(data.path);
+      } else {
+        showToast('创建失败：' + (data.error || ''));
+      }
+    });
+
+    loadProducts();
+  </script>
+</body>
+</html>

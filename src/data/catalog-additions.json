@@ -1,0 +1,1245 @@
+[
+    {
+        "path":  "/products/engines/fsh20-ak",
+        "title":  "FSH20-AK 183cc 4.3HP Kerosene / Gasoline Engine | FUJIHENG",
+        "description":  "Air-cooled 4-stroke side-valve kerosene/gasoline engine (183cc, 4.3 HP max, 450 units/20FT) for agricultural and pump duty.",
+        "h1":  "FSH20-AK",
+        "product":  {
+                        "sku":  "FSH20-AK",
+                        "category":  "Engines",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Engine Type",
+                                                       "value":  "Air-cooled, 4-stroke, single cylinder, side valve"
+                                                   },
+                                                   {
+                                                       "name":  "Bore × Stroke",
+                                                       "value":  "67 × 52 mm"
+                                                   },
+                                                   {
+                                                       "name":  "Displacement",
+                                                       "value":  "183 cc"
+                                                   },
+                                                   {
+                                                       "name":  "Rated Output",
+                                                       "value":  "2.3 kW (3.1 HP) / 3600 rpm"
+                                                   },
+                                                   {
+                                                       "name":  "Max Output",
+                                                       "value":  "3.2 kW (4.3 HP) / 4000 rpm"
+                                                   },
+                                                   {
+                                                       "name":  "Fuel Tank",
+                                                       "value":  "Gasoline 0.17 L + Kerosene 3.4 L"
+                                                   },
+                                                   {
+                                                       "name":  "Packing Size",
+                                                       "value":  "380 × 370 × 425 mm"
+                                                   },
+                                                   {
+                                                       "name":  "20FT Loading",
+                                                       "value":  "450 Units"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "16 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/generators/fsh12000s",
+        "title":  "FSH12000S 11.5kW V-Twin Silent Diesel Generator | FUJIHENG",
+        "description":  "2V88 V-twin air-cooled silent diesel generator delivering 10.0–11.5 kW at 50/60 Hz for commercial backup.",
+        "h1":  "FSH12000S",
+        "product":  {
+                        "sku":  "FSH12000S",
+                        "category":  "Generators",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Rated Power",
+                                                       "value":  "10.0 / 11.0 kW (50/60 Hz)"
+                                                   },
+                                                   {
+                                                       "name":  "Max Power",
+                                                       "value":  "11.0 / 11.5 kW"
+                                                   },
+                                                   {
+                                                       "name":  "Voltage",
+                                                       "value":  "110/120/220/230/240V · 220/380V"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "2V88 V-Twin Diesel (875 cc)"
+                                                   },
+                                                   {
+                                                       "name":  "Fuel Tank",
+                                                       "value":  "25 L"
+                                                   },
+                                                   {
+                                                       "name":  "Starting System",
+                                                       "value":  "12V Electric Start"
+                                                   },
+                                                   {
+                                                       "name":  "Packing Size",
+                                                       "value":  "950 × 680 × 920 mm"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "300 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/generators/fsh15000s",
+        "title":  "FSH15000S 12.5kW V-Twin Silent Diesel Generator | FUJIHENG",
+        "description":  "2V92 V-twin silent diesel generator (11.0–12.5 kW, 50/60 Hz, single \u0026 three phase).",
+        "h1":  "FSH15000S",
+        "product":  {
+                        "sku":  "FSH15000S",
+                        "category":  "Generators",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Rated Power",
+                                                       "value":  "11.0 / 12.0 kW (50/60 Hz)"
+                                                   },
+                                                   {
+                                                       "name":  "Max Power",
+                                                       "value":  "12.0 / 12.5 kW"
+                                                   },
+                                                   {
+                                                       "name":  "Voltage",
+                                                       "value":  "110/120/220/230/240V · 220/380V"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "2V92 V-Twin Diesel (997 cc)"
+                                                   },
+                                                   {
+                                                       "name":  "Fuel Tank",
+                                                       "value":  "25 L"
+                                                   },
+                                                   {
+                                                       "name":  "Packing Size",
+                                                       "value":  "1110 × 745 × 1050 mm"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "340 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/generators/fsh20000s",
+        "title":  "FSH20000S 18kW V-Twin Silent Diesel Generator | FUJIHENG",
+        "description":  "High-output 2V95 V-twin silent diesel generator delivering 16.0–18.0 kW for industrial and commercial sites.",
+        "h1":  "FSH20000S",
+        "product":  {
+                        "sku":  "FSH20000S",
+                        "category":  "Generators",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Rated Power",
+                                                       "value":  "16.0 / 17.0 kW (50/60 Hz)"
+                                                   },
+                                                   {
+                                                       "name":  "Max Power",
+                                                       "value":  "17.0 / 18.0 kW"
+                                                   },
+                                                   {
+                                                       "name":  "Voltage",
+                                                       "value":  "110/120/220/230/240V · 220/380V"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "2V95 V-Twin Diesel (1247 cc)"
+                                                   },
+                                                   {
+                                                       "name":  "Fuel Tank",
+                                                       "value":  "27 L"
+                                                   },
+                                                   {
+                                                       "name":  "Packing Size",
+                                                       "value":  "1360 × 820 × 1110 mm"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "360 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/generators/fsh6500dew",
+        "title":  "FSH6500D(E)W 180A Diesel Welder \u0026 Generator | FUJIHENG",
+        "description":  "Dual-function 5.0 kW diesel generator and 0–180A DC arc welder powered by FSH188FE engine.",
+        "h1":  "FSH6500D(E)W",
+        "product":  {
+                        "sku":  "FSH6500D(E)W",
+                        "category":  "Generators",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Rated / Max Output",
+                                                       "value":  "4.6/5.0 kW · Max 5.0/5.5 kW"
+                                                   },
+                                                   {
+                                                       "name":  "Welding Current (DC)",
+                                                       "value":  "0 – 180 A (Electrode 1.6–4.0 mm)"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "FSH188FE Air-Cooled Diesel"
+                                                   },
+                                                   {
+                                                       "name":  "Frequency",
+                                                       "value":  "50 / 60 Hz"
+                                                   },
+                                                   {
+                                                       "name":  "Packing Size",
+                                                       "value":  "730 × 495 × 620 mm"
+                                                   },
+                                                   {
+                                                       "name":  "20GP Loading",
+                                                       "value":  "96 Open / 72 Silent"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "125 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/generators/fsh7500dew",
+        "title":  "FSH7500D(E)W 200A Diesel Welder \u0026 Generator | FUJIHENG",
+        "description":  "Heavy-duty 6.5 kW diesel generator and 0–200A DC welder powered by FSH192FE diesel engine.",
+        "h1":  "FSH7500D(E)W",
+        "product":  {
+                        "sku":  "FSH7500D(E)W",
+                        "category":  "Generators",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Rated / Max Output",
+                                                       "value":  "6.0/6.5 kW · Max 6.5/7.0 kW"
+                                                   },
+                                                   {
+                                                       "name":  "Welding Current (DC)",
+                                                       "value":  "0 – 200 A (Electrode 1.6–4.0 mm)"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "FSH192FE Air-Cooled Diesel"
+                                                   },
+                                                   {
+                                                       "name":  "Frequency",
+                                                       "value":  "50 / 60 Hz"
+                                                   },
+                                                   {
+                                                       "name":  "Packing Size",
+                                                       "value":  "730 × 495 × 620 mm"
+                                                   },
+                                                   {
+                                                       "name":  "20GP Loading",
+                                                       "value":  "96 Open / 72 Silent"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "135 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/water-pumps/fshptg210",
+        "title":  "FSHPTG210 2-Inch EY20 Gasoline Water Pump | FUJIHENG",
+        "description":  "2-inch self-priming centrifugal water pump (46m total head, 36 m³/h) powered by FSH20-A engine (330 units/20FT).",
+        "h1":  "FSHPTG210",
+        "product":  {
+                        "sku":  "FSHPTG210",
+                        "category":  "Water Pumps",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Suction × Delivery",
+                                                       "value":  "50 × 50 mm (2\" × 2\")"
+                                                   },
+                                                   {
+                                                       "name":  "Total Head / Suction",
+                                                       "value":  "46 m / 8 m"
+                                                   },
+                                                   {
+                                                       "name":  "Max Flow Volume",
+                                                       "value":  "36 m³/h"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "FSH20-A (5.0 HP)"
+                                                   },
+                                                   {
+                                                       "name":  "Mechanical Seal",
+                                                       "value":  "Ceramic Carbon"
+                                                   },
+                                                   {
+                                                       "name":  "20FT Container",
+                                                       "value":  "330 Units"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "26 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/water-pumps/fshptg310",
+        "title":  "FSHPTG310 3-Inch EY20 Gasoline Water Pump | FUJIHENG",
+        "description":  "3-inch self-priming centrifugal water pump (32m total head, 60 m³/h) powered by FSH20-A engine (330 units/20FT).",
+        "h1":  "FSHPTG310",
+        "product":  {
+                        "sku":  "FSHPTG310",
+                        "category":  "Water Pumps",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Suction × Delivery",
+                                                       "value":  "80 × 80 mm (3\" × 3\")"
+                                                   },
+                                                   {
+                                                       "name":  "Total Head / Suction",
+                                                       "value":  "32 m / 8 m"
+                                                   },
+                                                   {
+                                                       "name":  "Max Flow Volume",
+                                                       "value":  "60 m³/h"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "FSH20-A (5.0 HP)"
+                                                   },
+                                                   {
+                                                       "name":  "20FT Container",
+                                                       "value":  "330 Units"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "28 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/water-pumps/fshwp20d",
+        "title":  "FSHWP20D 2-Inch Diesel Water Pump | FUJIHENG",
+        "description":  "2-inch 173F air-cooled diesel self-priming water pump (46m head, 36 m³/h, 220 units/20FT).",
+        "h1":  "FSHWP20D",
+        "product":  {
+                        "sku":  "FSHWP20D",
+                        "category":  "Water Pumps",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Suction × Delivery",
+                                                       "value":  "50 × 50 mm (2\" × 2\")"
+                                                   },
+                                                   {
+                                                       "name":  "Total Head / Suction",
+                                                       "value":  "46 m / 8 m"
+                                                   },
+                                                   {
+                                                       "name":  "Max Flow Volume",
+                                                       "value":  "36 m³/h"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "173F Diesel"
+                                                   },
+                                                   {
+                                                       "name":  "20FT Container",
+                                                       "value":  "220 Units"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "35 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/water-pumps/fshwp30d",
+        "title":  "FSHWP30D 3-Inch Diesel Water Pump | FUJIHENG",
+        "description":  "3-inch 178F diesel irrigation water pump (32m head, 60 m³/h, 176 units/20FT).",
+        "h1":  "FSHWP30D",
+        "product":  {
+                        "sku":  "FSHWP30D",
+                        "category":  "Water Pumps",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Suction × Delivery",
+                                                       "value":  "80 × 80 mm (3\" × 3\")"
+                                                   },
+                                                   {
+                                                       "name":  "Total Head / Suction",
+                                                       "value":  "32 m / 8 m"
+                                                   },
+                                                   {
+                                                       "name":  "Max Flow Volume",
+                                                       "value":  "60 m³/h"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "178F Diesel"
+                                                   },
+                                                   {
+                                                       "name":  "20FT Container",
+                                                       "value":  "176 Units"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "52 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/water-pumps/fshwp40d",
+        "title":  "FSHWP40D 4-Inch Diesel Water Pump | FUJIHENG",
+        "description":  "4-inch 186F diesel heavy-flow water pump (28m head, 80 m³/h, 128 units/20FT).",
+        "h1":  "FSHWP40D",
+        "product":  {
+                        "sku":  "FSHWP40D",
+                        "category":  "Water Pumps",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Suction × Delivery",
+                                                       "value":  "100 × 100 mm (4\" × 4\")"
+                                                   },
+                                                   {
+                                                       "name":  "Total Head / Suction",
+                                                       "value":  "28 m / 8 m"
+                                                   },
+                                                   {
+                                                       "name":  "Max Flow Volume",
+                                                       "value":  "80 m³/h"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "186F Diesel (10 HP)"
+                                                   },
+                                                   {
+                                                       "name":  "20FT Container",
+                                                       "value":  "128 Units"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "69 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/water-pumps/fshwp60d",
+        "title":  "FSHWP60D 6-Inch Diesel Water Pump | FUJIHENG",
+        "description":  "6-inch 192F diesel high-volume drainage pump (160 m³/h, 26m head, 105 units/20FT).",
+        "h1":  "FSHWP60D",
+        "product":  {
+                        "sku":  "FSHWP60D",
+                        "category":  "Water Pumps",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Suction × Delivery",
+                                                       "value":  "150 × 150 mm (6\" × 6\")"
+                                                   },
+                                                   {
+                                                       "name":  "Total Head / Suction",
+                                                       "value":  "26 m / 8 m"
+                                                   },
+                                                   {
+                                                       "name":  "Max Flow Volume",
+                                                       "value":  "160 m³/h"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "192F Diesel"
+                                                   },
+                                                   {
+                                                       "name":  "20FT Container",
+                                                       "value":  "105 Units"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "100 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/water-pumps/wp20i",
+        "title":  "WP20I 2-Inch Cast Iron High-Pressure Water Pump (80m Head) | FUJIHENG",
+        "description":  "Cast iron high-pressure booster water pump delivering 80m max lift head with FSH210 gasoline or FSH178F diesel engine.",
+        "h1":  "WP20I",
+        "product":  {
+                        "sku":  "WP20I",
+                        "category":  "Water Pumps",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Pump Type",
+                                                       "value":  "Cast Iron High-Pressure Pump"
+                                                   },
+                                                   {
+                                                       "name":  "Port Size",
+                                                       "value":  "50 × 50 mm (2\" × 2\")"
+                                                   },
+                                                   {
+                                                       "name":  "Max Lift Head",
+                                                       "value":  "80 m"
+                                                   },
+                                                   {
+                                                       "name":  "Max Flow",
+                                                       "value":  "30 m³/h"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Options",
+                                                       "value":  "FSH210 7HP Gas / FSH178F 7HP Diesel"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "31 kg (Gas) / 53 kg (Diesel)"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/water-pumps/wp30i",
+        "title":  "WP30I 3-Inch Cast Iron High-Pressure Water Pump (105m Head) | FUJIHENG",
+        "description":  "Ultra-high-head 105m cast iron water pump for mountain irrigation and firefighting (FSH390 13HP Gas / FSH186F 10HP Diesel).",
+        "h1":  "WP30I",
+        "product":  {
+                        "sku":  "WP30I",
+                        "category":  "Water Pumps",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Pump Type",
+                                                       "value":  "Cast Iron High-Pressure Pump"
+                                                   },
+                                                   {
+                                                       "name":  "Port Size",
+                                                       "value":  "80 × 80 mm (3\" × 3\")"
+                                                   },
+                                                   {
+                                                       "name":  "Max Lift Head",
+                                                       "value":  "105 m"
+                                                   },
+                                                   {
+                                                       "name":  "Max Flow",
+                                                       "value":  "42 m³/h"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Options",
+                                                       "value":  "FSH390 13HP Gas / FSH186F 10HP Diesel"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "55 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/water-pumps/wp40i-2",
+        "title":  "WP40I-2 4-Inch Cast Iron High-Pressure Water Pump (75m Head) | FUJIHENG",
+        "description":  "4-inch high-pressure cast iron pump delivering 110 m³/h flow and 75m lift head.",
+        "h1":  "WP40I-2",
+        "product":  {
+                        "sku":  "WP40I-2",
+                        "category":  "Water Pumps",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Pump Type",
+                                                       "value":  "Cast Iron High-Pressure Pump"
+                                                   },
+                                                   {
+                                                       "name":  "Port Size",
+                                                       "value":  "100 × 100 mm (4\" × 4\")"
+                                                   },
+                                                   {
+                                                       "name":  "Max Lift Head",
+                                                       "value":  "75 m"
+                                                   },
+                                                   {
+                                                       "name":  "Max Flow",
+                                                       "value":  "110 m³/h"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Options",
+                                                       "value":  "FSH420 15HP Gas / FSH192F 13HP Diesel"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "58 kg (Gas) / 68 kg (Diesel)"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/construction-machinery/fshc-60",
+        "title":  "FSHC-60 60kg Vibratory Plate Compactor | FUJIHENG",
+        "description":  "Compact 60kg forward vibratory plate compactor (10 kN impact force, GX160/EY20 engine, 108 units/20FT).",
+        "h1":  "FSHC-60",
+        "product":  {
+                        "sku":  "FSHC-60",
+                        "category":  "Construction Machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Plate Size",
+                                                       "value":  "510 × 350 mm"
+                                                   },
+                                                   {
+                                                       "name":  "Impact Force",
+                                                       "value":  "10 kN"
+                                                   },
+                                                   {
+                                                       "name":  "Frequency",
+                                                       "value":  "5,600 rpm"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "GX160 / EY20"
+                                                   },
+                                                   {
+                                                       "name":  "20FT Container",
+                                                       "value":  "108 Units"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "60 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/construction-machinery/fshc-90",
+        "title":  "FSHC-90 85kg Vibratory Plate Compactor | FUJIHENG",
+        "description":  "Rental-grade 85kg vibratory plate compactor (13 kN force, 550×420 mm plate, 108 units/20FT).",
+        "h1":  "FSHC-90",
+        "product":  {
+                        "sku":  "FSHC-90",
+                        "category":  "Construction Machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Plate Size",
+                                                       "value":  "550 × 420 mm"
+                                                   },
+                                                   {
+                                                       "name":  "Impact Force",
+                                                       "value":  "13 kN"
+                                                   },
+                                                   {
+                                                       "name":  "Frequency",
+                                                       "value":  "5,600 rpm"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "GX160 / EY20"
+                                                   },
+                                                   {
+                                                       "name":  "20FT Container",
+                                                       "value":  "108 Units"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "85 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/construction-machinery/fshc-100",
+        "title":  "FSHC-100 97kg Vibratory Plate Compactor | FUJIHENG",
+        "description":  "Heavy forward plate compactor (20 kN impact force, 610×460 mm plate, 108 units/20FT).",
+        "h1":  "FSHC-100",
+        "product":  {
+                        "sku":  "FSHC-100",
+                        "category":  "Construction Machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Plate Size",
+                                                       "value":  "610 × 460 mm"
+                                                   },
+                                                   {
+                                                       "name":  "Impact Force",
+                                                       "value":  "20 kN"
+                                                   },
+                                                   {
+                                                       "name":  "Frequency",
+                                                       "value":  "5,600 rpm"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "GX160 / EY20"
+                                                   },
+                                                   {
+                                                       "name":  "20FT Container",
+                                                       "value":  "108 Units"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "97 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/construction-machinery/rm80",
+        "title":  "RM80 88kg Tamping Rammer | FUJIHENG",
+        "description":  "88kg trench \u0026 soil tamping rammer (1,000 kg impact force, 450–650 blows/min) powered by GX160 / EY20 / EH12.",
+        "h1":  "RM80",
+        "product":  {
+                        "sku":  "RM80",
+                        "category":  "Construction Machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Operating Weight",
+                                                       "value":  "88 kg"
+                                                   },
+                                                   {
+                                                       "name":  "Impact Force",
+                                                       "value":  "1,000 kg"
+                                                   },
+                                                   {
+                                                       "name":  "Jump Stroke",
+                                                       "value":  "40 – 65 mm"
+                                                   },
+                                                   {
+                                                       "name":  "Ramming Frequency",
+                                                       "value":  "450 – 650 times/min"
+                                                   },
+                                                   {
+                                                       "name":  "Plate Size",
+                                                       "value":  "300 × 310 mm"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Options",
+                                                       "value":  "GX160 / EY20 / EH12 / GXR120"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/construction-machinery/fshs60",
+        "title":  "FSHS60 580mm Concrete Power Trowel | FUJIHENG",
+        "description":  "Compact 580mm edging concrete power trowel (4 blades, 65kg) powered by EY20 or GX200.",
+        "h1":  "FSHS60",
+        "product":  {
+                        "sku":  "FSHS60",
+                        "category":  "Construction Machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Trowel Diameter",
+                                                       "value":  "580 mm (4 Blades)"
+                                                   },
+                                                   {
+                                                       "name":  "Driving Speed",
+                                                       "value":  "60 – 100 rpm"
+                                                   },
+                                                   {
+                                                       "name":  "Blade Dimension",
+                                                       "value":  "265 × 150 mm"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "EY20 5.0HP / GX200 6.5HP"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "65 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/construction-machinery/fshs100",
+        "title":  "FSHS100 1000mm Concrete Power Trowel | FUJIHENG",
+        "description":  "1,000mm commercial walk-behind concrete power trowel (4 blades, 80kg) for slab finishing.",
+        "h1":  "FSHS100",
+        "product":  {
+                        "sku":  "FSHS100",
+                        "category":  "Construction Machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Trowel Diameter",
+                                                       "value":  "1,000 mm (4 Blades)"
+                                                   },
+                                                   {
+                                                       "name":  "Driving Speed",
+                                                       "value":  "50 – 130 rpm"
+                                                   },
+                                                   {
+                                                       "name":  "Blade Dimension",
+                                                       "value":  "350 × 150 mm"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "EY20 5.0HP / GX200 6.5HP"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "80 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/construction-machinery/fshct400",
+        "title":  "FSHCT400 17cm Depth Concrete Road Cutter | FUJIHENG",
+        "description":  "130kg walk-behind concrete \u0026 asphalt saw (12\"–16\" blade, 17cm cutting depth, 35L water tank, 36 units/20FT).",
+        "h1":  "FSHCT400",
+        "product":  {
+                        "sku":  "FSHCT400",
+                        "category":  "Construction Machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Engine Options",
+                                                       "value":  "Petrol FSH390 (13HP) / Diesel FSH186F (10HP)"
+                                                   },
+                                                   {
+                                                       "name":  "Max Cutting Depth",
+                                                       "value":  "17 cm"
+                                                   },
+                                                   {
+                                                       "name":  "Blade Size",
+                                                       "value":  "30–40 cm (12\"–16\")"
+                                                   },
+                                                   {
+                                                       "name":  "Water Tank",
+                                                       "value":  "35 L"
+                                                   },
+                                                   {
+                                                       "name":  "Operating Weight",
+                                                       "value":  "130 kg"
+                                                   },
+                                                   {
+                                                       "name":  "20FT Container",
+                                                       "value":  "36 Units"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/construction-machinery/fshct500",
+        "title":  "FSHCT500 18cm Depth Concrete Road Cutter | FUJIHENG",
+        "description":  "145kg heavy-duty road concrete cutter (16\"–18\" blade, 18cm cutting depth, 35L water tank, 36 units/20FT).",
+        "h1":  "FSHCT500",
+        "product":  {
+                        "sku":  "FSHCT500",
+                        "category":  "Construction Machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Engine Options",
+                                                       "value":  "Petrol FSH390 (13HP) / Diesel FSH186F (10HP)"
+                                                   },
+                                                   {
+                                                       "name":  "Max Cutting Depth",
+                                                       "value":  "18 cm"
+                                                   },
+                                                   {
+                                                       "name":  "Blade Size",
+                                                       "value":  "45–50 cm (16\"–18\")"
+                                                   },
+                                                   {
+                                                       "name":  "Water Tank",
+                                                       "value":  "35 L"
+                                                   },
+                                                   {
+                                                       "name":  "Operating Weight",
+                                                       "value":  "145 kg"
+                                                   },
+                                                   {
+                                                       "name":  "20FT Container",
+                                                       "value":  "36 Units"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/construction-machinery/fshv-series",
+        "title":  "FSHV28–FSHV60 Concrete Vibrator \u0026 Flexible Shaft | FUJIHENG",
+        "description":  "Gasoline concrete vibrator drive units (FSH20-A / FSH160) with 28mm–60mm poker heads (Japan, Malaysia, Dynapac couplings).",
+        "h1":  "FSHV28 – FSHV60 Concrete Vibrator",
+        "product":  {
+                        "sku":  "FSHV-SERIES",
+                        "category":  "Construction Machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Poker Head Sizes",
+                                                       "value":  "28 / 32 / 38 / 45 / 50 / 60 mm"
+                                                   },
+                                                   {
+                                                       "name":  "Vibration Frequency",
+                                                       "value":  "9,800 – 12,000 / min"
+                                                   },
+                                                   {
+                                                       "name":  "Flexible Shaft Length",
+                                                       "value":  "6 m"
+                                                   },
+                                                   {
+                                                       "name":  "Coupling Types",
+                                                       "value":  "Pin Type / Butterfly / Dynapac / Japan / Malaysia"
+                                                   },
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "FSH20-A / FSH160"
+                                                   },
+                                                   {
+                                                       "name":  "Drive Unit Weight",
+                                                       "value":  "22 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/garden-machinery/fshs22a",
+        "title":  "FSHS22A Mobile High-Pressure Power Sprayer | FUJIHENG",
+        "description":  "Portable trolley power sprayer (10–40 bar, 13–22 L/min) powered by FSH20-A / FSH160 / FSH173F.",
+        "h1":  "FSHS22A",
+        "product":  {
+                        "sku":  "FSHS22A",
+                        "category":  "Garden Machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Engine Options",
+                                                       "value":  "FSH20-A / FSH160 / FSH173F (5.0–5.5 HP)"
+                                                   },
+                                                   {
+                                                       "name":  "Working Pressure",
+                                                       "value":  "10 – 40 bar"
+                                                   },
+                                                   {
+                                                       "name":  "Suction Volume",
+                                                       "value":  "13 – 22 L/min"
+                                                   },
+                                                   {
+                                                       "name":  "Speed",
+                                                       "value":  "800 – 1,200 rpm"
+                                                   },
+                                                   {
+                                                       "name":  "Packing Size",
+                                                       "value":  "690 × 522 × 545 mm"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "28 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/garden-machinery/fshs30a-d",
+        "title":  "FSHS30A-D Heavy-Duty Power Sprayer (30–40 L/min) | FUJIHENG",
+        "description":  "Commercial agricultural \u0026 orchard power sprayer delivering 30–40 L/min at 20–35 bar.",
+        "h1":  "FSHS30A-D",
+        "product":  {
+                        "sku":  "FSHS30A-D",
+                        "category":  "Garden Machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Engine Options",
+                                                       "value":  "FSH20-A / FSH160 / FSH173F (5.0–5.5 HP)"
+                                                   },
+                                                   {
+                                                       "name":  "Working Pressure",
+                                                       "value":  "20 – 35 bar"
+                                                   },
+                                                   {
+                                                       "name":  "Suction Volume",
+                                                       "value":  "30 – 40 L/min"
+                                                   },
+                                                   {
+                                                       "name":  "Packing Size",
+                                                       "value":  "690 × 522 × 545 mm"
+                                                   },
+                                                   {
+                                                       "name":  "Net Weight",
+                                                       "value":  "40 kg"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/agricultural-machinery/wg4-0-100fc-zc",
+        "title":  "WG4.0-100FC-ZC 5HP Diesel Gear Power Tiller | FUJIHENG",
+        "description":  "FSH173F 5HP diesel gear-driven power tiller (100cm tilling width, 280 units/40HQ).",
+        "h1":  "WG4.0-100FC-ZC",
+        "product":  {
+                        "sku":  "WG4.0-100FC-ZC",
+                        "category":  "Agricultural Machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "FSH173F (5 HP Diesel)"
+                                                   },
+                                                   {
+                                                       "name":  "Drive Type",
+                                                       "value":  "Full Gear (1, 0, 2, -1)"
+                                                   },
+                                                   {
+                                                       "name":  "Tilling Width / Depth",
+                                                       "value":  "100 cm / ≥10 cm"
+                                                   },
+                                                   {
+                                                       "name":  "Blades",
+                                                       "value":  "24 pcs Dryland Blades"
+                                                   },
+                                                   {
+                                                       "name":  "Net / Gross Weight",
+                                                       "value":  "105 / 115 kg"
+                                                   },
+                                                   {
+                                                       "name":  "40HQ Loading",
+                                                       "value":  "280 Sets"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/agricultural-machinery/wg4-5-105fc-zc",
+        "title":  "WG4.5-105FC-ZC 6HP Diesel Gear Power Tiller | FUJIHENG",
+        "description":  "FSH178F 6HP diesel gear-driven rotary tiller (105cm width, 40 blades, 144 units/40HQ).",
+        "h1":  "WG4.5-105FC-ZC",
+        "product":  {
+                        "sku":  "WG4.5-105FC-ZC",
+                        "category":  "Agricultural Machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "FSH178F (6 HP Diesel)"
+                                                   },
+                                                   {
+                                                       "name":  "Drive Type",
+                                                       "value":  "Full Gear (1, 0, 2, -1)"
+                                                   },
+                                                   {
+                                                       "name":  "Tilling Width / Depth",
+                                                       "value":  "105 cm / ≥10 cm"
+                                                   },
+                                                   {
+                                                       "name":  "Blades",
+                                                       "value":  "40 pcs Dryland Blades"
+                                                   },
+                                                   {
+                                                       "name":  "Net / Gross Weight",
+                                                       "value":  "140 / 145 kg"
+                                                   },
+                                                   {
+                                                       "name":  "40HQ Loading",
+                                                       "value":  "144 Sets"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "path":  "/products/agricultural-machinery/wg6-5-135fc-zc",
+        "title":  "WG6.5-135FC-ZC 10HP Diesel Gear Power Tiller | FUJIHENG",
+        "description":  "Heavy-duty FSH186FA 10HP diesel rotary power tiller (135cm width, 40 blades, 5.00-12 tires, 144 units/40HQ).",
+        "h1":  "WG6.5-135FC-ZC",
+        "product":  {
+                        "sku":  "WG6.5-135FC-ZC",
+                        "category":  "Agricultural Machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "name":  "Engine Model",
+                                                       "value":  "FSH186FA (10 HP Diesel)"
+                                                   },
+                                                   {
+                                                       "name":  "Drive Type",
+                                                       "value":  "Full Gear (1, 0, 2, -1)"
+                                                   },
+                                                   {
+                                                       "name":  "Tilling Width / Depth",
+                                                       "value":  "135 cm / ≥10 cm"
+                                                   },
+                                                   {
+                                                       "name":  "Blades",
+                                                       "value":  "40 pcs Dryland Blades"
+                                                   },
+                                                   {
+                                                       "name":  "Net / Gross Weight",
+                                                       "value":  "170 / 175 kg"
+                                                   },
+                                                   {
+                                                       "name":  "40HQ Loading",
+                                                       "value":  "144 Sets"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "ok":  true,
+        "path":  "/products/agricultural-machinery/wg7-5-135fc-zc",
+        "title":  "WG7.5-135FC-ZC 13HP Diesel Power Tiller 135cm | 6.00-12 | Fujiheng",
+        "h1":  "WG7.5-135FC-ZC",
+        "description":  "Fujiheng WG7.5-135FC-ZC 13HP FSH192F heavy-duty diesel gear power tiller with 135cm width, 40 dryland blades, 6.00-12 tires, 144 pcs/40HQ. Request OEM quote.",
+        "product":  {
+                        "sku":  "WG7.5-135FC-ZC",
+                        "category":  "agricultural-machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Engine Model",
+                                                       "value":  "FSH192F (13HP Diesel)"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Starting Mode",
+                                                       "value":  "Manual starter, Recoil"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Transmission Box",
+                                                       "value":  "Aluminium alloy + die cast iron"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Drive Type",
+                                                       "value":  "Gear"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Clutch Type (Optional)",
+                                                       "value":  "Forward clutch"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Bumper",
+                                                       "value":  "Common type with stand"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Handrail",
+                                                       "value":  "Common type"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Direction Adjust",
+                                                       "value":  "Up/Down"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Shifting",
+                                                       "value":  "1, 0, 2, -1"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Blade",
+                                                       "value":  "4pcs 5 groups dryland blade, total 40pcs"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Wheel",
+                                                       "value":  "6.00-12"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Tilling Width",
+                                                       "value":  "135 cm"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Tilling Depth",
+                                                       "value":  "\u003e=10 cm"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Efficiency per Hour",
+                                                       "value":  "\u003e=0.04 hm2/(h·m)"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Blade Revolutions",
+                                                       "value":  "Fast 145 r/min; Slow 83 r/min; R 63 r/min"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Packing Method",
+                                                       "value":  "Iron frame inside + carton outside (1 pc/ctn)"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Net / Gross Weight",
+                                                       "value":  "125 kg / 130 kg"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Packing Dimensions",
+                                                       "value":  "1005 x 560 x 845 mm"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "40HQ Loading Qty",
+                                                       "value":  "144 pcs"
+                                                   }
+                                               ]
+                    }
+    },
+    {
+        "ok":  true,
+        "path":  "/products/construction-machinery/fshc-90t",
+        "title":  "FSHC-90T 85kg Asphalt Plate Compactor 13kN | Water Tank | Fujiheng",
+        "h1":  "FSHC-90T",
+        "description":  "Fujiheng FSHC-90T is an 85kg vibratory plate compactor with water tank (13kN force, 550x420mm plate, GX160/EY20, 108 pcs/20GP) for asphalt \u0026 paving.",
+        "product":  {
+                        "sku":  "FSHC-90T",
+                        "category":  "construction-machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Plate Size (L x W)",
+                                                       "value":  "550 x 420 mm"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Max Travelling Speed",
+                                                       "value":  "15–20 m/min"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Gradeability",
+                                                       "value":  "20%"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Frequency",
+                                                       "value":  "5600 rpm"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Impact Force",
+                                                       "value":  "13 kN"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Engine Model",
+                                                       "value":  "GX160 / EY20"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Starting System",
+                                                       "value":  "Recoil starter"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Packing Size (L x W x H)",
+                                                       "value":  "600 x 470 x 730 mm"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Net Weight",
+                                                       "value":  "85 kg"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "20GP Container Loading",
+                                                       "value":  "108 pcs"
+                                                   }
+                                               ]
+                    }
+    }
+]

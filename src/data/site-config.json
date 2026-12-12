@@ -1,0 +1,30 @@
+{
+  "brand": "FSH FUJIHENG",
+  "legalName": "Yancheng Fujiheng Power Machinery Co., Ltd.",
+  "chineseName": "盐城富士恒动力机械有限公司",
+  "slogan": "EXPERT AT POWER",
+  "domain": "https://fujihengpower.com",
+  "email": "Noahsun@fujihengpower.com",
+  "salesEmail": "sales@fujihengpower.com",
+  "phoneE164": "0086-18662020695",
+  "officePhone": "+86-515-8868-0085",
+  "whatsapp": "8618662020695",
+  "wechat": "0086-18662020695",
+  "address": {
+    "street": "Teyong Industrial Park, Sheyang County",
+    "city": "Yancheng",
+    "region": "Jiangsu",
+    "country": "CN"
+  },
+  "analytics": {
+    "ga4Id": "G-H6MDWS88HX",
+    "clarityId": "REPLACE_WITH_CLARITY_ID"
+  },
+  "social": {
+    "linkedin": "https://www.linkedin.com/company/fujihengpower",
+    "youtube": "https://www.youtube.com/@fujihengpower",
+    "facebook": "https://www.facebook.com/fujihengpower",
+    "instagram": "https://www.instagram.com/fujihengpower",
+    "tiktok": "https://www.tiktok.com/@fujihengpower"
+  }
+}

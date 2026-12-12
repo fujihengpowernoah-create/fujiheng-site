@@ -1,0 +1,10 @@
+# Windows / Editor junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+*.tmp
+*.bak
+.vscode/
+
+# Keep dist/ committed so Cloudflare Pages deploys directly without needing PowerShell on Linux CI!
