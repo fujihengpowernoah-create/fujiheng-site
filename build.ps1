@@ -368,7 +368,7 @@ function Render-Layout($L, [string]$canonicalPath, [string]$title, [string]$desc
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261213b">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261213c">
   <script type="application/ld+json">$orgSchema</script>
   $extraLdTag
 $analyticsHead
@@ -603,6 +603,7 @@ foreach ($L in $LANGS) {
   <section class="hero-carousel hero-poster-mode" aria-label="Featured Flagship Launches">
     <!-- Slide 1: 重型冲击夯 RM80 (16:9 Poster Banner) -->
     <div class="hero-slide slide-poster active">
+      <div class="poster-ambient" style="background-image:url('/assets/images/scene-rammer.webp')"></div>
       <img src="/assets/images/scene-rammer.webp" alt="FUJIHENG RM80 Heavy-Duty Tamping Rammer with 4.0 HP Robin Engine">
       <div class="poster-vignette"></div>
       <div class="sr-only"><h2>$($L.hero.s1T)</h2><p>$($L.hero.s1D)</p></div>
@@ -614,6 +615,7 @@ foreach ($L in $LANGS) {
 
     <!-- Slide 2: 工业静音柴油发电机 (16:9 Poster Banner) -->
     <div class="hero-slide slide-poster">
+      <div class="poster-ambient" style="background-image:url('/assets/images/scene-generator.webp')"></div>
       <img src="/assets/images/scene-generator.webp" alt="FUJIHENG Critical Standby Industrial Silent Diesel Generator Set">
       <div class="poster-vignette"></div>
       <div class="sr-only"><h2>$($L.hero.s2T)</h2><p>$($L.hero.s2D)</p></div>
@@ -625,6 +627,7 @@ foreach ($L in $LANGS) {
 
     <!-- Slide 3: 柴油高压消防灌溉水泵 (16:9 Poster Banner) -->
     <div class="hero-slide slide-poster">
+      <div class="poster-ambient" style="background-image:url('/assets/images/scene-pump.webp')"></div>
       <img src="/assets/images/scene-pump.webp" alt="FUJIHENG High-Pressure Diesel Water Pump for Firefighting and Irrigation">
       <div class="poster-vignette"></div>
       <div class="sr-only"><h2>$($L.hero.s3T)</h2><p>$($L.hero.s3D)</p></div>
@@ -636,6 +639,7 @@ foreach ($L in $LANGS) {
 
     <!-- Slide 4: 农业微耕机 / 手扶拖拉机 (16:9 Poster Banner) -->
     <div class="hero-slide slide-poster">
+      <div class="poster-ambient" style="background-image:url('/assets/images/scene-tiller.webp')"></div>
       <img src="/assets/images/scene-tiller.webp" alt="FUJIHENG Compact Walking Tractor and Diesel Power Tiller for Farmland Cultivation">
       <div class="poster-vignette"></div>
       <div class="sr-only"><h2>$($L.hero.s4T)</h2><p>$($L.hero.s4D)</p></div>

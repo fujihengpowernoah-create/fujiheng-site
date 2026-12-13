@@ -1709,21 +1709,37 @@ button, input, select, textarea { font-family: inherit; }
 /* ==================== 4. 16:9 POSTER HERO CAROUSEL MODE ==================== */
 .hero-carousel.hero-poster-mode {
   width: 100%;
-  max-width: min(100%, calc((100vh - var(--nav-h)) * 16 / 9));
-  margin: 0 auto;
-  height: auto;
-  min-height: 0;
-  max-height: none;
-  aspect-ratio: 16 / 9;
+  max-width: none;
+  margin: 0;
+  height: clamp(460px, 36vw, 620px);
+  min-height: 460px;
+  max-height: 620px;
+  aspect-ratio: auto;
   background: #0d1624;
 }
 
+.poster-ambient {
+  position: absolute;
+  inset: -28px;
+  background-size: cover;
+  background-position: center center;
+  filter: blur(28px) brightness(0.62) saturate(1.15);
+  z-index: 0;
+  pointer-events: none;
+}
+
 .hero-slide.slide-poster img {
-  width: 100%;
+  position: relative;
+  z-index: 1;
+  width: auto;
+  max-width: 100%;
   height: 100%;
+  margin: 0 auto;
   object-fit: contain;
   object-position: center center;
   transform: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
 }
 
 .hero-slide.slide-poster.active img {
@@ -2333,21 +2349,37 @@ button, input, select, textarea { font-family: inherit; }
 /* ==================== 4. 16:9 POSTER HERO CAROUSEL MODE ==================== */
 .hero-carousel.hero-poster-mode {
   width: 100%;
-  max-width: min(100%, calc((100vh - var(--nav-h)) * 16 / 9));
-  margin: 0 auto;
-  height: auto;
-  min-height: 0;
-  max-height: none;
-  aspect-ratio: 16 / 9;
+  max-width: none;
+  margin: 0;
+  height: clamp(460px, 36vw, 620px);
+  min-height: 460px;
+  max-height: 620px;
+  aspect-ratio: auto;
   background: #0d1624;
 }
 
+.poster-ambient {
+  position: absolute;
+  inset: -28px;
+  background-size: cover;
+  background-position: center center;
+  filter: blur(28px) brightness(0.62) saturate(1.15);
+  z-index: 0;
+  pointer-events: none;
+}
+
 .hero-slide.slide-poster img {
-  width: 100%;
+  position: relative;
+  z-index: 1;
+  width: auto;
+  max-width: 100%;
   height: 100%;
+  margin: 0 auto;
   object-fit: contain;
   object-position: center center;
   transform: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
 }
 
 .hero-slide.slide-poster.active img {
@@ -2683,10 +2715,16 @@ body.mobile-nav-open .mobile-nav-drawer {
   .hero-carousel.hero-poster-mode .hero-slide.slide-poster {
     inset: 0 0 78px 0;
   }
+  .hero-carousel.hero-poster-mode .poster-ambient {
+    display: none;
+  }
   .hero-carousel.hero-poster-mode .hero-slide.slide-poster img {
+    width: 100%;
     object-fit: contain;
     background: #0d1624;
     transform: none;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
   .hero-carousel.hero-poster-mode .poster-vignette {
     display: none;
