@@ -102,7 +102,7 @@ const INDUSTRIES = {
     desc: 'Factory-configured 110/220V 60Hz (Americas) and 230/400V 50Hz (Europe) silent diesel and inverter generator sets with ATS readiness and 100% load-bank certification.'
   },
   irrigation: {
-    img: '/assets/images/ind-irrigation.jpg',
+    img: '/assets/images/ind-irrigation.jpg?v=20261213d',
     alt: 'Fujiheng high-pressure agricultural water pump irrigating farmland',
     kicker: '2" TO 6" · HIGH HEAD',
     title: 'High-Head Agricultural Irrigation & Drainage',
@@ -168,6 +168,8 @@ function initIndustryTabs() {
   const kickerEl = document.getElementById('indKicker');
   const imgEl = document.getElementById('indImg');
   if (!tabs.length || !titleEl) return;
+  // Preload all 4 industry tab images so switching is instantaneous
+  Object.values(INDUSTRIES).forEach(d => { if (d.img) { const im = new Image(); im.src = d.img; } });
   tabs.forEach(t => {
     t.addEventListener('click', () => {
       tabs.forEach(x => x.classList.toggle('active', x === t));

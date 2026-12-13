@@ -569,7 +569,7 @@ $analyticsHead
     </div>
   </aside>
   <div class="toast" id="toast"></div>
-  <script src="/assets/app.js"></script>
+  <script src="/assets/app.js?v=20261213d"></script>
 </body>
 </html>
 "@
