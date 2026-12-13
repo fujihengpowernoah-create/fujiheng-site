@@ -93,36 +93,100 @@ const ENGINE_DB = {
   }
 };
 
-const INDUSTRIES = {
-  standby: {
-    img: '/assets/images/ind-standby.jpg',
-    alt: 'Fujiheng silent diesel generator set for commercial standby power',
-    kicker: 'AMERICAS 60Hz · EUROPE 50Hz',
-    title: 'Commercial & Residential Standby Power',
-    desc: 'Factory-configured 110/220V 60Hz (Americas) and 230/400V 50Hz (Europe) silent diesel and inverter generator sets with ATS readiness and 100% load-bank certification.'
+const INDUSTRIES_I18N = {
+  en: {
+    standby: {
+      img: '/assets/images/ind-standby.jpg',
+      alt: 'Fujiheng silent diesel generator set for commercial standby power',
+      kicker: 'AMERICAS 60Hz · EUROPE 50Hz',
+      title: 'Commercial & Residential Standby Power',
+      desc: 'Factory-configured 110/220V 60Hz (Americas) and 230/400V 50Hz (Europe) silent diesel and inverter generator sets with ATS readiness and 100% load-bank certification.'
+    },
+    irrigation: {
+      img: '/assets/images/ind-irrigation.jpg?v=20261213d',
+      alt: 'Fujiheng high-pressure agricultural water pump irrigating farmland',
+      kicker: '2" TO 6" · HIGH HEAD',
+      title: 'High-Head Agricultural Irrigation & Drainage',
+      desc: 'Self-priming aluminum transfer pumps and high-pressure booster units matched with FSH160–FSH186FA engines for continuous field operation across LatAm and Mediterranean farms.'
+    },
+    construction: {
+      img: '/assets/images/ind-construction.jpg',
+      alt: 'Fujiheng plate compactor and tamping rammer on road construction site',
+      kicker: 'RENTAL-GRADE JOBSITE',
+      title: 'Rental-Grade Road & Concrete Equipment',
+      desc: 'Bidirectional plate compactors, tamping rammers, concrete cutters, and power trowels built with vibration-isolated frames and standardized spare parts.'
+    },
+    oem: {
+      img: '/assets/images/ind-oem.jpg',
+      alt: 'Fujiheng Yancheng OEM assembly factory and container export staging',
+      kicker: 'PRIVATE LABEL · MIXED CONTAINERS',
+      title: 'Private-Label OEM & Container Consolidation',
+      desc: 'Custom canopy colors, laser-etched nameplates, multilingual ES/PT/EN manuals, and mixed-SKU 20GP/40HQ container loading direct from our Yancheng factory.'
+    }
   },
-  irrigation: {
-    img: '/assets/images/ind-irrigation.jpg?v=20261213d',
-    alt: 'Fujiheng high-pressure agricultural water pump irrigating farmland',
-    kicker: '2" TO 6" · HIGH HEAD',
-    title: 'High-Head Agricultural Irrigation & Drainage',
-    desc: 'Self-priming aluminum transfer pumps and high-pressure booster units matched with FSH160–FSH186FA engines for continuous field operation across LatAm and Mediterranean farms.'
+  es: {
+    standby: {
+      img: '/assets/images/ind-standby.jpg',
+      alt: 'Generador diésel silencioso Fujiheng para energía de respaldo comercial',
+      kicker: 'AMÉRICAS 60Hz · EUROPA 50Hz',
+      title: 'Energía de Respaldo Comercial y Residencial',
+      desc: 'Generadores diésel silenciosos e inverter configurados de fábrica en 110/220V 60Hz (Latinoamérica) y 230/400V 50Hz (Europa), listos para ATS y probados al 100% de carga.'
+    },
+    irrigation: {
+      img: '/assets/images/ind-irrigation.jpg?v=20261213d',
+      alt: 'Motobomba agrícola de alta presión Fujiheng en riego de cultivos',
+      kicker: '2" A 6" · ALTA PRESIÓN',
+      title: 'Riego Agrícola de Alta Presión y Drenaje',
+      desc: 'Motobombas autocebantes de aluminio y bombas de alta presión de hierro fundido (hasta 105m) con motores FSH160–FSH186FA para trabajo continuo en fincas y emergencias.'
+    },
+    construction: {
+      img: '/assets/images/ind-construction.jpg',
+      alt: 'Plancha compactadora y apisonadora Fujiheng en obra vial',
+      kicker: 'USO RUDO · ALQUILER DE OBRA',
+      title: 'Equipos de Obra Vial y Concreto',
+      desc: 'Planchas compactadoras, apisonadoras RM80, cortadoras de pavimento y allanadoras diseñadas con chasis antivibración y repuestos estandarizados.'
+    },
+    oem: {
+      img: '/assets/images/ind-oem.jpg',
+      alt: 'Fábrica OEM Fujiheng en Yancheng y consolidación de contenedores',
+      kicker: 'MARCA PRIVADA · CONTENEDORES MIXTOS',
+      title: 'Fabricación OEM y Consolidación de Contenedores',
+      desc: 'Colores personalizados, placas grabadas láser, manuales en español/portugués/inglés y carga mixta 20GP/40HQ directo desde nuestra fábrica en Yancheng.'
+    }
   },
-  construction: {
-    img: '/assets/images/ind-construction.jpg',
-    alt: 'Fujiheng plate compactor and tamping rammer on road construction site',
-    kicker: 'RENTAL-GRADE JOBSITE',
-    title: 'Rental-Grade Road & Concrete Equipment',
-    desc: 'Bidirectional plate compactors, tamping rammers, concrete cutters, and power trowels built with vibration-isolated frames and standardized spare parts.'
-  },
-  oem: {
-    img: '/assets/images/ind-oem.jpg',
-    alt: 'Fujiheng Yancheng OEM assembly factory and container export staging',
-    kicker: 'PRIVATE LABEL · MIXED CONTAINERS',
-    title: 'Private-Label OEM & Container Consolidation',
-    desc: 'Custom canopy colors, laser-etched nameplates, multilingual ES/PT/EN manuals, and mixed-SKU 20GP/40HQ container loading direct from our Yancheng factory.'
+  pt: {
+    standby: {
+      img: '/assets/images/ind-standby.jpg',
+      alt: 'Gerador diesel silencioso Fujiheng para energia standby comercial',
+      kicker: 'AMÉRICAS 60Hz · EUROPA 50Hz',
+      title: 'Energia Standby Comercial e Residencial',
+      desc: 'Grupos geradores diesel silenciosos e inverter configurados de fábrica em 110/220V 60Hz (Brasil/Américas) e 230/400V 50Hz (Europa), prontos para QTA/ATS e testados em 100% de carga.'
+    },
+    irrigation: {
+      img: '/assets/images/ind-irrigation.jpg?v=20261213d',
+      alt: 'Motobomba agrícola de alta pressão Fujiheng em irrigação',
+      kicker: '2" A 6" · ALTA PRESSÃO',
+      title: 'Irrigação Agrícola de Alta Pressão e Drenagem',
+      desc: 'Motobombas autoescorvantes de alumínio e bombas de alta pressão em ferro fundido (até 105m) equipadas com motores FSH160–FSH186FA para operação contínua no campo.'
+    },
+    construction: {
+      img: '/assets/images/ind-construction.jpg',
+      alt: 'Placa vibratória e compactador Fujiheng em obra de pavimentação',
+      kicker: 'OBRA PESADA · LOCADORAS',
+      title: 'Equipamentos para Obras Viárias e Concreto',
+      desc: 'Placas vibratórias, compactadores de percussão RM80, cortadoras de piso e acabadoras construídas com chassis reforçados e reposição padronizada.'
+    },
+    oem: {
+      img: '/assets/images/ind-oem.jpg',
+      alt: 'Fábrica OEM Fujiheng em Yancheng e embarque de contêineres',
+      kicker: 'MARCA PRÓPRIA · CONTÊINERES MISTOS',
+      title: 'Produção OEM e Consolidação de Contêineres',
+      desc: 'Cores sob medida, plaquetas gravadas a laser, manuais em português/espanhol/inglês e carregamento misto 20GP/40HQ direto da nossa fábrica em Yancheng.'
+    }
   }
 };
+const _pageLang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+const INDUSTRIES = INDUSTRIES_I18N[_pageLang] || INDUSTRIES_I18N.en;
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeroCarousel();
