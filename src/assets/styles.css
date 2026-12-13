@@ -1708,18 +1708,22 @@ button, input, select, textarea { font-family: inherit; }
 
 /* ==================== 4. 16:9 POSTER HERO CAROUSEL MODE ==================== */
 .hero-carousel.hero-poster-mode {
-  height: clamp(440px, 56.25vw, calc(100vh - var(--nav-h)));
-  min-height: 440px;
-  max-height: 820px;
+  width: 100%;
+  max-width: min(100%, calc((100vh - var(--nav-h)) * 16 / 9));
+  margin: 0 auto;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 16 / 9;
   background: #0d1624;
 }
 
 .hero-slide.slide-poster img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center center;
-  transform: scale(1.015);
+  transform: none;
 }
 
 .hero-slide.slide-poster.active img {
@@ -2328,18 +2332,22 @@ button, input, select, textarea { font-family: inherit; }
 
 /* ==================== 4. 16:9 POSTER HERO CAROUSEL MODE ==================== */
 .hero-carousel.hero-poster-mode {
-  height: clamp(440px, 56.25vw, calc(100vh - var(--nav-h)));
-  min-height: 440px;
-  max-height: 820px;
+  width: 100%;
+  max-width: min(100%, calc((100vh - var(--nav-h)) * 16 / 9));
+  margin: 0 auto;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 16 / 9;
   background: #0d1624;
 }
 
 .hero-slide.slide-poster img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center center;
-  transform: scale(1.015);
+  transform: none;
 }
 
 .hero-slide.slide-poster.active img {
