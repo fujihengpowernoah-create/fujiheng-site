@@ -1057,7 +1057,15 @@ foreach ($L in $LANGS) {
       "keywords": "$(HtmlEsc $prodKw)",
       "image": "$($cfg.domain)$img",
       "brand": {"@type":"Brand","name":"FUJIHENG"},
-      "manufacturer": {"@id":"$($cfg.domain)/#organization"}
+      "manufacturer": {"@id":"$($cfg.domain)/#organization"},
+      "offers": {
+        "@type": "Offer",
+        "url": "$($cfg.domain)$p$($prod.path)",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {"@id":"$($cfg.domain)/#organization"}
+      }
     }
   ]
 }
