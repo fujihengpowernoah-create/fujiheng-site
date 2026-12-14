@@ -17,6 +17,8 @@ New-Item -ItemType Directory -Force -Path (Join-Path $dist 'assets\images') | Ou
 Copy-Item (Join-Path $root 'src\assets\styles.css') (Join-Path $dist 'assets\styles.css') -Force
 Copy-Item (Join-Path $root 'src\assets\app.js')     (Join-Path $dist 'assets\app.js') -Force
 Copy-Item (Join-Path $root 'src\assets\images\*')   (Join-Path $dist 'assets\images\') -Recurse -Force
+$pdfSrc = Join-Path $root 'src\assets\Fujiheng-2026-Catalog.pdf'
+if (Test-Path $pdfSrc) { Copy-Item $pdfSrc (Join-Path $dist 'assets\Fujiheng-2026-Catalog.pdf') -Force }
 
 # Helpers
 function HtmlEsc([string]$s) {
@@ -145,7 +147,15 @@ $LANGS = @(
         @{ t='5-Year Spare Parts'; d='Guaranteed after-sales continuity' }
       );
       ft=@{ fam='Product Families'; eng='Engineering'; co='Company'; contact='Export Contact'; cat='2026 PDF Catalog'; catDesc='Receive our full 1.8–1,000 kW catalog and container loading sheets.'; emailPh='Business email'; send='Send'; highPow='High-Power 20–1,000 kW'; standby='Standby Power Solutions' };
-      dr=@{ name='Your Name *'; company='Company / Distributor *'; email='Business Email *'; msg='Quantity (e.g. 1×20GP), voltage/frequency, or OEM branding notes...' }
+      dr=@{ name='Your Name *'; company='Company / Distributor *'; email='Business Email *'; msg='Quantity (e.g. 1×20GP), voltage/frequency, or OEM branding notes...' };
+      newsSec=@{ kicker='NEWS & INSIGHTS'; title='Latest News & Export Briefings'; all='View All News' };
+      supSec=@{
+        kicker='SUPPORT & DOWNLOADS'; title='Engineering Resources & After-Sales';
+        c1T='2026 PDF Catalog'; c1S='Full 101-Model Technical Catalog (13.8 MB · Instant Download)'; c1B='Download PDF';
+        c2T='CAD & PTO Drawings'; c2S='Engine mounting footprints & crankshaft drawings in 24h'; c2B='Request Drawing';
+        c3T='OEM & Container Loading'; c3S='Private-label branding & mixed 20GP / 40HQ container plans'; c3B='Explore OEM';
+        c4T='5-Year Spare Parts & QC'; c4S='ISO 9001, CE, SGS & 100% dynamic load-bank testing'; c4B='View Quality'
+      }
     }
   },
   @{
@@ -196,7 +206,15 @@ $LANGS = @(
         @{ t='Repuestos por 5 Años'; d='Garantía continua de postventa' }
       );
       ft=@{ fam='Familias de Productos'; eng='Ingeniería'; co='Empresa'; contact='Contacto Exportación'; cat='Catálogo PDF 2026'; catDesc='Recibe nuestro catálogo completo de 1.8–1,000 kW y tablas de contenedores.'; emailPh='Correo corporativo'; send='Enviar'; highPow='Alta Potencia 20–1,000 kW'; standby='Soluciones de Respaldo' };
-      dr=@{ name='Su Nombre *'; company='Empresa / Distribuidor *'; email='Correo Corporativo *'; msg='Cantidad (ej. 1×20GP), voltaje/frecuencia o notas de marca OEM...' }
+      dr=@{ name='Su Nombre *'; company='Empresa / Distribuidor *'; email='Correo Corporativo *'; msg='Cantidad (ej. 1×20GP), voltaje/frecuencia o notas de marca OEM...' };
+      newsSec=@{ kicker='NOTICIAS Y ANÁLISIS'; title='Últimas Noticias e Informes de Exportación'; all='Ver Todas las Noticias' };
+      supSec=@{
+        kicker='SOPORTE Y DESCARGAS'; title='Recursos de Ingeniería y Postventa';
+        c1T='Catálogo PDF 2026'; c1S='Catálogo técnico completo de 101 modelos (13.8 MB · Descarga directa)'; c1B='Descargar PDF';
+        c2T='Planos CAD y Ejes PTO'; c2S='Dimensiones de montaje y ejes de cigüeñal en 24 horas'; c2B='Solicitar Plano';
+        c3T='OEM y Contenedores'; c3S='Marca privada y consolidación mixta 20GP / 40HQ'; c3B='Ver OEM';
+        c4T='Repuestos 5 Años y QC'; c4S='ISO 9001, CE, SGS y pruebas al 100% de carga'; c4B='Ver Calidad'
+      }
     }
   },
   @{
@@ -247,7 +265,15 @@ $LANGS = @(
         @{ t='Peças por 5 Anos'; d='Suporte garantido de pós-venda' }
       );
       ft=@{ fam='Linhas de Produtos'; eng='Engenharia'; co='Empresa'; contact='Contato Exportação'; cat='Catálogo PDF 2026'; catDesc='Receba nosso catálogo completo de 1,8–1.000 kW e tabelas de contêineres.'; emailPh='E-mail corporativo'; send='Enviar'; highPow='Alta Potência 20–1.000 kW'; standby='Soluções de Energia Standby' };
-      dr=@{ name='Seu Nome *'; company='Empresa / Distribuidor *'; email='E-mail Corporativo *'; msg='Quantidade (ex. 1×20GP), tensão/frequência ou requisitos OEM...' }
+      dr=@{ name='Seu Nome *'; company='Empresa / Distribuidor *'; email='E-mail Corporativo *'; msg='Quantidade (ex. 1×20GP), tensão/frequência ou requisitos OEM...' };
+      newsSec=@{ kicker='NOTÍCIAS E MERCADO'; title='Últimas Notícias e Guias de Exportação'; all='Ver Todas as Notícias' };
+      supSec=@{
+        kicker='SUPORTE E DOWNLOADS'; title='Recursos de Engenharia e Pós-Venda';
+        c1T='Catálogo PDF 2026'; c1S='Catálogo técnico completo com 101 modelos (13.8 MB · Download imediato)'; c1B='Baixar PDF';
+        c2T='Desenhos CAD e Eixos PTO'; c2S='Medidas de montagem e eixos de virabrequim em 24 horas'; c2B='Pedir Desenho';
+        c3T='OEM e Contêineres'; c3S='Marca própria e consolidação mista 20GP / 40HQ'; c3B='Ver OEM';
+        c4T='Peças 5 Anos e QC'; c4S='ISO 9001, CE, SGS e teste de carga 100%'; c4B='Ver Qualidade'
+      }
     }
   }
 )
@@ -304,6 +330,24 @@ $cntPump = @($products | Where-Object { ($_.path -split '/')[2] -eq 'water-pumps
 $cntCon  = @($products | Where-Object { ($_.path -split '/')[2] -eq 'construction-machinery' }).Count
 $cntAgr  = @($products | Where-Object { ($_.path -split '/')[2] -eq 'agricultural-machinery' }).Count
 $cntGar  = @($products | Where-Object { ($_.path -split '/')[2] -eq 'garden-machinery' }).Count
+
+# Generate compact global search index JSON for header quick-search
+$searchIdx = @($products | ForEach-Object {
+  $catSlug = ($_.path -split '/')[2]
+  $sku = if ($_.product.sku) { $_.product.sku } else { $_.h1 }
+  $specShort = ($_.product.additionalProperty | Select-Object -First 3 | ForEach-Object { "$($_.value)" }) -join ' · '
+  [ordered]@{
+    sku  = $sku
+    t    = $_.h1
+    cat  = $catSlug
+    path = $_.path
+    img  = (Get-ProductImage $_ $catSlug)
+    spec = $specShort
+    kw   = "$sku $($_.title) $($_.keywords) $specShort"
+  }
+})
+$searchJson = $searchIdx | ConvertTo-Json -Depth 4 -Compress
+[System.IO.File]::WriteAllText((Join-Path $dist 'assets\search-index.json'), $searchJson, (New-Object System.Text.UTF8Encoding($false)))
 
 # Org JSON-LD (GEO-enhanced: foundingDate, slogan, areaServed, knowsAbout, multilingual contactPoint)
 $orgSchema = @"
@@ -434,7 +478,7 @@ function Render-Layout($L, [string]$canonicalPath, [string]$title, [string]$desc
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261213e">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214a">
   <script type="application/ld+json">$orgSchema</script>
   $extraLdTag
 $analyticsHead
@@ -482,6 +526,11 @@ $analyticsHead
         </ul>
       </nav>
       <div class="nav-right">
+        <button class="icon-btn" id="openSearchBtn" aria-label="Search Products" title="Search 101 Models">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
         <div class="lang-group" aria-label="Language">
           <a href="$enSwitch" class="lang-btn $(if($L.code -eq 'en'){'active'})">EN</a>
           <span class="lang-sep">/</span>
@@ -500,6 +549,16 @@ $analyticsHead
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
+      </div>
+    </div>
+    <div class="global-search-bar" id="globalSearchBar" aria-hidden="true">
+      <div class="global-search-inner">
+        <div class="global-search-input-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="globalSearchInput" placeholder="$($L.ui.searchPh)" autocomplete="off">
+          <button type="button" class="global-search-close" id="closeSearchBtn" aria-label="Close Search">×</button>
+        </div>
+        <div class="global-search-results" id="globalSearchResults"></div>
       </div>
     </div>
     <div class="mobile-nav-drawer" id="mobileNavDrawer">
@@ -591,6 +650,7 @@ $analyticsHead
         <div class="footer-col">
           <h5>$($L.ui.ft.cat)</h5>
           <p>$($L.ui.ft.catDesc)</p>
+          <a href="/assets/Fujiheng-2026-Catalog.pdf" download="Fujiheng-2026-Catalog.pdf" class="text-link" style="display:inline-block;margin:2px 0 12px;font-size:13px;font-weight:600;color:var(--fsh-blue-deep);">↓ $($L.ui.supSec.c1B) (13.8 MB) ›</a>
           <form class="sub-form" id="subForm">
             <input type="email" placeholder="$($L.ui.ft.emailPh)" required>
             <button type="submit">$($L.ui.ft.send)</button>
@@ -635,7 +695,7 @@ $analyticsHead
     </div>
   </aside>
   <div class="toast" id="toast"></div>
-  <script src="/assets/app.js?v=20261213f"></script>
+  <script src="/assets/app.js?v=20261214a"></script>
 </body>
 </html>
 "@
@@ -663,6 +723,17 @@ $totalFiles = 0
 
 foreach ($L in $LANGS) {
   $p = $L.prefix
+  $topNews = @($newsList | Sort-Object date -Descending | Select-Object -First 3)
+  $homeNewsRows = ($topNews | ForEach-Object {
+    @"
+        <a href="$p/news/$($_.slug)" class="honda-news-row">
+          <time class="honda-news-date">$($_.date.Replace('-', '.'))</time>
+          <span class="honda-news-cat">$(HtmlEsc $_.category)</span>
+          <span class="honda-news-title">$(HtmlEsc $_.title)</span>
+          <span class="honda-news-arrow" aria-hidden="true">→</span>
+        </a>
+"@
+  }) -join "`n"
 
   # 1. FLAGSHIP HOMEPAGE (DJI PURE-WHITE STYLE)
   $homeBody = @"
@@ -829,6 +900,74 @@ foreach ($L in $LANGS) {
           <p id="indDesc">$($L.ui.indInitD)</p>
           <div><button class="pill-btn pill-dark add-quote" data-id="OEM-SOLUTION" data-name="Regional Distributor / OEM Solution" data-spec="Americas 60Hz / Europe 50Hz">$($L.hero.quote)</button></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HONDA-STYLE MINIMALIST LATEST NEWS -->
+  <section class="honda-news-section" id="latest-news">
+    <div class="container-narrow">
+      <div class="honda-sec-head">
+        <span class="honda-kicker">$($L.ui.newsSec.kicker)</span>
+        <h2>$($L.ui.newsSec.title)</h2>
+      </div>
+      <div class="honda-news-list">
+$homeNewsRows
+      </div>
+      <div class="honda-sec-foot">
+        <a href="$p/news/" class="honda-more-link">$($L.ui.newsSec.all) <span>→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HONDA-STYLE 2x2 ARCHITECTURAL SUPPORT & DOWNLOADS GRID -->
+  <section class="honda-support-section" id="support-downloads">
+    <div class="container-narrow">
+      <div class="honda-sec-head">
+        <span class="honda-kicker">$($L.ui.supSec.kicker)</span>
+        <h2>$($L.ui.supSec.title)</h2>
+      </div>
+      <div class="honda-support-grid">
+        <a href="/assets/Fujiheng-2026-Catalog.pdf" download="Fujiheng-2026-Catalog.pdf" class="honda-sup-card">
+          <div class="honda-sup-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          </div>
+          <div class="honda-sup-body">
+            <h3>$($L.ui.supSec.c1T)</h3>
+            <p>$($L.ui.supSec.c1S)</p>
+            <span class="honda-sup-cta">$($L.ui.supSec.c1B) →</span>
+          </div>
+        </a>
+        <button type="button" class="honda-sup-card add-quote" data-id="CAD-PTO-DRAWING" data-name="CAD &amp; PTO Shaft Dimensional Drawings" data-spec="Honda GX / Yanmar 186FA / Robin EY20 Footprints">
+          <div class="honda-sup-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          </div>
+          <div class="honda-sup-body">
+            <h3>$($L.ui.supSec.c2T)</h3>
+            <p>$($L.ui.supSec.c2S)</p>
+            <span class="honda-sup-cta">$($L.ui.supSec.c2B) →</span>
+          </div>
+        </button>
+        <a href="$p/customization" class="honda-sup-card">
+          <div class="honda-sup-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <div class="honda-sup-body">
+            <h3>$($L.ui.supSec.c3T)</h3>
+            <p>$($L.ui.supSec.c3S)</p>
+            <span class="honda-sup-cta">$($L.ui.supSec.c3B) →</span>
+          </div>
+        </a>
+        <a href="$p/certifications" class="honda-sup-card">
+          <div class="honda-sup-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L3 7v6c0 5.5 3.8 10 9 11 5.2-1 9-5.5 9-11V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div class="honda-sup-body">
+            <h3>$($L.ui.supSec.c4T)</h3>
+            <p>$($L.ui.supSec.c4S)</p>
+            <span class="honda-sup-cta">$($L.ui.supSec.c4B) →</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>

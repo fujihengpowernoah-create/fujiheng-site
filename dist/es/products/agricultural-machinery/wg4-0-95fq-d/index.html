@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261213e">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214a">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -177,6 +177,11 @@
         </ul>
       </nav>
       <div class="nav-right">
+        <button class="icon-btn" id="openSearchBtn" aria-label="Search Products" title="Search 101 Models">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
         <div class="lang-group" aria-label="Language">
           <a href="/products/agricultural-machinery/wg4-0-95fq-d" class="lang-btn ">EN</a>
           <span class="lang-sep">/</span>
@@ -195,6 +200,16 @@
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
+      </div>
+    </div>
+    <div class="global-search-bar" id="globalSearchBar" aria-hidden="true">
+      <div class="global-search-inner">
+        <div class="global-search-input-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="globalSearchInput" placeholder="Buscar modelo, HP, kW, GX160, 186FA..." autocomplete="off">
+          <button type="button" class="global-search-close" id="closeSearchBtn" aria-label="Close Search">×</button>
+        </div>
+        <div class="global-search-results" id="globalSearchResults"></div>
       </div>
     </div>
     <div class="mobile-nav-drawer" id="mobileNavDrawer">
@@ -363,6 +378,7 @@
         <div class="footer-col">
           <h5>Catálogo PDF 2026</h5>
           <p>Recibe nuestro catálogo completo de 1.8–1,000 kW y tablas de contenedores.</p>
+          <a href="/assets/Fujiheng-2026-Catalog.pdf" download="Fujiheng-2026-Catalog.pdf" class="text-link" style="display:inline-block;margin:2px 0 12px;font-size:13px;font-weight:600;color:var(--fsh-blue-deep);">↓ Descargar PDF (13.8 MB) ›</a>
           <form class="sub-form" id="subForm">
             <input type="email" placeholder="Correo corporativo" required>
             <button type="submit">Enviar</button>
@@ -407,6 +423,6 @@
     </div>
   </aside>
   <div class="toast" id="toast"></div>
-  <script src="/assets/app.js?v=20261213f"></script>
+  <script src="/assets/app.js?v=20261214a"></script>
 </body>
 </html>

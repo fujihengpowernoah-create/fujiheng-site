@@ -199,6 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFluidNavHighlight();
   initCardSpotlight();
   initMobileMenu();
+  initGlobalSearch();
   renderCart();
 });
 
@@ -700,5 +701,82 @@ function initMobileMenu() {
     if (document.body.classList.contains('mobile-nav-open') && !drawer.contains(e.target) && !btn.contains(e.target)) {
       close();
     }
+  });
+}
+
+
+function initGlobalSearch() {
+  const openBtn = document.getElementById('openSearchBtn');
+  const closeBtn = document.getElementById('closeSearchBtn');
+  const bar = document.getElementById('globalSearchBar');
+  const input = document.getElementById('globalSearchInput');
+  const resultsEl = document.getElementById('globalSearchResults');
+  if (!openBtn || !bar || !input || !resultsEl) return;
+
+  let indexData = null;
+  let loading = false;
+  const langPrefix = /^\/(es|pt)(\/|$)/.test(location.pathname) ? '/' + location.pathname.split('/')[1] : '';
+
+  const loadIndex = async () => {
+    if (indexData || loading) return;
+    loading = true;
+    try {
+      const res = await fetch('/assets/search-index.json');
+      if (res.ok) indexData = await res.json();
+    } catch (e) {}
+    loading = false;
+    if (input.value.trim()) render(input.value);
+  };
+
+  const open = () => {
+    bar.classList.add('open');
+    bar.setAttribute('aria-hidden', 'false');
+    loadIndex();
+    setTimeout(() => input.focus(), 60);
+  };
+
+  const close = () => {
+    bar.classList.remove('open');
+    bar.setAttribute('aria-hidden', 'true');
+  };
+
+  const render = (raw) => {
+    const q = raw.trim().toLowerCase();
+    if (!q) { resultsEl.innerHTML = ''; return; }
+    if (!indexData) {
+      resultsEl.innerHTML = '<div class="gs-empty">Loading 101 models...</div>';
+      return;
+    }
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const hits = indexData.filter(item => {
+      const hay = (item.kw || '').toLowerCase();
+      return tokens.every(tk => hay.includes(tk));
+    }).slice(0, 8);
+
+    if (!hits.length) {
+      resultsEl.innerHTML = `<div class="gs-empty">No matching model for "${raw.replace(/</g, '&lt;')}". <a href="${langPrefix}/products/" style="color:var(--fsh-blue-deep);text-decoration:underline;">Browse all 101 models →</a></div>`;
+      return;
+    }
+    resultsEl.innerHTML = hits.map(h => `
+      <a href="${langPrefix}${h.path}" class="gs-item">
+        <img src="${h.img}" alt="${h.sku}" loading="lazy">
+        <div class="gs-meta">
+          <strong>${h.sku}</strong>
+          <span>${h.spec || h.t}</span>
+        </div>
+        <span class="gs-arrow">→</span>
+      </a>
+    `).join('');
+  };
+
+  openBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    bar.classList.contains('open') ? close() : open();
+  });
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  input.addEventListener('input', () => render(input.value));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  document.addEventListener('click', (e) => {
+    if (bar.classList.contains('open') && !bar.contains(e.target) && !openBtn.contains(e.target)) close();
   });
 }
