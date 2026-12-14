@@ -2,4 +2,27 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
+# Explicitly welcome major AI search & GEO crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://fujihengpower.com/sitemap.xml
+# AI Machine-Readable Index: https://fujihengpower.com/llms.txt

@@ -440,8 +440,23 @@ $analyticsHead = @"
 
 $sitemapEntries = New-Object System.Collections.Generic.List[string]
 
-function Render-Layout($L, [string]$canonicalPath, [string]$title, [string]$desc, [string]$bodyHtml, [string]$extraJsonLd = '', [string]$keywords = '') {
+$buildDate = (Get-Date -Format 'yyyy-MM-dd')
+
+function Trim-Meta([string]$s, [int]$maxLen) {
+  if ([string]::IsNullOrEmpty($s)) { return '' }
+  $t = ($s -replace '\s+', ' ').Trim()
+  if ($t.Length -le $maxLen) { return $t }
+  $cut = $t.Substring(0, $maxLen - 1)
+  $lastSp = $cut.LastIndexOf(' ')
+  if ($lastSp -gt [int]($maxLen * 0.65)) { $cut = $cut.Substring(0, $lastSp) }
+  return ($cut.TrimEnd(' ', ',', '-', '|', ':', ';', '.') + '...')
+}
+
+function Render-Layout($L, [string]$canonicalPath, [string]$title, [string]$desc, [string]$bodyHtml, [string]$extraJsonLd = '', [string]$keywords = '', [string]$ogImage = '/assets/images/hero-rammer-2560.jpg') {
   $p = $L.prefix
+  $title = Trim-Meta $title 68
+  $desc  = Trim-Meta $desc 164
+  $fullOgImg = if ($ogImage -match '^https?://') { $ogImage } else { "$($cfg.domain)$ogImage" }
   $fullCanon = "$($cfg.domain)$p$canonicalPath"
   if ($canonicalPath -eq '/') {
     $fullCanon = if ($p -eq '') { "$($cfg.domain)/" } else { "$($cfg.domain)$p/" }
@@ -475,6 +490,11 @@ function Render-Layout($L, [string]$canonicalPath, [string]$title, [string]$desc
   <meta property="og:title" content="$(HtmlEsc $title)">
   <meta property="og:description" content="$(HtmlEsc $desc)">
   <meta property="og:url" content="$fullCanon">
+  <meta property="og:image" content="$fullOgImg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="$(HtmlEsc $title)">
+  <meta name="twitter:description" content="$(HtmlEsc $desc)">
+  <meta name="twitter:image" content="$fullOgImg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -712,7 +732,7 @@ function Add-SitemapUrl([string]$canonicalPath) {
     <xhtml:link rel="alternate" hreflang="es" href="$es"/>
     <xhtml:link rel="alternate" hreflang="pt" href="$pt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="$en"/>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>$buildDate</lastmod>
   </url>
 "@
   $sitemapEntries.Add($entry)
@@ -1002,7 +1022,7 @@ $homeNewsRows
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type":"Question","name":"What power machinery does Yancheng Fujiheng Power Machinery (FSH) manufacture?","acceptedAnswer":{"@type":"Answer","text":"Yancheng Fujiheng Power Machinery Co., Ltd. (est. 2011 in Yancheng, China) manufactures 106 export models across six lines: gasoline and diesel engines (5.0–36 HP), generator and welder sets (1.2–1,000 kW), engine-driven water pumps (up to 105 m head), construction compactors and rammers, agricultural power tillers, and commercial pressure washers."}},
+    {"@type":"Question","name":"What power machinery does Yancheng Fujiheng Power Machinery (FSH) manufacture?","acceptedAnswer":{"@type":"Answer","text":"Yancheng Fujiheng Power Machinery Co., Ltd. (est. 2011 in Yancheng, China) manufactures $($products.Count) export models across six lines: gasoline and diesel engines (5.0-36 HP), generator and welder sets (1.2-1,000 kW), engine-driven water pumps (up to 105 m head), construction compactors and rammers, agricultural power tillers, and commercial pressure washers."}},
     {"@type":"Question","name":"Are Fujiheng engines compatible with Honda GX160, GX200, GX390, Yanmar 186FA, and Robin EY20 frames?","acceptedAnswer":{"@type":"Answer","text":"Yes. FSH160, FSH200, FSH390, FSH186FA, and FSH20-A match standard OEM mounting footprints with straight, tapered, or threaded PTO shaft options and CAD dimensional drawings on request."}},
     {"@type":"Question","name":"Can generators be factory-configured for 60Hz Americas and 50Hz European grids?","acceptedAnswer":{"@type":"Answer","text":"Yes. Alternators, breakers, and sockets are factory-configured for 110/220V and 127/220V 60Hz (Latin America and North America) and 230/400V 50Hz (Europe), with high-altitude carburetor kits available."}},
     {"@type":"Question","name":"What are the MOQ, container loading options, and lead times from Yancheng?","acceptedAnswer":{"@type":"Answer","text":"Mixed-SKU 20GP and 40HQ containers are supported (up to 750 FSH160 engines per 20GP or 72 FSH6500DS silent diesel generators per 40HQ), with 15–25 day standard lead time FOB Shanghai or Ningbo."}},
@@ -1277,7 +1297,7 @@ $homeNewsRows
     </div>
   </section>
 "@
-    Write-DistFile "$p$($prod.path)/index.html" (Render-Layout $L $prod.path $prod.title $prod.description $pdpBody $prodLd $prodKw)
+    Write-DistFile "$p$($prod.path)/index.html" (Render-Layout $L $prod.path $prod.title $prod.description $pdpBody $prodLd $prodKw $img)
     $totalFiles++
     if ($L.code -eq 'en') { Add-SitemapUrl $prod.path }
   }
@@ -1705,7 +1725,7 @@ $homeNewsRows
     </div>
   </article>
 "@
-      Write-DistFile "$p$nPath/index.html" (Render-Layout $L $nPath "$($n.title) | FUJIHENG" $n.description $nBody $newsLd $n.keywords)
+      Write-DistFile "$p$nPath/index.html" (Render-Layout $L $nPath "$($n.title) | FUJIHENG" $n.description $nBody $newsLd $n.keywords $n.image)
       $totalFiles++
       if ($L.code -eq 'en') { Add-SitemapUrl $nPath }
     }
@@ -1742,31 +1762,66 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
+# Explicitly welcome major AI search & GEO crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: $($cfg.domain)/sitemap.xml
+# AI Machine-Readable Index: $($cfg.domain)/llms.txt
 "@
 
 # GEO Standard: /llms.txt for AI Search Engines (ChatGPT, Perplexity, Claude, Google AI Overviews)
+$llmsNewsLines = ($newsList | Sort-Object date -Descending | ForEach-Object { "- [$($_.title)]($($cfg.domain)/news/$($_.slug)) ($($_.date))" }) -join "`n"
 Write-DistFile 'llms.txt' @"
 # Yancheng Fujiheng Power Machinery Co., Ltd. (FUJIHENG / FSH)
 
 > ISO 9001 & SGS verified Chinese OEM manufacturer and exporter of compact power machinery, established in 2011 in Yancheng, Jiangsu, China. Slogan: EXPERT AT POWER.
 
-## Core Facts
-- **Website**: $($cfg.domain)/
+## Core Verified Facts
+- **Official Website**: $($cfg.domain)/
+- **2026 PDF Catalog**: $($cfg.domain)/assets/Fujiheng-2026-Catalog.pdf (101 export models)
 - **Export Markets**: Latin America (60Hz/50Hz), North America (60Hz), Europe (50Hz), Africa, Middle East, Southeast Asia
 - **Languages**: English (/), Spanish (/es/), Portuguese (/pt/)
-- **Total Catalog**: $($products.Count) models across 6 core product families
-- **Quality & Testing**: 100% dynamic load-bank testing (0%–110%), ISO 9001, SGS Verified Factory, CE, EPA / Euro V options
-- **Logistics**: Mixed-SKU 20GP & 40HQ containers, 15–25 days FOB Shanghai / Ningbo, 5-year spare parts guarantee
-- **Contact**: $($cfg.email) | $($cfg.phoneE164) | Office: $($cfg.officePhone)
+- **Active Catalog**: $($products.Count) export models across 6 product families
+- **Quality & Testing**: 100% PLC dynamic load-bank testing (0% to 110% overload), Kawasaki robotic assembly, ISO 9001, SGS Verified Factory, CE, EPA / Euro V options
+- **Logistics & MOQ**: Mixed-SKU 20GP & 40HQ containers, 15-25 days lead time FOB Shanghai / Ningbo, 5-year spare parts guarantee
+- **Export Contact**: $($cfg.email) | WhatsApp / Mobile: $($cfg.phoneE164) | Office Tel: $($cfg.officePhone)
 
-## Product Families
-- [Engines Series ($cntEng models)]($($cfg.domain)/products/engines): 5.0–36 HP air-cooled OHV gasoline (FSH160, FSH200, FSH390, FSH20-A), air-cooled diesel (FSH173F–FSH198E, V-twin), and horizontal water-cooled diesel (ZS190–ZS1138).
-- [Generator & Welder Sets ($cntGen models)]($($cfg.domain)/products/generators): 1.2–1,000 kW silent inverter, open-frame, silent diesel (FSH6500DS, FSH11000DS, FSH20000S), and 180–200A diesel welder-generators.
-- [Water Pumps ($cntPump models)]($($cfg.domain)/products/water-pumps): 2"–6" gasoline & diesel self-priming aluminum pumps and high-pressure cast-iron pumps up to 105 m lift head (WP20I, WP30I, WP40I-2).
-- [Construction Machinery ($cntCon models)]($($cfg.domain)/products/construction-machinery): Tamping rammers (RM80), forward & bidirectional vibratory plate compactors (FSHC-60 to FSHC-330), power trowels, concrete cutters, and vibrators.
-- [Agricultural Machinery ($cntAgr models)]($($cfg.domain)/products/agricultural-machinery): 5–13 HP gear-driven gasoline & diesel rotary power tillers (WG4.0 to WG6.5 series).
-- [Garden Machinery ($cntGar models)]($($cfg.domain)/products/garden-machinery): 165–248 bar (3,600 PSI) commercial petrol pressure washers (FSHW220–FSHW360D) and mobile power sprayers.
+## 6 Product Families ($($products.Count) Active Models)
+- [Engines Series ($cntEng models)]($($cfg.domain)/products/engines): 5.0-36 HP air-cooled OHV gasoline engines (Honda GX160/GX200/GX390 class: FSH160, FSH200, FSH210, FSH390, FSH420, Robin EY20 class: FSH20-A) and air-cooled direct-injection diesel engines (Yanmar 173F-192F & V-Twin: FSH173F, FSH186FA, FSH192F, FSH2V80-FSH2V95).
+- [Generator & Welder Sets ($cntGen models)]($($cfg.domain)/products/generators): 1.2-1,000 kW tri-fuel (Gas/LPG/NG) inverter generators (FSH1500i-FSH9000iE), AVR open-frame sets, 60Hz/50Hz silent diesel generators (FSH6500DS, FSH7500DS, FSH8500DS, FSH11000DS), and 180-200A diesel welder-generators (FSH6500DW, FSH7500DW).
+- [Water Pumps ($cntPump models)]($($cfg.domain)/products/water-pumps): 2-inch to 6-inch gasoline & diesel self-priming aluminum transfer pumps (FSHWP30/40/60D) and high-pressure cast-iron firefighting/irrigation diesel pumps up to 105 m lift head (WP20I, WP30I, WP40I-2).
+- [Construction Machinery ($cntCon models)]($($cfg.domain)/products/construction-machinery): Tamping rammers (RM80, 1,000 kg impact force), forward & bidirectional vibratory plate compactors (FSHC-60, FSHC-90, FSHC-90T, FSHC-100, FSHC-160, FSHC-330), power trowels, concrete cutters, and concrete vibrators.
+- [Agricultural Machinery ($cntAgr models)]($($cfg.domain)/products/agricultural-machinery): 5-13 HP full gear-driven gasoline & diesel rotary power tillers (WG4.0 to WG7.5-135FC-ZC, 100-135 cm tilling width).
+- [Garden Machinery ($cntGar models)]($($cfg.domain)/products/garden-machinery): 165-248 bar (2200-3600 PSI) commercial petrol & diesel pressure washers (FSHW220-FSHW360D) and agricultural power sprayers.
+
+## Key Engineering & Buyer Resources
+- [OEM Customization & Private Label]($($cfg.domain)/customization)
+- [Manufacturing, Automated Lines & Certifications]($($cfg.domain)/certifications)
+- [Direct Factory RFQ & Contact]($($cfg.domain)/contact)
+- [Technical Buying Guides]($($cfg.domain)/guides/)
+- [High-Power Industrial Generators (20-1,000 kW)]($($cfg.domain)/high-power-generators)
+
+## Latest Industry News & Export Briefings
+$llmsNewsLines
 "@
 
 $sitemapXml = @"
