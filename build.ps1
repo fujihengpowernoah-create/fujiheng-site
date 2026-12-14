@@ -442,6 +442,30 @@ $sitemapEntries = New-Object System.Collections.Generic.List[string]
 
 $buildDate = (Get-Date -Format 'yyyy-MM-dd')
 
+function JsonEsc([string]$s) {
+  if ([string]::IsNullOrEmpty($s)) { return '' }
+  return ($s -replace '\\', '\\\\' -replace '"', '\"' -replace "`r|`n", ' ')
+}
+
+function New-InnerSchema($L, [string]$pageType, [string]$pagePath, [string]$pageName, [string]$pageDesc, [array]$crumbs, [string]$imgPath = '/assets/images/hero-rammer-2560.jpg') {
+  $p = $L.prefix
+  $url = "$($cfg.domain)$p$pagePath"
+  $fullImg = if ($imgPath -match '^https?://') { $imgPath } else { "$($cfg.domain)$imgPath" }
+  $pos = 1
+  $crumbItems = ($crumbs | ForEach-Object {
+    $cUrl = if ($_.u -eq '/') { if ($p) { "$($cfg.domain)$p/" } else { "$($cfg.domain)/" } } else { "$($cfg.domain)$p$($_.u)" }
+    $obj = "{`"@type`":`"ListItem`",`"position`":$pos,`"name`":`"$(JsonEsc $_.n)`",`"item`":`"$cUrl`"}"
+    $pos++
+    $obj
+  }) -join ','
+  $extraFields = if ($pageType -eq 'TechArticle') {
+    ",`"headline`":`"$(JsonEsc $pageName)`",`"datePublished`":`"$buildDate`",`"author`":{`"@id`":`"$($cfg.domain)/#organization`"},`"publisher`":{`"@id`":`"$($cfg.domain)/#organization`"},`"image`":`"$fullImg`""
+  } elseif ($pageType -eq 'Service') {
+    ",`"provider`":{`"@id`":`"$($cfg.domain)/#organization`"},`"areaServed`":[`"Latin America`",`"North America`",`"Europe`",`"Global`"]"
+  } else { '' }
+  return "{`"@context`":`"https://schema.org`",`"@graph`":[{`"@type`":`"BreadcrumbList`",`"itemListElement`":[$crumbItems]},{`"@type`":`"$pageType`",`"name`":`"$(JsonEsc $pageName)`",`"description`":`"$(JsonEsc $pageDesc)`",`"url`":`"$url`"$extraFields}]}"
+}
+
 function Trim-Meta([string]$s, [int]$maxLen) {
   if ([string]::IsNullOrEmpty($s)) { return '' }
   $t = ($s -replace '\s+', ' ').Trim()
@@ -1092,7 +1116,8 @@ $homeNewsRows
   </div>
   <main class="catalog-wrap"><div class="catalog-grid">$allCardsHtml</div></main>
 "@
-  Write-DistFile "$p/products/index.html" (Render-Layout $L '/products/' "$($L.ui.allProducts) — $($products.Count) Engines, Generators & Power Machinery | FUJIHENG" "Browse all $($products.Count) Fujiheng engines, generator sets, water pumps, construction, agricultural and garden machinery models." $catalogBody)
+  $allProdLd = New-InnerSchema $L 'CollectionPage' '/products/' "$($L.ui.allProducts) ($($products.Count))" "Browse all $($products.Count) Fujiheng engines, generator sets, water pumps, construction, agricultural and garden machinery models." @(@{n=$L.nav.home;u='/'},@{n=$L.ui.allProducts;u='/products/'}) '/assets/images/prod-generator.png'
+  Write-DistFile "$p/products/index.html" (Render-Layout $L '/products/' "$($L.ui.allProducts) — $($products.Count) Engines, Generators & Power Machinery | FUJIHENG" "Browse all $($products.Count) Fujiheng engines, generator sets, water pumps, construction, agricultural and garden machinery models." $catalogBody $allProdLd '' '/assets/images/prod-generator.png')
   $totalFiles++
   if ($L.code -eq 'en') { Add-SitemapUrl '/products/' }
 
@@ -1172,7 +1197,9 @@ $homeNewsRows
   </div>
   <main class="catalog-wrap"><div class="catalog-grid">$cards</div></main>
 "@
-    Write-DistFile "$p$cPath/index.html" (Render-Layout $L $cPath $cat.title $cat.description $catBody)
+    $catOgImg = Get-CategoryImage $mainCat
+    $catLd = New-InnerSchema $L 'CollectionPage' $cPath $catDisplayH1 $cat.description @(@{n=$L.nav.home;u='/'},@{n=$L.nav.products;u='/products/'},@{n=$catDisplayH1;u=$cPath}) $catOgImg
+    Write-DistFile "$p$cPath/index.html" (Render-Layout $L $cPath $cat.title $cat.description $catBody $catLd '' $catOgImg)
     $totalFiles++
     if ($L.code -eq 'en') { Add-SitemapUrl $cPath }
   }
@@ -1316,21 +1343,22 @@ $homeNewsRows
 "@
   }) -join "`n"
 
+  $guidesIdxLd = New-InnerSchema $L 'CollectionPage' '/guides/' 'Engineering Buying Guides | FUJIHENG' 'Practical OEM selection guides for gasoline/diesel engines, silent generators, and water pumps.' @(@{n=$L.nav.home;u='/'},@{n=$L.nav.guides;u='/guides/'}) '/assets/images/mfg-dyno.jpg'
   Write-DistFile "$p/guides/index.html" (Render-Layout $L '/guides/' 'Engineering Buying Guides | FUJIHENG' 'Practical OEM selection guides for gasoline/diesel engines, silent generators, and water pumps.' @"
   <section class="page-hero">
-    <div class="breadcrumb"><a href="$($p)/">Home</a> / Guides</div>
+    <div class="breadcrumb"><a href="$($p)/">$($L.nav.home)</a> / $($L.nav.guides)</div>
     <h1>Engineering & Buying Guides</h1>
     <p>Technical checklists written for equipment OEMs, regional importers, and distributors across Latin America, North America, and Europe.</p>
   </section>
   <section class="editorial-section"><div class="container-narrow"><div class="editorial-grid">$guideCards</div></div></section>
-"@)
+"@ $guidesIdxLd '' '/assets/images/mfg-dyno.jpg')
   $totalFiles++
   if ($L.code -eq 'en') { Add-SitemapUrl '/guides/' }
 
   foreach ($g in $guides) {
     $gBody = @"
   <section class="page-hero">
-    <div class="breadcrumb"><a href="$($p)/">Home</a> / <a href="$p/guides/">Guides</a></div>
+    <div class="breadcrumb"><a href="$($p)/">$($L.nav.home)</a> / <a href="$p/guides/">$($L.nav.guides)</a></div>
     <h1>$(HtmlEsc $g.h1)</h1>
     <p>$(HtmlEsc $g.description)</p>
   </section>
@@ -1348,16 +1376,18 @@ $homeNewsRows
     </div>
   </article>
 "@
-    Write-DistFile "$p$($g.path)/index.html" (Render-Layout $L $g.path $g.title $g.description $gBody)
+    $gLd = New-InnerSchema $L 'TechArticle' $g.path $g.h1 $g.description @(@{n=$L.nav.home;u='/'},@{n=$L.nav.guides;u='/guides/'},@{n=$g.h1;u=$g.path}) '/assets/images/mfg-dyno.jpg'
+    Write-DistFile "$p$($g.path)/index.html" (Render-Layout $L $g.path $g.title $g.description $gBody $gLd '' '/assets/images/mfg-dyno.jpg')
     $totalFiles++
     if ($L.code -eq 'en') { Add-SitemapUrl $g.path }
   }
 
   # 6. 4 APPLICATIONS + CORE TRUST PAGES (about, certifications, high-power-generators)
   foreach ($a in $apps) {
+    $appOgImg = if ($a.path -match 'irrigation') { '/assets/images/ind-irrigation.jpg' } elseif ($a.path -match 'road|concrete') { '/assets/images/ind-construction.jpg' } elseif ($a.path -match 'farm') { '/assets/images/hero-tiller-2560.jpg' } else { '/assets/images/ind-standby.jpg' }
     $aBody = @"
   <section class="page-hero">
-    <div class="breadcrumb"><a href="$($p)/">Home</a> / Applications</div>
+    <div class="breadcrumb"><a href="$($p)/">$($L.nav.home)</a> / $($L.nav.apps)</div>
     <h1>$(HtmlEsc $a.h1)</h1>
     <p>$(HtmlEsc $a.description)</p>
   </section>
@@ -1369,7 +1399,8 @@ $homeNewsRows
     </div>
   </article>
 "@
-    Write-DistFile "$p$($a.path)/index.html" (Render-Layout $L $a.path $a.title $a.description $aBody)
+    $aLd = New-InnerSchema $L 'WebPage' $a.path $a.h1 $a.description @(@{n=$L.nav.home;u='/'},@{n=$L.nav.apps;u='/#industries'},@{n=$a.h1;u=$a.path}) $appOgImg
+    Write-DistFile "$p$($a.path)/index.html" (Render-Layout $L $a.path $a.title $a.description $aBody $aLd '' $appOgImg)
     $totalFiles++
     if ($L.code -eq 'en') { Add-SitemapUrl $a.path }
   }
@@ -1430,7 +1461,8 @@ $homeNewsRows
     </div>
   </section>
 "@
-  Write-DistFile "$p/about/index.html" (Render-Layout $L '/about' 'About Yancheng Fujiheng Power Machinery (FSH) | Est. 2011' 'ISO 9001 & SGS verified Chinese manufacturer (est. 2011) of gasoline & diesel engines, 60Hz/50Hz generators, water pumps, construction and agricultural machinery.' $aboutBody '' 'Yancheng Fujiheng Power Machinery, FSH power machinery factory China, OEM engine generator manufacturer Yancheng, ISO 9001 SGS verified factory')
+  $aboutLd = New-InnerSchema $L 'AboutPage' '/about' $abH1 $abSub @(@{n=$L.nav.home;u='/'},@{n=$L.nav.aboutCo;u='/about'}) '/assets/images/factory-exterior.jpg'
+  Write-DistFile "$p/about/index.html" (Render-Layout $L '/about' 'About Yancheng Fujiheng Power Machinery (FSH) | Est. 2011' 'ISO 9001 & SGS verified Chinese manufacturer (est. 2011) of gasoline & diesel engines, 60Hz/50Hz generators, water pumps, construction and agricultural machinery.' $aboutBody $aboutLd 'Yancheng Fujiheng Power Machinery, FSH power machinery factory China, OEM engine generator manufacturer Yancheng, ISO 9001 SGS verified factory' '/assets/images/factory-exterior.jpg')
   $totalFiles++
   if ($L.code -eq 'en') { Add-SitemapUrl '/about' }
 
@@ -1525,7 +1557,8 @@ $homeNewsRows
     </div>
   </section>
 "@
-  Write-DistFile "$p/certifications/index.html" (Render-Layout $L '/certifications' 'Manufacturing, Quality Control & CE / ISO / SGS Certifications | FUJIHENG' 'ISO 9001 quality management, SGS factory verification, CE / EPA / Euro V compliance, and 100% dynamic load-bank testing at Yancheng Fujiheng Power Machinery.' $certBody '' 'ISO 9001 generator factory China, SGS verified engine manufacturer, CE certified diesel generator, load bank tested genset supplier')
+  $certLd = New-InnerSchema $L 'WebPage' '/certifications' 'Manufacturing, Quality Control & CE / ISO / SGS Certifications' 'ISO 9001 quality management, SGS factory verification, CE / EPA / Euro V compliance, and 100% dynamic load-bank testing at Yancheng Fujiheng Power Machinery.' @(@{n=$L.nav.home;u='/'},@{n=$L.nav.mfg;u='/certifications'}) '/assets/images/mfg-line.jpg'
+  Write-DistFile "$p/certifications/index.html" (Render-Layout $L '/certifications' 'Manufacturing, Quality Control & CE / ISO / SGS Certifications | FUJIHENG' 'ISO 9001 quality management, SGS factory verification, CE / EPA / Euro V compliance, and 100% dynamic load-bank testing at Yancheng Fujiheng Power Machinery.' $certBody $certLd 'ISO 9001 generator factory China, SGS verified engine manufacturer, CE certified diesel generator, load bank tested genset supplier' '/assets/images/mfg-line.jpg')
   $totalFiles++
   if ($L.code -eq 'en') { Add-SitemapUrl '/certifications' }
 
@@ -1562,7 +1595,8 @@ $homeNewsRows
     </div>
   </section>
 "@
-  Write-DistFile "$p/high-power-generators/index.html" (Render-Layout $L '/high-power-generators' 'Industrial Diesel Generators 20 to 1,000 kW | FUJIHENG' 'Water-cooled prime and standby diesel generator sets from 20 kW to 1,000 kW in open-frame, silent canopy, and containerized versions with ATS.' $hpBody '' 'industrial diesel generator 20kW 1000kW, silent canopy diesel genset China, containerized diesel generator 60Hz 50Hz, commercial standby generator OEM')
+  $hpLd = New-InnerSchema $L 'Service' '/high-power-generators' 'Industrial Diesel Generators 20 to 1,000 kW' 'Water-cooled prime and standby diesel generator sets from 20 kW to 1,000 kW in open-frame, silent canopy, and containerized versions with ATS.' @(@{n=$L.nav.home;u='/'},@{n=$L.ui.ft.highPow;u='/high-power-generators'}) '/assets/images/ind-standby.jpg'
+  Write-DistFile "$p/high-power-generators/index.html" (Render-Layout $L '/high-power-generators' 'Industrial Diesel Generators 20 to 1,000 kW | FUJIHENG' 'Water-cooled prime and standby diesel generator sets from 20 kW to 1,000 kW in open-frame, silent canopy, and containerized versions with ATS.' $hpBody $hpLd 'industrial diesel generator 20kW 1000kW, silent canopy diesel genset China, containerized diesel generator 60Hz 50Hz, commercial standby generator OEM' '/assets/images/ind-standby.jpg')
   $totalFiles++
   if ($L.code -eq 'en') { Add-SitemapUrl '/high-power-generators' }
 
@@ -1602,7 +1636,8 @@ $homeNewsRows
     </div>
   </section>
 "@
-  Write-DistFile "$p/customization/index.html" (Render-Layout $L '/customization' 'OEM & Private-Label Power Machinery Customization | FUJIHENG' 'Factory OEM customization for Honda GX & Yanmar-class engines, 60Hz/50Hz tri-fuel generators, custom colors, PTO shafts, and mixed-SKU 20GP/40HQ containers.' $custBody '' 'OEM power machinery China, private label generator manufacturer, custom PTO shaft gasoline engine, 60Hz 50Hz OEM generator factory, mixed container wholesale')
+  $custLd = New-InnerSchema $L 'Service' '/customization' 'OEM & Private-Label Power Machinery Customization' 'Factory OEM customization for Honda GX & Yanmar-class engines, 60Hz/50Hz tri-fuel generators, custom colors, PTO shafts, and mixed-SKU 20GP/40HQ containers.' @(@{n=$L.nav.home;u='/'},@{n=$L.nav.custom;u='/customization'}) '/assets/images/ind-oem.jpg'
+  Write-DistFile "$p/customization/index.html" (Render-Layout $L '/customization' 'OEM & Private-Label Power Machinery Customization | FUJIHENG' 'Factory OEM customization for Honda GX & Yanmar-class engines, 60Hz/50Hz tri-fuel generators, custom colors, PTO shafts, and mixed-SKU 20GP/40HQ containers.' $custBody $custLd 'OEM power machinery China, private label generator manufacturer, custom PTO shaft gasoline engine, 60Hz 50Hz OEM generator factory, mixed container wholesale' '/assets/images/ind-oem.jpg')
   $totalFiles++
   if ($L.code -eq 'en') { Add-SitemapUrl '/customization' }
 
@@ -1634,16 +1669,16 @@ $homeNewsRows
         <h3 style="font-size:20px;font-weight:600;margin-bottom:16px;">$($L.ui.quoteTitle)</h3>
         <form class="drawer-form" id="contactPageForm" onsubmit="(async(e)=>{e.preventDefault();const f=e.target;const b=f.querySelector('button[type=submit]');b.disabled=true;try{const r=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.name.value,company:f.company.value,email:f.email.value,market:f.market.value,message:f.message.value,website:f.website.value,items:window.FSH_CART?window.FSH_CART.get():[]})});if(r.ok){f.reset();alert('Thank you! Your factory inquiry has been sent. Our export team will reply within 24 hours.');}else{window.open('https://wa.me/$($cfg.whatsapp)','_blank');}}catch{window.open('https://wa.me/$($cfg.whatsapp)','_blank');}finally{b.disabled=false;}})(event)">
           <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off">
-          <input type="text" name="name" placeholder="Your Name *" required>
-          <input type="text" name="company" placeholder="Company / Distributor *" required>
-          <input type="email" name="email" placeholder="Business Email *" required>
+          <input type="text" name="name" placeholder="$($L.ui.dr.name)" required>
+          <input type="text" name="company" placeholder="$($L.ui.dr.company)" required>
+          <input type="email" name="email" placeholder="$($L.ui.dr.email)" required>
           <select name="market">
             <option>Latin America (60Hz / 50Hz)</option>
             <option>North America (US / Canada · 60Hz)</option>
             <option>Europe (EU / UK · 50Hz)</option>
             <option>Other Export Market</option>
           </select>
-          <textarea name="message" rows="4" placeholder="Models of interest, target quantity (e.g. 1×20GP), voltage/frequency, or OEM branding notes..." required></textarea>
+          <textarea name="message" rows="4" placeholder="$($L.ui.dr.msg)" required></textarea>
           <button type="submit" class="pill-btn pill-dark" style="width:100%;">$($L.ui.submitRfq)</button>
           <a href="https://wa.me/$($cfg.whatsapp)" target="_blank" rel="noopener" style="text-align:center;font-size:13px;color:#0070d5;margin-top:6px;">$($L.ui.waChat)</a>
         </form>
@@ -1651,7 +1686,8 @@ $homeNewsRows
     </div>
   </section>
 "@
-  Write-DistFile "$p/contact/index.html" (Render-Layout $L '/contact' 'Contact Yancheng Fujiheng Power Machinery | Direct Factory RFQ' 'Contact Yancheng Fujiheng Power Machinery Co., Ltd. for wholesale pricing, OEM engine and generator quotations, CAD drawings, and 20GP/40HQ export inquiries.' $ctBody '' 'contact Fujiheng power machinery, Yancheng generator factory contact, China gasoline engine OEM supplier RFQ, wholesale diesel generator quote')
+  $ctLd = New-InnerSchema $L 'ContactPage' '/contact' $ctH1 $ctSub @(@{n=$L.nav.home;u='/'},@{n=$L.nav.contact;u='/contact'}) '/assets/images/factory-exterior.jpg'
+  Write-DistFile "$p/contact/index.html" (Render-Layout $L '/contact' 'Contact Yancheng Fujiheng Power Machinery | Direct Factory RFQ' 'Contact Yancheng Fujiheng Power Machinery Co., Ltd. for wholesale pricing, OEM engine and generator quotations, CAD drawings, and 20GP/40HQ export inquiries.' $ctBody $ctLd 'contact Fujiheng power machinery, Yancheng generator factory contact, China gasoline engine OEM supplier RFQ, wholesale diesel generator quote' '/assets/images/factory-exterior.jpg')
   $totalFiles++
   if ($L.code -eq 'en') { Add-SitemapUrl '/contact' }
 
@@ -1682,7 +1718,8 @@ $homeNewsRows
   </section>
   <section class="editorial-section"><div class="container-narrow"><div class="editorial-grid">$newsCards</div></div></section>
 "@
-    Write-DistFile "$p/news/index.html" (Render-Layout $L '/news/' 'Industry News — Generators, Tractors & Power Machinery | FUJIHENG' 'Latest industry news covering Honda inverter generator trends, tri-fuel backup power, and Xinjiang large-scale BeiDou intelligent tractor mechanization.' $newsIdxBody '' 'Honda generator news, Xinjiang large tractor news, power machinery industry insights, BeiDou smart agriculture China, inverter generator market trends')
+    $newsIdxLd = New-InnerSchema $L 'CollectionPage' '/news/' $newsH1 'Latest industry news covering Honda inverter generator trends, tri-fuel backup power, and Xinjiang large-scale BeiDou intelligent tractor mechanization.' @(@{n=$L.nav.home;u='/'},@{n=$L.nav.news;u='/news/'}) '/assets/images/mfg-dyno.jpg'
+    Write-DistFile "$p/news/index.html" (Render-Layout $L '/news/' 'Industry News — Generators, Tractors & Power Machinery | FUJIHENG' 'Latest industry news covering Honda inverter generator trends, tri-fuel backup power, and Xinjiang large-scale BeiDou intelligent tractor mechanization.' $newsIdxBody $newsIdxLd 'Honda generator news, Xinjiang large tractor news, power machinery industry insights, BeiDou smart agriculture China, inverter generator market trends' '/assets/images/mfg-dyno.jpg')
     $totalFiles++
     if ($L.code -eq 'en') { Add-SitemapUrl '/news/' }
 
@@ -1692,13 +1729,25 @@ $homeNewsRows
       $newsLd = @"
 {
   "@context": "https://schema.org",
-  "@type": "NewsArticle",
-  "headline": "$(HtmlEsc $n.title)",
-  "description": "$(HtmlEsc $n.description)",
-  "image": "$($cfg.domain)$($n.image)",
-  "datePublished": "$($n.date)",
-  "author": {"@id": "$($cfg.domain)/#organization"},
-  "publisher": {"@id": "$($cfg.domain)/#organization"}
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"$(JsonEsc $L.nav.home)","item":"$($cfg.domain)$(if($p){"$p/"}else{'/'})"},
+        {"@type":"ListItem","position":2,"name":"$(JsonEsc $L.nav.news)","item":"$($cfg.domain)$p/news/"},
+        {"@type":"ListItem","position":3,"name":"$(JsonEsc $n.title)","item":"$($cfg.domain)$p$nPath"}
+      ]
+    },
+    {
+      "@type": "NewsArticle",
+      "headline": "$(JsonEsc $n.title)",
+      "description": "$(JsonEsc $n.description)",
+      "image": "$($cfg.domain)$($n.image)",
+      "datePublished": "$($n.date)",
+      "author": {"@id": "$($cfg.domain)/#organization"},
+      "publisher": {"@id": "$($cfg.domain)/#organization"}
+    }
+  ]
 }
 "@
       $nBody = @"
