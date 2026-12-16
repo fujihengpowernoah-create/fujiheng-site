@@ -19,6 +19,10 @@ Copy-Item (Join-Path $root 'src\assets\app.js')     (Join-Path $dist 'assets\app
 Copy-Item (Join-Path $root 'src\assets\images\*')   (Join-Path $dist 'assets\images\') -Recurse -Force
 $pdfSrc = Join-Path $root 'src\assets\Fujiheng-2026-Catalog.pdf'
 if (Test-Path $pdfSrc) { Copy-Item $pdfSrc (Join-Path $dist 'assets\Fujiheng-2026-Catalog.pdf') -Force }
+foreach ($ico in @('favicon.ico', 'favicon.png')) {
+  $icoSrc = Join-Path $root "src\assets\$ico"
+  if (Test-Path $icoSrc) { Copy-Item $icoSrc (Join-Path $dist $ico) -Force }
+}
 
 # Helpers
 function HtmlEsc([string]$s) {
@@ -126,8 +130,8 @@ $LANGS = @(
       indHeading='Explore Fujiheng in Every Industry'; indSub='Factory-configured for distributors, rental fleets, and OEM builders across Latin America, North America, and Europe.';
       selHeading='Precision OEM Selector'; selSub='Verify Honda/Yanmar/Robin engine compatibility or calculate generator surge capacity for 60Hz Americas and 50Hz European grids.';
       builtHeading='Built in Yancheng. Proven Worldwide.'; builtSub='Direct factory control from incoming component metrology to 100% full-load verification.';
-      homeTitle='FUJIHENG (FSH) — China OEM Engines, Generators & Power Machinery Factory';
-      homeDesc="ISO 9001 & SGS verified Chinese manufacturer (est. 2011) of 101 models: Honda GX/Yanmar/Robin-class engines, 60Hz/50Hz tri-fuel & silent diesel generators, water pumps, plate compactors, rammers, tillers & pressure washers.";
+      homeTitle='China OEM Engines, Generators & Power Machinery | FUJIHENG';
+      homeDesc="ISO 9001 & SGS verified Chinese factory (est. 2011) of 101 models: Honda GX/Yanmar-class engines, 60Hz/50Hz generators, water pumps, compactors and tillers.";
       ctaSub='Yancheng Fujiheng export engineers reply within 24 hours · English · Español · Português';
       tiles=@(
         @{ k='MODELS · GASOLINE & DIESEL'; t='Engines Series'; d='Honda GX, Robin EY20, Yanmar 173F–1105F & V-Twin engines.' },
@@ -185,8 +189,8 @@ $LANGS = @(
       indHeading='Fujiheng en Cada Industria'; indSub='Configurados de fábrica para distribuidores y fabricantes OEM en Latinoamérica y Europa.';
       selHeading='Selector OEM de Precisión'; selSub='Verifica compatibilidad GX160/186FA/EY20 o calcula la potencia kW para redes 60Hz y 50Hz.';
       builtHeading='Fabricado en Yancheng. Probado en el Mundo.'; builtSub='Control directo de fábrica desde metrología de componentes hasta pruebas al 100% de carga.';
-      homeTitle='FUJIHENG (FSH) — Fábrica OEM en China de Motores, Generadores y Maquinaria';
-      homeDesc="Fabricante chino certificado ISO 9001 y SGS (desde 2011) con 101 modelos: motores tipo Honda GX/Yanmar/Robin, generadores diésel silenciosos 60Hz/50Hz, motobombas, compactadoras, apisonadoras y motocultores.";
+      homeTitle='Fábrica OEM de Motores, Generadores y Maquinaria | FUJIHENG';
+      homeDesc="Fabricante chino ISO 9001 y SGS (desde 2011) con 101 modelos: motores tipo Honda GX/Yanmar, generadores 60Hz/50Hz, motobombas, compactadoras y motocultores.";
       ctaSub='Ingenieros de exportación de Yancheng Fujiheng responden en 24 horas · Español · English · Português';
       tiles=@(
         @{ k='MODELOS · GASOLINA Y DIÉSEL'; t='Serie de Motores'; d='Motores tipo Honda GX, Robin EY20, Yanmar 173F–1105F y V-Twin.' },
@@ -244,8 +248,8 @@ $LANGS = @(
       indHeading='Fujiheng em Cada Setor'; indSub='Configurados de fábrica para distribuidores e montadoras OEM na América Latina e Europa.';
       selHeading='Seletor OEM de Precisão'; selSub='Verifique compatibilidade GX160/186FA/EY20 ou dimensione grupos geradores 60Hz e 50Hz.';
       builtHeading='Fabricado em Yancheng. Comprovado no Mundo.'; builtSub='Controle direto de fábrica com teste de carga 100% antes do embarque.';
-      homeTitle='FUJIHENG (FSH) — Fábrica OEM na China de Motores, Geradores e Máquinas';
-      homeDesc="Fabricante chinês certificado ISO 9001 e SGS (desde 2011) com 101 modelos: motores classe Honda GX/Yanmar/Robin, geradores diesel silenciosos 60Hz/50Hz, motobombas, compactadores e motocultivadores.";
+      homeTitle='Fábrica OEM de Motores, Geradores e Máquinas | FUJIHENG';
+      homeDesc="Fabricante chinês ISO 9001 e SGS (desde 2011) com 101 modelos: motores classe Honda GX/Yanmar, geradores 60Hz/50Hz, motobombas, compactadores e motocultivadores.";
       ctaSub='Engenheiros de exportação da Yancheng Fujiheng respondem em 24 horas · Português · Español · English';
       tiles=@(
         @{ k='MODELOS · GASOLINA E DIESEL'; t='Série de Motores'; d='Motores classe Honda GX, Robin EY20, Yanmar 173F–1105F e V-Twin.' },
@@ -365,7 +369,7 @@ $orgSchema = @"
       "logo": "$($cfg.domain)/assets/images/fsh-logo.jpg",
       "email": "$($cfg.email)",
       "telephone": "$($cfg.phoneE164)",
-      "description": "ISO 9001 and SGS verified Chinese OEM manufacturer and exporter of 106 models across air-cooled & water-cooled engines (5.0–36 HP), gasoline & diesel generator sets (1.2–1,000 kW), water pumps (up to 105m head), construction machinery, agricultural power tillers, and commercial pressure washers for Latin America, North America, and Europe.",
+      "description": "ISO 9001 and SGS verified Chinese OEM manufacturer and exporter of $($products.Count) models across air-cooled and water-cooled engines (5.0-36 HP), gasoline and diesel generator sets (1.2-1,000 kW), water pumps (up to 105m head), construction machinery, agricultural power tillers, and commercial pressure washers for Latin America, North America, and Europe.",
       "areaServed": ["Latin America", "North America", "Europe", "Global"],
       "knowsAbout": [
         "Air-Cooled OHV Gasoline Engines (GX160, GX200, GX390, EY20 Class)",
@@ -442,6 +446,129 @@ $sitemapEntries = New-Object System.Collections.Generic.List[string]
 
 $buildDate = (Get-Date -Format 'yyyy-MM-dd')
 
+function Norm-Path([string]$path) {
+  if ([string]::IsNullOrEmpty($path) -or $path -eq '/') { return '/' }
+  $clean = $path.Trim()
+  if (-not $clean.StartsWith('/')) { $clean = '/' + $clean }
+  if ($clean -match '#') { return $clean }
+  if (-not $clean.EndsWith('/')) { $clean = $clean + '/' }
+  return $clean
+}
+
+function Localize-Text([string]$s, [string]$lang) {
+  if ([string]::IsNullOrEmpty($s) -or $lang -eq 'en') { return $s }
+  $out = $s -replace '\|\s*Fujiheng\b', '| FUJIHENG'
+  if ($lang -eq 'es') {
+    $pairs = @(
+      @('Diesel Welder Generator', 'Motosoldadora Diésel'),
+      @('Welder Generator', 'Motosoldadora'),
+      @('Silent Diesel Generator', 'Generador Diésel Silencioso'),
+      @('Tri-Fuel Inverter Generator', 'Generador Inverter Tri-Combustible'),
+      @('Inverter Generator', 'Generador Inverter'),
+      @('Diesel Generator Set Manufacturer', 'Fabricante de Generadores Diésel'),
+      @('Gasoline Generator Set Manufacturer', 'Fabricante de Generadores a Gasolina'),
+      @('Generator Set Manufacturer', 'Fabricante de Generadores'),
+      @('Diesel Generator', 'Generador Diésel'),
+      @('Gasoline Generator', 'Generador a Gasolina'),
+      @('Generator Sets', 'Grupos Electrógenos'),
+      @('Generator', 'Generador'),
+      @('Diesel Engine Manufacturer', 'Fabricante de Motores Diésel'),
+      @('Gasoline Engine Manufacturer', 'Fabricante de Motores a Gasolina'),
+      @('Engine Manufacturer', 'Fabricante de Motores'),
+      @('Air-Cooled Diesel Engine', 'Motor Diésel Enfriado por Aire'),
+      @('Diesel Engine', 'Motor Diésel'),
+      @('Gasoline Engine', 'Motor a Gasolina'),
+      @('V-Twin Diesel', 'Diésel Bicilíndrico V-Twin'),
+      @('Engine', 'Motor'),
+      @('High-Pressure Cast-Iron Diesel Water Pump', 'Motobomba Diésel Alta Presión Hierro Fundido'),
+      @('High-Pressure Diesel Water Pump', 'Motobomba Diésel de Alta Presión'),
+      @('Diesel Water Pump', 'Motobomba Diésel'),
+      @('Gasoline Water Pump', 'Motobomba a Gasolina'),
+      @('Water Pump Manufacturer', 'Fabricante de Motobombas de Agua'),
+      @('Water Pumps', 'Motobombas de Agua'),
+      @('Water Pump', 'Motobomba de Agua'),
+      @('Vibratory Plate Compactor', 'Plancha Compactadora Vibratoria'),
+      @('Plate Compactor', 'Plancha Compactadora'),
+      @('Tamping Rammer', 'Apisonadora Tipo Bailarina'),
+      @('Concrete Cutter', 'Cortadora de Concreto'),
+      @('Power Trowel', 'Allanadora de Concreto'),
+      @('Concrete Vibrator', 'Vibrador de Concreto'),
+      @('Construction Machinery', 'Maquinaria de Construcción'),
+      @('Diesel Power Tiller', 'Motocultor Diésel'),
+      @('Gasoline Power Tiller', 'Motocultor a Gasolina'),
+      @('Power Tiller', 'Motocultor'),
+      @('Agricultural Machinery', 'Maquinaria Agrícola'),
+      @('Pressure Washer', 'Hidrolavadora de Alta Presión'),
+      @('Power Sprayer', 'Fumigadora Motorizada'),
+      @('Garden Machinery', 'Maquinaria de Jardín'),
+      @('Engineering Buying Guides', 'Guías Técnicas de Compra'),
+      @('Buying Guide', 'Guía de Compra'),
+      @('Request a quote or drawing.', 'Solicite cotización FOB o plano CAD.'),
+      @('Request a quote.', 'Solicite cotización directa de fábrica.'),
+      @('is a ', 'es un '),
+      @('Manufacturer', 'Fabricante'),
+      @('Supplier', 'Proveedor'),
+      @('Wholesale', 'Mayorista'),
+      @('Industrial', 'Industrial')
+    )
+    foreach ($pair in $pairs) { $out = [regex]::Replace($out, [regex]::Escape($pair[0]), $pair[1], 'IgnoreCase') }
+  } elseif ($lang -eq 'pt') {
+    $pairs = @(
+      @('Diesel Welder Generator', 'Motosolda Diesel'),
+      @('Welder Generator', 'Motosolda'),
+      @('Silent Diesel Generator', 'Gerador Diesel Silencioso'),
+      @('Tri-Fuel Inverter Generator', 'Gerador Inverter Tri-Combustível'),
+      @('Inverter Generator', 'Gerador Inverter'),
+      @('Diesel Generator Set Manufacturer', 'Fabricante de Geradores Diesel'),
+      @('Gasoline Generator Set Manufacturer', 'Fabricante de Geradores a Gasolina'),
+      @('Generator Set Manufacturer', 'Fabricante de Geradores'),
+      @('Diesel Generator', 'Gerador Diesel'),
+      @('Gasoline Generator', 'Gerador a Gasolina'),
+      @('Generator Sets', 'Grupos Geradores'),
+      @('Generator', 'Gerador'),
+      @('Diesel Engine Manufacturer', 'Fabricante de Motores Diesel'),
+      @('Gasoline Engine Manufacturer', 'Fabricante de Motores a Gasolina'),
+      @('Engine Manufacturer', 'Fabricante de Motores'),
+      @('Air-Cooled Diesel Engine', 'Motor Diesel Refrigerado a Ar'),
+      @('Diesel Engine', 'Motor Diesel'),
+      @('Gasoline Engine', 'Motor a Gasolina'),
+      @('V-Twin Diesel', 'Diesel Bicilíndrico V-Twin'),
+      @('Engine', 'Motor'),
+      @('High-Pressure Cast-Iron Diesel Water Pump', 'Motobomba Diesel Alta Pressão Ferro Fundido'),
+      @('High-Pressure Diesel Water Pump', 'Motobomba Diesel de Alta Pressão'),
+      @('Diesel Water Pump', 'Motobomba Diesel'),
+      @('Gasoline Water Pump', 'Motobomba a Gasolina'),
+      @('Water Pump Manufacturer', "Fabricante de Motobombas d'Água"),
+      @('Water Pumps', "Motobombas d'Água"),
+      @('Water Pump', "Motobomba d'Água"),
+      @('Vibratory Plate Compactor', 'Placa Vibratória Compactadora'),
+      @('Plate Compactor', 'Placa Vibratória'),
+      @('Tamping Rammer', 'Compactador de Percussão'),
+      @('Concrete Cutter', 'Cortadora de Piso e Concreto'),
+      @('Power Trowel', 'Acabadora de Piso'),
+      @('Concrete Vibrator', 'Vibrador de Concreto'),
+      @('Construction Machinery', 'Máquinas para Construção'),
+      @('Diesel Power Tiller', 'Motocultivador Diesel'),
+      @('Gasoline Power Tiller', 'Motocultivador a Gasolina'),
+      @('Power Tiller', 'Motocultivador'),
+      @('Agricultural Machinery', 'Máquinas Agrícolas'),
+      @('Pressure Washer', 'Lavadora de Alta Pressão'),
+      @('Power Sprayer', 'Pulverizador Motorizado'),
+      @('Garden Machinery', 'Máquinas para Jardinagem'),
+      @('Engineering Buying Guides', 'Guias Técnicos de Compra'),
+      @('Buying Guide', 'Guia de Compra'),
+      @('Request a quote or drawing.', 'Solicite orçamento FOB ou desenho CAD.'),
+      @('Request a quote.', 'Solicite orçamento direto de fábrica.'),
+      @('is a ', 'é um '),
+      @('Manufacturer', 'Fabricante'),
+      @('Supplier', 'Fornecedor'),
+      @('Wholesale', 'Atacado')
+    )
+    foreach ($pair in $pairs) { $out = [regex]::Replace($out, [regex]::Escape($pair[0]), $pair[1], 'IgnoreCase') }
+  }
+  return $out
+}
+
 function JsonEsc([string]$s) {
   if ([string]::IsNullOrEmpty($s)) { return '' }
   return ($s -replace '\\', '\\\\' -replace '"', '\"' -replace "`r|`n", ' ')
@@ -449,52 +576,84 @@ function JsonEsc([string]$s) {
 
 function New-InnerSchema($L, [string]$pageType, [string]$pagePath, [string]$pageName, [string]$pageDesc, [array]$crumbs, [string]$imgPath = '/assets/images/hero-rammer-2560.jpg') {
   $p = $L.prefix
-  $url = "$($cfg.domain)$p$pagePath"
+  $np = Norm-Path $pagePath
+  $url = if ($np -eq '/') { if ($p) { "$($cfg.domain)$p/" } else { "$($cfg.domain)/" } } else { "$($cfg.domain)$p$np" }
   $fullImg = if ($imgPath -match '^https?://') { $imgPath } else { "$($cfg.domain)$imgPath" }
+  $locName = Localize-Text $pageName $L.code
+  $locDesc = Localize-Text $pageDesc $L.code
   $pos = 1
   $crumbItems = ($crumbs | ForEach-Object {
-    $cUrl = if ($_.u -eq '/') { if ($p) { "$($cfg.domain)$p/" } else { "$($cfg.domain)/" } } else { "$($cfg.domain)$p$($_.u)" }
-    $obj = "{`"@type`":`"ListItem`",`"position`":$pos,`"name`":`"$(JsonEsc $_.n)`",`"item`":`"$cUrl`"}"
+    $cu = Norm-Path $_.u
+    $cUrl = if ($cu -eq '/') { if ($p) { "$($cfg.domain)$p/" } else { "$($cfg.domain)/" } } else { "$($cfg.domain)$p$cu" }
+    $obj = "{`"@type`":`"ListItem`",`"position`":$pos,`"name`":`"$(JsonEsc (Localize-Text $_.n $L.code))`",`"item`":`"$cUrl`"}"
     $pos++
     $obj
   }) -join ','
   $extraFields = if ($pageType -eq 'TechArticle') {
-    ",`"headline`":`"$(JsonEsc $pageName)`",`"datePublished`":`"$buildDate`",`"author`":{`"@id`":`"$($cfg.domain)/#organization`"},`"publisher`":{`"@id`":`"$($cfg.domain)/#organization`"},`"image`":`"$fullImg`""
+    ",`"headline`":`"$(JsonEsc $locName)`",`"datePublished`":`"$buildDate`",`"dateModified`":`"$buildDate`",`"author`":{`"@type`":`"Person`",`"name`":`"Noah Sun`",`"jobTitle`":`"Export Sales Manager`",`"worksFor`":{`"@id`":`"$($cfg.domain)/#organization`"}},`"publisher`":{`"@id`":`"$($cfg.domain)/#organization`"},`"image`":`"$fullImg`""
   } elseif ($pageType -eq 'Service') {
     ",`"provider`":{`"@id`":`"$($cfg.domain)/#organization`"},`"areaServed`":[`"Latin America`",`"North America`",`"Europe`",`"Global`"]"
   } else { '' }
-  return "{`"@context`":`"https://schema.org`",`"@graph`":[{`"@type`":`"BreadcrumbList`",`"itemListElement`":[$crumbItems]},{`"@type`":`"$pageType`",`"name`":`"$(JsonEsc $pageName)`",`"description`":`"$(JsonEsc $pageDesc)`",`"url`":`"$url`"$extraFields}]}"
+  return "{`"@context`":`"https://schema.org`",`"@graph`":[{`"@type`":`"BreadcrumbList`",`"itemListElement`":[$crumbItems]},{`"@type`":`"$pageType`",`"name`":`"$(JsonEsc $locName)`",`"description`":`"$(JsonEsc $locDesc)`",`"url`":`"$url`"$extraFields}]}"
 }
 
-function Trim-Meta([string]$s, [int]$maxLen) {
+function Trim-Meta([string]$s, [int]$maxLen, [switch]$isTitle) {
   if ([string]::IsNullOrEmpty($s)) { return '' }
   $t = ($s -replace '\s+', ' ').Trim()
+  $t = $t -replace '\|\s*Fujiheng\b', '| FUJIHENG'
   if ($t.Length -le $maxLen) { return $t }
-  $cut = $t.Substring(0, $maxLen - 1)
+  if ($isTitle -and $t -match '\|\s*FUJIHENG$') {
+    $core = ($t -replace '\s*\|\s*FUJIHENG$', '').Trim()
+    $limit = $maxLen - 11
+    if ($core.Length -gt $limit) {
+      # Drop secondary pipe segment cleanly if present
+      if ($core.Contains('|')) {
+        $seg0 = ($core -split '\|')[0].Trim()
+        if ($seg0.Length -ge 18 -and $seg0.Length -le $limit) { return "$seg0 | FUJIHENG" }
+      }
+      $cut = $core.Substring(0, $limit)
+      $sp = $cut.LastIndexOf(' ')
+      if ($sp -gt [int]($limit * 0.55)) { $cut = $cut.Substring(0, $sp) }
+      $core = $cut.TrimEnd(' ', ',', '-', '|', ':', ';', '.', '&')
+    }
+    return "$core | FUJIHENG"
+  }
+  $cut = $t.Substring(0, $maxLen)
+  $lastDot = $cut.LastIndexOf('.')
+  if ($lastDot -gt [int]($maxLen * 0.65)) { return $cut.Substring(0, $lastDot + 1).Trim() }
   $lastSp = $cut.LastIndexOf(' ')
   if ($lastSp -gt [int]($maxLen * 0.65)) { $cut = $cut.Substring(0, $lastSp) }
-  return ($cut.TrimEnd(' ', ',', '-', '|', ':', ';', '.') + '...')
+  return ($cut.TrimEnd(' ', ',', '-', '|', ':', ';', '&') + '.')
 }
 
 function Render-Layout($L, [string]$canonicalPath, [string]$title, [string]$desc, [string]$bodyHtml, [string]$extraJsonLd = '', [string]$keywords = '', [string]$ogImage = '/assets/images/hero-rammer-2560.jpg') {
   $p = $L.prefix
-  $title = Trim-Meta $title 68
-  $desc  = Trim-Meta $desc 164
+  $np = Norm-Path $canonicalPath
+  $title = Trim-Meta (Localize-Text $title $L.code) 62 -isTitle
+  $desc  = Trim-Meta (Localize-Text $desc $L.code) 158
   $fullOgImg = if ($ogImage -match '^https?://') { $ogImage } else { "$($cfg.domain)$ogImage" }
-  $fullCanon = "$($cfg.domain)$p$canonicalPath"
-  if ($canonicalPath -eq '/') {
-    $fullCanon = if ($p -eq '') { "$($cfg.domain)/" } else { "$($cfg.domain)$p/" }
-  }
-  $enHref = "$($cfg.domain)$canonicalPath"
-  $esHref = "$($cfg.domain)/es$canonicalPath"
-  $ptHref = "$($cfg.domain)/pt$canonicalPath"
+  $fullCanon = if ($np -eq '/') { if ($p -eq '') { "$($cfg.domain)/" } else { "$($cfg.domain)$p/" } } else { "$($cfg.domain)$p$np" }
+  $enHref = if ($np -eq '/') { "$($cfg.domain)/" } else { "$($cfg.domain)$np" }
+  $esHref = if ($np -eq '/') { "$($cfg.domain)/es/" } else { "$($cfg.domain)/es$np" }
+  $ptHref = if ($np -eq '/') { "$($cfg.domain)/pt/" } else { "$($cfg.domain)/pt$np" }
 
-  $enSwitch = if ($canonicalPath -eq '/') { '/' } else { $canonicalPath }
-  $esSwitch = if ($canonicalPath -eq '/') { '/es/' } else { "/es$canonicalPath" }
-  $ptSwitch = if ($canonicalPath -eq '/') { '/pt/' } else { "/pt$canonicalPath" }
+  $enSwitch = $np
+  $esSwitch = if ($np -eq '/') { '/es/' } else { "/es$np" }
+  $ptSwitch = if ($np -eq '/') { '/pt/' } else { "/pt$np" }
 
   $extraLdTag = if ($extraJsonLd) { "<script type=`"application/ld+json`">$extraJsonLd</script>" } else { '' }
-  $kwMetaTag  = if ($keywords) { "`n  <meta name=`"keywords`" content=`"$(HtmlEsc $keywords)`">" } else { '' }
+
+  # Auto-optimize image loading attributes across all 414 pages (LCP fetchpriority=high on slide 1, lazy on all below-fold images)
+  $bodyHtml = [regex]::Replace($bodyHtml, '<img\b([^>]*)>', {
+    param($m)
+    $attrs = $m.Groups[1].Value
+    if ($attrs -match 'hero-rammer-2560\.jpg') {
+      if ($attrs -notmatch 'fetchpriority=') { $attrs += ' fetchpriority="high" decoding="async"' }
+      return "<img$attrs>"
+    }
+    if ($attrs -notmatch 'loading=') { $attrs += ' loading="lazy" decoding="async"' }
+    return "<img$attrs>"
+  })
 
   return @"
 <!DOCTYPE html>
@@ -502,8 +661,10 @@ function Render-Layout($L, [string]$canonicalPath, [string]$title, [string]$desc
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon.png">
   <title>$(HtmlEsc $title)</title>
-  <meta name="description" content="$(HtmlEsc $desc)">$kwMetaTag
+  <meta name="description" content="$(HtmlEsc $desc)">
   <link rel="canonical" href="$fullCanon">
   <link rel="alternate" hreflang="en" href="$enHref">
   <link rel="alternate" hreflang="es" href="$esHref">
@@ -704,6 +865,8 @@ $analyticsHead
       <div class="footer-bottom">
         <span>© 2026 $($cfg.legalName) All Rights Reserved.</span>
         <div class="footer-socials">
+          <a href="$p/privacy-policy/">Privacy Policy</a>
+          <a href="$p/terms/">Terms of Use</a>
           <a href="$($cfg.social.linkedin)" target="_blank" rel="noopener">LinkedIn</a>
           <a href="$($cfg.social.youtube)" target="_blank" rel="noopener">YouTube</a>
           <a href="$($cfg.social.facebook)" target="_blank" rel="noopener">Facebook</a>
@@ -745,21 +908,24 @@ $analyticsHead
 "@
 }
 
-function Add-SitemapUrl([string]$canonicalPath) {
-  $en = "$($cfg.domain)$canonicalPath"
-  $es = "$($cfg.domain)/es$canonicalPath"
-  $pt = "$($cfg.domain)/pt$canonicalPath"
-  $entry = @"
+function Add-SitemapUrl([string]$canonicalPath, [string]$realLastmod = '') {
+  $np = Norm-Path $canonicalPath
+  $en = if ($np -eq '/') { "$($cfg.domain)/" } else { "$($cfg.domain)$np" }
+  $es = if ($np -eq '/') { "$($cfg.domain)/es/" } else { "$($cfg.domain)/es$np" }
+  $pt = if ($np -eq '/') { "$($cfg.domain)/pt/" } else { "$($cfg.domain)/pt$np" }
+  $lmTag = if ($realLastmod) { "`n    <lastmod>$realLastmod</lastmod>" } else { '' }
+  foreach ($locUrl in @($en, $es, $pt)) {
+    $entry = @"
   <url>
-    <loc>$en</loc>
+    <loc>$locUrl</loc>
     <xhtml:link rel="alternate" hreflang="en" href="$en"/>
     <xhtml:link rel="alternate" hreflang="es" href="$es"/>
     <xhtml:link rel="alternate" hreflang="pt" href="$pt"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="$en"/>
-    <lastmod>$buildDate</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="$en"/>$lmTag
   </url>
 "@
-  $sitemapEntries.Add($entry)
+    $sitemapEntries.Add($entry)
+  }
 }
 
 # ==================== BUILD ALL 3 LANGUAGES (EN / ES / PT) ====================
@@ -942,7 +1108,13 @@ foreach ($L in $LANGS) {
           <div class="industry-kicker" id="indKicker">$($L.ui.indInitK)</div>
           <h3 id="indTitle">$($L.ui.indInitT)</h3>
           <p id="indDesc">$($L.ui.indInitD)</p>
-          <div><button class="pill-btn pill-dark add-quote" data-id="OEM-SOLUTION" data-name="Regional Distributor / OEM Solution" data-spec="Americas 60Hz / Europe 50Hz">$($L.hero.quote)</button></div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+            <button class="pill-btn pill-dark add-quote" data-id="OEM-SOLUTION" data-name="Regional Distributor / OEM Solution" data-spec="Americas 60Hz / Europe 50Hz">$($L.hero.quote)</button>
+            <a href="$p/applications/standby-and-site-power/" class="text-link">Standby ›</a>
+            <a href="$p/applications/irrigation-and-drainage/" class="text-link">Irrigation ›</a>
+            <a href="$p/applications/road-and-concrete-works/" class="text-link">Construction ›</a>
+            <a href="$p/applications/farm-mechanisation/" class="text-link">Agriculture ›</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1114,7 +1286,7 @@ $homeNewsRows
       <input type="search" id="catalogSearch" class="search-box" placeholder="$($L.ui.searchPh)">
     </div>
   </div>
-  <main class="catalog-wrap"><div class="catalog-grid">$allCardsHtml</div></main>
+  <main class="catalog-wrap"><h2 class="sr-only">$($L.ui.allProducts) ($($products.Count))</h2><div class="catalog-grid">$allCardsHtml</div></main>
 "@
   $allProdLd = New-InnerSchema $L 'CollectionPage' '/products/' "$($L.ui.allProducts) ($($products.Count))" "Browse all $($products.Count) Fujiheng engines, generator sets, water pumps, construction, agricultural and garden machinery models." @(@{n=$L.nav.home;u='/'},@{n=$L.ui.allProducts;u='/products/'}) '/assets/images/prod-generator.png'
   Write-DistFile "$p/products/index.html" (Render-Layout $L '/products/' "$($L.ui.allProducts) — $($products.Count) Engines, Generators & Power Machinery | FUJIHENG" "Browse all $($products.Count) Fujiheng engines, generator sets, water pumps, construction, agricultural and garden machinery models." $catalogBody $allProdLd '' '/assets/images/prod-generator.png')
@@ -1195,7 +1367,7 @@ $homeNewsRows
       <input type="search" id="catalogSearch" class="search-box" placeholder="$($L.ui.searchPh)">
     </div>
   </div>
-  <main class="catalog-wrap"><div class="catalog-grid">$cards</div></main>
+  <main class="catalog-wrap"><h2 class="sr-only">$(HtmlEsc $catDisplayH1) Models</h2><div class="catalog-grid">$cards</div></main>
 "@
     $catOgImg = Get-CategoryImage $mainCat
     $catLd = New-InnerSchema $L 'CollectionPage' $cPath $catDisplayH1 $cat.description @(@{n=$L.nav.home;u='/'},@{n=$L.nav.products;u='/products/'},@{n=$catDisplayH1;u=$cPath}) $catOgImg
@@ -1222,6 +1394,10 @@ $homeNewsRows
     $shortSpec = ($props | Select-Object -First 2 | ForEach-Object { "$($_.value)" }) -join ' · '
 
     $prodKw = if ($prod.PSObject.Properties['keywords'] -and $prod.keywords) { "$($prod.keywords)" } else { "$sku, FUJIHENG, FSH, $catSlug, OEM China manufacturer" }
+    $prodUrl = "$($cfg.domain)$p$(Norm-Path $prod.path)"
+    $catUrl  = "$($cfg.domain)$p/products/$catSlug/"
+    $homeUrl = if ($p) { "$($cfg.domain)$p/" } else { "$($cfg.domain)/" }
+    $locProdDesc = Localize-Text $prod.description $L.code
     $prodLd = @"
 {
   "@context": "https://schema.org",
@@ -1229,24 +1405,23 @@ $homeNewsRows
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {"@type":"ListItem","position":1,"name":"Home","item":"$($cfg.domain)$p/"},
-        {"@type":"ListItem","position":2,"name":"$(HtmlEsc $catSlug)","item":"$($cfg.domain)$p/products/$catSlug"},
-        {"@type":"ListItem","position":3,"name":"$(HtmlEsc $sku)","item":"$($cfg.domain)$p$($prod.path)"}
+        {"@type":"ListItem","position":1,"name":"$(JsonEsc $L.nav.home)","item":"$homeUrl"},
+        {"@type":"ListItem","position":2,"name":"$(JsonEsc $catSlug)","item":"$catUrl"},
+        {"@type":"ListItem","position":3,"name":"$(JsonEsc $sku)","item":"$prodUrl"}
       ]
     },
     {
       "@type": "Product",
-      "name": "$(HtmlEsc $sku)",
-      "sku": "$(HtmlEsc $sku)",
-      "mpn": "$(HtmlEsc $sku)",
-      "description": "$(HtmlEsc $prod.description)",
-      "keywords": "$(HtmlEsc $prodKw)",
+      "name": "$(JsonEsc $sku)",
+      "sku": "$(JsonEsc $sku)",
+      "mpn": "$(JsonEsc $sku)",
+      "description": "$(JsonEsc $locProdDesc)",
       "image": "$($cfg.domain)$img",
       "brand": {"@type":"Brand","name":"FUJIHENG"},
       "manufacturer": {"@id":"$($cfg.domain)/#organization"},
       "offers": {
         "@type": "Offer",
-        "url": "$($cfg.domain)$p$($prod.path)",
+        "url": "$prodUrl",
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock",
         "itemCondition": "https://schema.org/NewCondition",
@@ -1350,7 +1525,7 @@ $homeNewsRows
     <h1>Engineering & Buying Guides</h1>
     <p>Technical checklists written for equipment OEMs, regional importers, and distributors across Latin America, North America, and Europe.</p>
   </section>
-  <section class="editorial-section"><div class="container-narrow"><div class="editorial-grid">$guideCards</div></div></section>
+  <section class="editorial-section"><div class="container-narrow"><h2 class="sr-only">OEM Buying &amp; Engineering Guides</h2><div class="editorial-grid">$guideCards</div></div></section>
 "@ $guidesIdxLd '' '/assets/images/mfg-dyno.jpg')
   $totalFiles++
   if ($L.code -eq 'en') { Add-SitemapUrl '/guides/' }
@@ -1385,17 +1560,78 @@ $homeNewsRows
   # 6. 4 APPLICATIONS + CORE TRUST PAGES (about, certifications, high-power-generators)
   foreach ($a in $apps) {
     $appOgImg = if ($a.path -match 'irrigation') { '/assets/images/ind-irrigation.jpg' } elseif ($a.path -match 'road|concrete') { '/assets/images/ind-construction.jpg' } elseif ($a.path -match 'farm') { '/assets/images/hero-tiller-2560.jpg' } else { '/assets/images/ind-standby.jpg' }
+    $appExtraHtml = if ($a.path -match 'irrigation') {
+      @"
+    <h2>Operating Requirements for Agricultural Irrigation &amp; Rural Firefighting</h2>
+    <p>Field irrigation, hillside orchard spraying, and emergency rural firefighting demand continuous-duty pumping under silty water conditions, long hose friction losses, and remote locations without reliable grid electricity. Selecting the correct pump volute material (die-cast aluminum for high-volume flat-field transfer vs. heavy cast-iron high-pressure volutes for 65m to 105m vertical lift heads) prevents cavitation, mechanical seal burnout, and premature impeller wear.</p>
+    <h2>Recommended FUJIHENG Water Pump &amp; Engine Configurations</h2>
+    <p>Our Yancheng factory supplies complete engine-driven water pump sets paired with Honda GX-class gasoline engines (<a href="$p/products/engines/fsh160/" class="text-link">FSH160</a> / <a href="$p/products/engines/fsh200/" class="text-link">FSH200</a>) and Yanmar 186FA-class air-cooled diesel engines (<a href="$p/products/engines/fsh186fa/" class="text-link">FSH186FA</a>):</p>
+    <ul>
+      <li><strong>2-Inch to 4-Inch Self-Priming Aluminum Transfer Pumps</strong>: <a href="$p/products/water-pumps/fshwp30/" class="text-link">FSHWP30</a>, <a href="$p/products/water-pumps/fshwp40/" class="text-link">FSHWP40</a>, and diesel <a href="$p/products/water-pumps/fshwp40d/" class="text-link">FSHWP40D</a> deliver 30 to 96 m³/h flow with 28-32 m head for farmland drainage, flood relief, and tank transfer.</li>
+      <li><strong>High-Pressure Cast-Iron Diesel Pumps (Up to 105m Head / 1.2 MPa)</strong>: <a href="$p/products/water-pumps/wp20i/" class="text-link">WP20I</a>, <a href="$p/products/water-pumps/wp30i/" class="text-link">WP30I</a>, and <a href="$p/products/water-pumps/wp40i-2/" class="text-link">WP40I-2</a> feature 12V electric start, heavy tubular roll cages, and Camlock/Storz couplings for forest firefighting and mountain drip-irrigation mains.</li>
+      <li><strong>6-Inch High-Volume Diesel Dewatering</strong>: <a href="$p/products/water-pumps/fshwp60d/" class="text-link">FSHWP60D</a> engineered for municipal drainage and large agricultural canals.</li>
+    </ul>
+    <h2>Export Packaging, Mixed Containers &amp; 5-Year Spare Parts</h2>
+    <p>All pumps are hydro-tested before crating and shipped with spare mechanical seals, strainers, hose clamps, and trilingual EN/ES/PT manuals. Distributors can consolidate water pumps alongside engines and generators in mixed 20GP or 40HQ containers FOB Shanghai or Ningbo with a 15-25 day standard lead time. See our full <a href="$p/products/water-pumps/" class="text-link">12 Water Pump Models</a> or review our <a href="$p/news/high-pressure-diesel-firefighting-irrigation-pump-105m-head-guide/" class="text-link">105m High-Pressure Pump Selection Guide</a>.</p>
+"@
+    } elseif ($a.path -match 'road|concrete') {
+      @"
+    <h2>Jobsite Durability Requirements for Road Compaction &amp; Concrete Finishing</h2>
+    <p>Municipal road maintenance, utility trench backfilling, paving preparation, and commercial slab finishing subject light construction machinery to extreme high-frequency shock, silica dust, and continuous multi-shift rental abuse. Rental fleets and contractors across Latin America, North America, and Europe prioritize vibration-isolated guide handles, sealed oil-bath eccentric exciters, dual-element cyclone air filtration, and rapid spare-parts availability.</p>
+    <h2>Recommended FUJIHENG Construction Equipment Lineup</h2>
+    <p>Built on standardized Honda GX160/GX390 and Robin EY20-class power plants, our <a href="$p/products/construction-machinery/" class="text-link">12 Construction Machinery Models</a> minimize fleet maintenance complexity:</p>
+    <ul>
+      <li><strong>Heavy-Duty Tamping Rammers</strong>: <a href="$p/products/construction-machinery/rm80/" class="text-link">RM80</a> delivers 1,000 kg impact force at 650-700 blows/min with reinforced German-style polyurethane bellows for cohesive clay and trench compaction.</li>
+      <li><strong>Forward &amp; Reversible Vibratory Plate Compactors</strong>: <a href="$p/products/construction-machinery/fshc-60/" class="text-link">FSHC-60</a>, <a href="$p/products/construction-machinery/fshc-90/" class="text-link">FSHC-90</a>, <a href="$p/products/construction-machinery/fshc-90t/" class="text-link">FSHC-90T</a>, <a href="$p/products/construction-machinery/fshc-100/" class="text-link">FSHC-100</a>, <a href="$p/products/construction-machinery/fshc-160/" class="text-link">FSHC-160</a>, and <a href="$p/products/construction-machinery/fshc-330/" class="text-link">FSHC-330</a> cover 60 kg asphalt patching up to 330 kg heavy hydraulic reversible base-course compaction.</li>
+      <li><strong>Concrete Cutters &amp; Power Trowels</strong>: <a href="$p/products/construction-machinery/fshct400/" class="text-link">FSHCT400</a> / <a href="$p/products/construction-machinery/fshct500/" class="text-link">FSHCT500</a> walk-behind saws and <a href="$p/products/construction-machinery/fshs100/" class="text-link">FSHS100</a> power trowels powered by <a href="$p/products/engines/fsh390/" class="text-link">FSH390</a> 13 HP engines.</li>
+    </ul>
+    <h2>OEM Fleet Branding &amp; Mixed Container Consolidation</h2>
+    <p>We support custom rental-fleet powder-coat colors (safety yellow, orange, blue), laser-etched serial plates, and 2% wear-part kits (V-belts, shock mounts, clutch shoes, bellows) packed inside mixed 20GP/40HQ shipments. Explore our <a href="$p/customization/" class="text-link">OEM Customization Program</a> and <a href="$p/certifications/" class="text-link">ISO 9001 &amp; SGS Quality Testing</a>.</p>
+"@
+    } elseif ($a.path -match 'farm') {
+      @"
+    <h2>Compact Mechanization for Orchards, Greenhouses &amp; Terraced Farmland</h2>
+    <p>While 200+ HP tractors dominate open-plain estates, millions of hectares of orchards, vineyards, vegetable greenhouses, tea plantations, and sloped mountain farms rely on agile, high-torque rotary power tillers and compact diesel engines. Key engineering requirements include full gear-driven cast-iron transmission boxes (eliminating belt slippage in wet clay), oil-bath air cleaners for dusty soil, adjustable 100-135 cm rotary blade assemblies, and multi-implement compatibility (furrow plows, ridgers, paddy wheels).</p>
+    <h2>Recommended FUJIHENG Agricultural Tillers &amp; Diesel Engines</h2>
+    <p>Our <a href="$p/products/agricultural-machinery/" class="text-link">8 Agricultural Power Tiller Models</a> combine low fuel consumption with rugged gearbox longevity:</p>
+    <ul>
+      <li><strong>Direct-Injection Diesel Power Tillers (100-135 cm Width)</strong>: <a href="$p/products/agricultural-machinery/wg4-0-100fc-zc/" class="text-link">WG4.0-100FC-ZC</a>, <a href="$p/products/agricultural-machinery/wg4-5-105fc-zc/" class="text-link">WG4.5-105FC-ZC</a>, <a href="$p/products/agricultural-machinery/wg6-5-135fc-zc/" class="text-link">WG6.5-135FC-ZC</a>, and flagship <a href="$p/products/agricultural-machinery/wg7-5-135fc-zc/" class="text-link">WG7.5-135FC-ZC</a> powered by FSH173F-FSH192F diesel engines with 32-40 rotary blades and electric start options.</li>
+      <li><strong>Gasoline OHV Rotary Cultivators</strong>: <a href="$p/products/agricultural-machinery/wg4-0-95fq-d/" class="text-link">WG4.0-95FQ-D</a>, <a href="$p/products/agricultural-machinery/wg4-0-100fq-zc/" class="text-link">WG4.0-100FQ-ZC</a>, <a href="$p/products/agricultural-machinery/wg4-5-105fq-zc/" class="text-link">WG4.5-105FQ-ZC</a>, and <a href="$p/products/agricultural-machinery/wg6-5-135fq-zc/" class="text-link">WG6.5-135FQ-ZC</a> for lightweight orchard and nursery tillage.</li>
+      <li><strong>High-Pressure Orchard Sprayers &amp; Washers</strong>: Pair with our <a href="$p/products/garden-machinery/" class="text-link">Garden &amp; Power Sprayer Series</a> for complete agricultural dealer portfolios.</li>
+    </ul>
+    <h2>Container Loading &amp; Regional Dealer Support</h2>
+    <p>Knocked-down steel-framed export cartons optimize 40HQ loading (up to 144 units of WG6.5-135FC-ZC per 40HQ) with EN/ES/PT assembly manuals and 5-year gearbox, clutch, and tine spare-parts continuity. Read our <a href="$p/news/xinjiang-beidou-large-tractors-precision-farming-2026/" class="text-link">Smart Agriculture Mechanization Report</a>.</p>
+"@
+    } else {
+      @"
+    <h2>60Hz Americas vs. 50Hz Europe Standby Power Engineering</h2>
+    <p>Commercial facilities, telecom towers, hospitals, cold-chain warehouses, farms, and residential backup buyers require uninterrupted power configured accurately for local grid standards before factory dispatch. Latin American and North American buyers (Mexico, Colombia, Peru, Ecuador, Brazil, USA, Canada) specify 60Hz (110/220V, 120/240V, or 127/220V) with NEMA/twist-lock panels, while European, UK, and Chilean/Argentine grids require 50Hz (230/400V) with Schuko/CEE sockets and CE compliance.</p>
+    <h2>Recommended FUJIHENG Generator &amp; Welder Portfolios</h2>
+    <p>Spanning 1.2 kW portable inverters up to 1,000 kW industrial containerized gensets, our <a href="$p/products/generators/" class="text-link">31 Generator &amp; Welder Models</a> cover every commercial tier:</p>
+    <ul>
+      <li><strong>Pure Sine Wave Tri-Fuel Inverter Generators</strong>: <a href="$p/products/generators/fsh3000i/" class="text-link">FSH3000i</a>, <a href="$p/products/generators/fsh5500ie/" class="text-link">FSH5500iE</a>, and <a href="$p/products/generators/fsh9000ie/" class="text-link">FSH9000iE</a> run on Gasoline, LPG, or Natural Gas with low-THD output safe for servers, medical equipment, and inverter air conditioners.</li>
+      <li><strong>68-72 dB(A) Silent Diesel Generators (ATS Ready)</strong>: <a href="$p/products/generators/fsh6500ds/" class="text-link">FSH6500DS</a>, <a href="$p/products/generators/fsh7500ds/" class="text-link">FSH7500DS</a>, <a href="$p/products/generators/fsh8500ds/" class="text-link">FSH8500DS</a>, and <a href="$p/products/generators/fsh11000ds/" class="text-link">FSH11000DS</a> feature 100% pure copper AVR alternators, digital controllers, and acoustic powder-coated canopies (up to 72 units per 40HQ).</li>
+      <li><strong>Diesel Welder-Generators &amp; High-Power 20-1,000 kW Sets</strong>: <a href="$p/products/generators/fsh6500dew/" class="text-link">FSH6500DW</a> / <a href="$p/products/generators/fsh7500dew/" class="text-link">FSH7500DW</a> (180-200A field welding) and our <a href="$p/high-power-generators/" class="text-link">20-1,000 kW Water-Cooled Industrial Gensets</a>.</li>
+    </ul>
+    <h2>100% PLC Dynamic Load-Bank Verification</h2>
+    <p>Every generator set completes 0% to 110% overload testing at our Yancheng factory prior to export crating, backed by ISO 9001, CE, SGS verification and a 5-year spare-parts guarantee. Review our <a href="$p/news/silent-diesel-generator-60hz-latin-america-50hz-europe-checklist/" class="text-link">60Hz/50Hz Generator Export Checklist</a> or <a href="$p/guides/" class="text-link">Engineering Buying Guides</a>.</p>
+"@
+    }
     $aBody = @"
   <section class="page-hero">
     <div class="breadcrumb"><a href="$($p)/">$($L.nav.home)</a> / $($L.nav.apps)</div>
-    <h1>$(HtmlEsc $a.h1)</h1>
-    <p>$(HtmlEsc $a.description)</p>
+    <h1>$(HtmlEsc (Localize-Text $a.h1 $L.code))</h1>
+    <p>$(HtmlEsc (Localize-Text $a.description $L.code))</p>
   </section>
   <article class="article-wrap">
-    <p>$(HtmlEsc $a.description)</p>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px;">
-      <a href="$p/products/" class="pill-btn pill-dark">Explore Matching Equipment</a>
-      <button class="pill-btn pill-outline-dark add-quote" data-id="APP-RFQ" data-name="Application Solution: $(HtmlEsc $a.h1)" data-spec="60Hz / 50Hz Configuration">Request Application Quote</button>
+    <div style="border-radius:12px;overflow:hidden;margin-bottom:28px;box-shadow:0 12px 32px rgba(0,0,0,0.06);">
+      <img src="$appOgImg" alt="$(HtmlEsc $a.h1)" style="width:100%;max-height:420px;object-fit:cover;display:block;">
+    </div>
+    $appExtraHtml
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;">
+      <a href="$p/products/" class="pill-btn pill-dark">$($L.ui.allProducts) ($($products.Count))</a>
+      <button class="pill-btn pill-fsh add-quote" data-id="APP-RFQ" data-name="Application Solution: $(HtmlEsc $a.h1)" data-spec="60Hz / 50Hz Configuration">$($L.hero.quote)</button>
+      <a href="/assets/Fujiheng-2026-Catalog.pdf" download="Fujiheng-2026-Catalog.pdf" class="pill-btn pill-outline-dark">2026 PDF Catalog ↓</a>
     </div>
   </article>
 "@
@@ -1716,7 +1952,7 @@ $homeNewsRows
     <h1>$newsH1</h1>
     <p>Global portable power trends, Honda-class generator engineering updates, and China smart agricultural mechanization reports.</p>
   </section>
-  <section class="editorial-section"><div class="container-narrow"><div class="editorial-grid">$newsCards</div></div></section>
+  <section class="editorial-section"><div class="container-narrow"><h2 class="sr-only">$newsH1</h2><div class="editorial-grid">$newsCards</div></div></section>
 "@
     $newsIdxLd = New-InnerSchema $L 'CollectionPage' '/news/' $newsH1 'Latest industry news covering Honda inverter generator trends, tri-fuel backup power, and Xinjiang large-scale BeiDou intelligent tractor mechanization.' @(@{n=$L.nav.home;u='/'},@{n=$L.nav.news;u='/news/'}) '/assets/images/mfg-dyno.jpg'
     Write-DistFile "$p/news/index.html" (Render-Layout $L '/news/' 'Industry News — Generators, Tractors & Power Machinery | FUJIHENG' 'Latest industry news covering Honda inverter generator trends, tri-fuel backup power, and Xinjiang large-scale BeiDou intelligent tractor mechanization.' $newsIdxBody $newsIdxLd 'Honda generator news, Xinjiang large tractor news, power machinery industry insights, BeiDou smart agriculture China, inverter generator market trends' '/assets/images/mfg-dyno.jpg')
@@ -1724,8 +1960,9 @@ $homeNewsRows
     if ($L.code -eq 'en') { Add-SitemapUrl '/news/' }
 
     foreach ($n in $newsList) {
-      $nPath = "/news/$($n.slug)"
+      $nPath = "/news/$($n.slug)/"
       $pHtml = ($n.paragraphs | ForEach-Object { "<p>$(HtmlEsc $_)</p>" }) -join "`n    "
+      $wc = (($n.paragraphs -join ' ') -split '\s+' | Where-Object { $_ }).Count
       $newsLd = @"
 {
   "@context": "https://schema.org",
@@ -1744,7 +1981,14 @@ $homeNewsRows
       "description": "$(JsonEsc $n.description)",
       "image": "$($cfg.domain)$($n.image)",
       "datePublished": "$($n.date)",
-      "author": {"@id": "$($cfg.domain)/#organization"},
+      "dateModified": "$($n.date)",
+      "wordCount": $wc,
+      "author": {
+        "@type": "Person",
+        "name": "Noah Sun",
+        "jobTitle": "Export Sales Manager",
+        "worksFor": {"@id": "$($cfg.domain)/#organization"}
+      },
       "publisher": {"@id": "$($cfg.domain)/#organization"}
     }
   ]
@@ -1753,7 +1997,7 @@ $homeNewsRows
       $nBody = @"
   <section class="page-hero">
     <div class="breadcrumb"><a href="$($p)/">$($L.nav.home)</a> / <a href="$p/news/">$($L.nav.news)</a> / $(HtmlEsc $n.category)</div>
-    <div class="pdp-kicker" style="margin-bottom:10px;">$(HtmlEsc $n.category.ToUpper()) · $($n.date)</div>
+    <div class="pdp-kicker" style="margin-bottom:10px;">$(HtmlEsc $n.category.ToUpper()) · $($n.date) · By Noah Sun</div>
     <h1 style="max-width:900px;margin:0 auto 14px;">$(HtmlEsc $n.title)</h1>
     <p>$(HtmlEsc $n.description)</p>
   </section>
@@ -1761,25 +2005,103 @@ $homeNewsRows
     <div style="border-radius:14px;overflow:hidden;margin-bottom:32px;box-shadow:0 14px 36px rgba(0,0,0,0.06);">
       <img src="$($n.image)" alt="$(HtmlEsc $n.title)" style="width:100%;max-height:440px;object-fit:cover;display:block;">
     </div>
+    <h2 class="sr-only">Article Overview</h2>
     $pHtml
     <div class="dl-bar" style="margin-top:36px;background:linear-gradient(180deg,#f3faff 0%,#eaf5ff 100%);border:1px solid rgba(3,153,240,0.16);">
       <div>
-        <strong style="font-size:16px;display:block;margin-bottom:4px;">Related Fujiheng OEM Solutions</strong>
+        <strong style="font-size:16px;display:block;margin-bottom:4px;">Related FUJIHENG OEM Solutions</strong>
         <span style="font-size:13px;color:#525252;">Direct Yancheng factory supply · ISO 9001 &amp; CE · Mixed 20GP/40HQ export.</span>
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a href="$p$($n.relatedLink)" class="pill-btn pill-fsh">$(HtmlEsc $n.relatedLabel)</a>
+        <a href="$p$(Norm-Path $n.relatedLink)" class="pill-btn pill-fsh">$(HtmlEsc $n.relatedLabel)</a>
         <a href="$p/news/" class="pill-btn pill-outline-dark">All News ›</a>
       </div>
     </div>
   </article>
 "@
-      Write-DistFile "$p$nPath/index.html" (Render-Layout $L $nPath "$($n.title) | FUJIHENG" $n.description $nBody $newsLd $n.keywords $n.image)
+      Write-DistFile "$p$nPath`index.html" (Render-Layout $L $nPath "$($n.title) | FUJIHENG" $n.description $nBody $newsLd '' $n.image)
       $totalFiles++
-      if ($L.code -eq 'en') { Add-SitemapUrl $nPath }
+      if ($L.code -eq 'en') { Add-SitemapUrl $nPath $n.date }
     }
   }
+
+  # 10. TRUST & LEGAL PAGES (/privacy-policy/ and /terms/)
+  $privBody = @"
+  <section class="page-hero">
+    <div class="breadcrumb"><a href="$($p)/">$($L.nav.home)</a> / Privacy Policy</div>
+    <h1>Privacy Policy &amp; Cookie Notice</h1>
+    <p>How $($cfg.legalName) collects, processes, and protects B2B inquiry and analytics data.</p>
+  </section>
+  <article class="article-wrap">
+    <h2>1. Information We Collect</h2>
+    <p>When you submit a factory quotation request (RFQ), catalog request, or contact inquiry on fujihengpower.com, we collect only the business contact details you voluntarily provide (name, company, business email, destination market, selected SKU models, and message).</p>
+    <h2>2. How We Use Your Inquiry Data</h2>
+    <p>Your details are used solely by our Yancheng export engineering team to prepare FOB quotations, CAD dimensional drawings, container loading calculations, and after-sales spare parts support. We never sell or rent your contact details to third parties.</p>
+    <h2>3. Cookies &amp; Analytics</h2>
+    <p>We use Google Analytics 4 with regional Consent Mode v2 (strictly respecting EEA/UK/CH privacy defaults) to understand product demand and improve website speed. Local browser storage is used only to retain your quotation cart items between pages.</p>
+    <h2>4. Data Requests &amp; Contact</h2>
+    <p>To request deletion or correction of your B2B inquiry records, email <a href="mailto:$($cfg.email)" class="text-link">$($cfg.email)</a> or contact us at $($cfg.address.street), $($cfg.address.city), $($cfg.address.region), China.</p>
+  </article>
+"@
+  $privLd = New-InnerSchema $L 'WebPage' '/privacy-policy/' 'Privacy Policy' 'Privacy Policy and Cookie Notice for Yancheng Fujiheng Power Machinery Co., Ltd.' @(@{n=$L.nav.home;u='/'},@{n='Privacy Policy';u='/privacy-policy/'})
+  Write-DistFile "$p/privacy-policy/index.html" (Render-Layout $L '/privacy-policy/' 'Privacy Policy & Cookie Notice | FUJIHENG' 'Privacy Policy and Cookie Notice for Yancheng Fujiheng Power Machinery Co., Ltd. covering B2B RFQ data handling and regional analytics.' $privBody $privLd)
+  $totalFiles++
+  if ($L.code -eq 'en') { Add-SitemapUrl '/privacy-policy/' }
+
+  $termsBody = @"
+  <section class="page-hero">
+    <div class="breadcrumb"><a href="$($p)/">$($L.nav.home)</a> / Terms of Use</div>
+    <h1>Terms of Use &amp; Export Disclaimer</h1>
+    <p>General terms governing website technical specifications, OEM quotations, and export trade with $($cfg.legalName).</p>
+  </section>
+  <article class="article-wrap">
+    <h2>1. Technical Specifications &amp; OEM Drawings</h2>
+    <p>All engine displacement, rated output, weight, and 20GP/40HQ loading specifications listed on fujihengpower.com are provided for B2B reference. Final binding specifications, voltage/frequency settings (60Hz/50Hz), and PTO shaft dimensions are confirmed in writing on your signed Proforma Invoice (PI) and CAD drawing approval.</p>
+    <h2>2. Quotations, MOQ &amp; Trade Terms</h2>
+    <p>All factory quotations are issued FOB Shanghai / Ningbo (or CIF/EXW upon request) subject to order volume and validity period stated on the quotation sheet. Standard production lead time is 15-25 days after deposit confirmation.</p>
+    <h2>3. Intellectual Property &amp; Compatibility References</h2>
+    <p>FUJIHENG and FSH are registered trademarks of $($cfg.legalName). References to Honda GX, Yanmar, or Robin engine classes are strictly for dimensional and mounting footprint compatibility guidance.</p>
+    <h2>4. Warranty &amp; Spare Parts</h2>
+    <p>Export machinery is backed by factory quality assurance (100% dynamic load-bank testing) and 5-year spare parts supply continuity in accordance with individual distributor agreements.</p>
+  </article>
+"@
+  $termsLd = New-InnerSchema $L 'WebPage' '/terms/' 'Terms of Use' 'Terms of Use and B2B export disclaimer for Yancheng Fujiheng Power Machinery Co., Ltd.' @(@{n=$L.nav.home;u='/'},@{n='Terms of Use';u='/terms/'})
+  Write-DistFile "$p/terms/index.html" (Render-Layout $L '/terms/' 'Terms of Use & Export Disclaimer | FUJIHENG' 'Terms of Use, technical specification notice, and B2B export trade terms for Yancheng Fujiheng Power Machinery Co., Ltd.' $termsBody $termsLd)
+  $totalFiles++
+  if ($L.code -eq 'en') { Add-SitemapUrl '/terms/' }
 }
+
+# REAL 404 PAGE (Disables Cloudflare Pages SPA fallback so invalid URLs return true HTTP 404!)
+Write-DistFile '404.html' @"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <title>404 Page Not Found | FUJIHENG</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214a">
+</head>
+<body style="padding-top:0;background:#ffffff;display:flex;align-items:center;justify-content:center;min-height:100vh;">
+  <main style="max-width:560px;padding:40px 24px;text-align:center;">
+    <a href="/" style="display:inline-flex;align-items:center;gap:10px;margin-bottom:28px;font-weight:700;letter-spacing:0.14em;color:#111;">
+      <img src="/assets/images/fsh-logo.jpg" alt="FSH FUJIHENG Logo" style="height:36px;width:auto;">
+      <span>FUJIHENG</span>
+    </a>
+    <div style="font-size:64px;font-weight:700;color:#0399F0;line-height:1;margin-bottom:12px;">404</div>
+    <h1 style="font-size:26px;font-weight:600;margin-bottom:12px;color:#111;">Page Not Found</h1>
+    <p style="font-size:15px;color:#525252;line-height:1.6;margin-bottom:28px;">The page or product model you requested could not be found. Browse our $($products.Count) active export models or return to the homepage.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="/" class="pill-btn pill-fsh">Back to Home</a>
+      <a href="/products/" class="pill-btn pill-outline-dark">All Products ($($products.Count))</a>
+      <a href="/contact/" class="pill-btn pill-outline-dark">Contact Factory</a>
+    </div>
+  </main>
+</body>
+</html>
+"@
 
 # ==================== CLOUDFLARE PAGES CONFIG (_headers, _redirects, robots.txt, sitemap.xml) ====================
 Write-DistFile '_headers' @"
