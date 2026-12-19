@@ -1355,6 +1355,13 @@ $homeNewsRows
     }
 
     $catDisplayH1 = if ($L.code -eq 'en') { $cat.h1 } elseif ($subCat -eq 'gasoline') { "$catLocalName — $gasLbl" } elseif ($subCat -eq 'diesel') { "$catLocalName — $dslLbl" } else { $catLocalName }
+    $catGuideStrip = if ($mainCat -eq 'water-pumps') {
+      "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;`"><strong>Engineering Guides:</strong> <a href=`"$p/guides/how-to-choose-a-water-pump-size/`" class=`"text-link`">2, 3, 4 &amp; 6 Inch Pump Sizing &amp; GPM Flow Chart ›</a> <a href=`"$p/guides/water-pump-total-head-vs-flow-rate/`" class=`"text-link`">Total Head vs. Flow Rate Calculator ›</a></div>"
+    } elseif ($mainCat -eq 'generators') {
+      "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;`"><strong>Exporter Sizing Guides:</strong> <a href=`"$p/guides/how-to-choose-a-diesel-generator/`" class=`"text-link`">60Hz &amp; 50Hz Standby Diesel Generator Guide ›</a> <a href=`"$p/high-power-generators/`" class=`"text-link`">20–1,000 kW Industrial Gensets ›</a></div>"
+    } elseif ($mainCat -eq 'engines') {
+      "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;`"><strong>OEM Replacement Guides:</strong> <a href=`"$p/guides/ey20-engine-replacement/`" class=`"text-link`">Robin EY20 Shaft &amp; Mounting Guide ›</a> <a href=`"$p/guides/gx160-vs-186f/`" class=`"text-link`">GX160 (163cc / 5.5HP) vs. 186FA Diesel ›</a> <a href=`"$p/guides/how-to-choose-a-5-5-hp-engine/`" class=`"text-link`">163cc 5.5HP OEM Spec Checklist ›</a></div>"
+    } else { '' }
     $catBody = @"
   <section class="page-hero">
     <div class="breadcrumb"><a href="$($p)/">$($L.nav.home)</a> / <a href="$p/products/">$($L.nav.products)</a> / $(HtmlEsc $catDisplayH1)</div>
@@ -1367,7 +1374,7 @@ $homeNewsRows
       <input type="search" id="catalogSearch" class="search-box" placeholder="$($L.ui.searchPh)">
     </div>
   </div>
-  <main class="catalog-wrap"><h2 class="sr-only">$(HtmlEsc $catDisplayH1) Models</h2><div class="catalog-grid">$cards</div></main>
+  <main class="catalog-wrap">$catGuideStrip<h2 class="sr-only">$(HtmlEsc $catDisplayH1) Models</h2><div class="catalog-grid">$cards</div></main>
 "@
     $catOgImg = Get-CategoryImage $mainCat
     $catLd = New-InnerSchema $L 'CollectionPage' $cPath $catDisplayH1 $cat.description @(@{n=$L.nav.home;u='/'},@{n=$L.nav.products;u='/products/'},@{n=$catDisplayH1;u=$cPath}) $catOgImg
@@ -1531,14 +1538,147 @@ $homeNewsRows
   if ($L.code -eq 'en') { Add-SitemapUrl '/guides/' }
 
   foreach ($g in $guides) {
+    $gTitle = $g.title
+    $gH1    = $g.h1
+    $gDesc  = $g.description
+    $gExtra = ''
+    if ($g.path -eq '/guides/how-to-choose-a-water-pump-size') {
+      $gTitle = '2, 3, 4 & 6 Inch Water Pump Flow Rate (GPM / m3/h) & Sizing Guide | FUJIHENG'
+      $gH1    = '2, 3, 4 & 6 Inch Water Pump Sizing Guide: Flow Rate, Head & Drain Time'
+      $gDesc  = 'How much water does a 2, 3, 4 or 6 inch pump move? Compare real m3/h, GPM flow rates, drain time capacity, suction lift, and total head across FUJIHENG pumps.'
+      $gExtra = @"
+    <h2>How Much Water Does a 2, 3, 4, or 6 Inch Water Pump Move?</h2>
+    <p>A standard <strong>3-inch self-priming water pump</strong> moves approximately <strong>60 m&sup3;/h (1,000 L/min or ~264 GPM)</strong> at low discharge head, emptying a 10,000-gallon (38 m&sup3;) tank or pond in roughly <strong>38 minutes</strong>. Actual output depends on total dynamic head (vertical lift plus hose friction loss) and engine power.</p>
+    <table class="spec-sheet" style="margin:24px 0;">
+      <thead><tr><th>Inlet / Outlet Size</th><th>Typical Max Flow (m&sup3;/h &amp; GPM)</th><th>Max Total Head</th><th>Time to Move 10,000 Gal (38 m&sup3;)</th><th>Recommended FUJIHENG Models</th></tr></thead>
+      <tbody>
+        <tr><td><strong>2-Inch (50 mm)</strong></td><td>30–36 m&sup3;/h (132–158 GPM)</td><td>26–30 m (Standard) / 65–80 m (High-Pressure)</td><td>~63–76 min</td><td><a href="$p/products/water-pumps/fshwp20/" class="text-link">FSHWP20</a> · <a href="$p/products/water-pumps/wp20i/" class="text-link">WP20I (High-Pressure)</a></td></tr>
+        <tr><td><strong>3-Inch (80 mm)</strong></td><td>55–65 m&sup3;/h (242–286 GPM)</td><td>28–32 m (Standard) / 105 m (High-Pressure)</td><td>~35–42 min</td><td><a href="$p/products/water-pumps/fshwp30/" class="text-link">FSHWP30</a> · <a href="$p/products/water-pumps/wp30i/" class="text-link">WP30I (105m Head)</a></td></tr>
+        <tr><td><strong>4-Inch (100 mm)</strong></td><td>85–96 m&sup3;/h (374–422 GPM)</td><td>28–32 m (Standard) / 85 m (High-Pressure)</td><td>~24–27 min</td><td><a href="$p/products/water-pumps/fshwp40/" class="text-link">FSHWP40</a> · <a href="$p/products/water-pumps/fshwp40d/" class="text-link">FSHWP40D Diesel</a> · <a href="$p/products/water-pumps/wp40i-2/" class="text-link">WP40I-2</a></td></tr>
+        <tr><td><strong>6-Inch (150 mm)</strong></td><td>150–180 m&sup3;/h (660–792 GPM)</td><td>25–28 m</td><td>~13–15 min</td><td><a href="$p/products/water-pumps/fshwp60d/" class="text-link">FSHWP60D Diesel Dewatering</a></td></tr>
+      </tbody>
+    </table>
+    <h2>Choosing Transfer Volume vs. High-Pressure Head</h2>
+    <ul>
+      <li><strong>Flat-field irrigation &amp; flood dewatering</strong>: Choose die-cast aluminum self-priming pumps (<a href="$p/products/water-pumps/fshwp30/" class="text-link">FSHWP30</a> / <a href="$p/products/water-pumps/fshwp40d/" class="text-link">FSHWP40D</a>) for maximum m&sup3;/h per liter of fuel.</li>
+      <li><strong>Hilltop orchards, sprinkler mains &amp; rural firefighting</strong>: Choose cast-iron high-pressure diesel pumps (<a href="$p/products/water-pumps/wp30i/" class="text-link">WP30I</a> up to 105 m / 1.2 MPa) so flow does not drop to zero on steep elevations.</li>
+      <li><strong>Related engineering reference</strong>: See <a href="$p/guides/water-pump-total-head-vs-flow-rate/" class="text-link">Pump Total Head vs. Flow Rate</a> and our full <a href="$p/products/water-pumps/" class="text-link">Water Pump Catalog</a>.</li>
+    </ul>
+"@
+    } elseif ($g.path -eq '/guides/ey20-engine-replacement') {
+      $gTitle = 'Robin EY20 Replacement Engine (183cc 5HP) Guide | FUJIHENG'
+      $gH1    = 'Robin EY20 Replacement Engine: Shaft, Mounting & Spec Checklist'
+      $gDesc  = 'Drop-in Robin Subaru EY20 (183cc / 5HP) replacement guide: verify PTO shaft diameter, keyway, base bolt pattern, and gasoline vs. EY20K kerosene options.'
+      $gExtra = @"
+    <h2>Key Dimensions to Verify Before Ordering an EY20 Replacement Engine</h2>
+    <p>The classic <strong>Robin Subaru EY20</strong> is a 5.0 HP side-valve (L-head) air-cooled engine widely used on plate compactors, tamping rammers, water pumps, concrete vibrators, and generators. Because equipment frames vary by market, always confirm four physical measurements before placing a container or OEM order:</p>
+    <table class="spec-sheet" style="margin:24px 0;">
+      <thead><tr><th>Checkpoint</th><th>Standard EY20 Reference</th><th>What to Confirm on Your Drawing</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Displacement &amp; Rated Output</strong></td><td>183 cc (EY20) / 169–183 cc class, 5.0 HP @ 3600–4000 RPM</td><td>Continuous torque vs. max RPM for compactor clutch engagement</td></tr>
+        <tr><td><strong>PTO Shaft Type &amp; Diameter</strong></td><td>20.0 mm straight keyed (S-shaft) or 19.05 mm (3/4&quot; Q-shaft) / Tapered</td><td>Shaft length, keyway width (5 mm / 4.78 mm), and internal thread (M8 / 5/16-24)</td></tr>
+        <tr><td><strong>Base Mounting Bolt Pattern</strong></td><td>162 mm &times; 76 mm (4-bolt slotted base)</td><td>Match engine bed holes and PTO centerline height (~106 mm)</td></tr>
+        <tr><td><strong>Fuel System Option</strong></td><td>Gasoline (EY20D) or Dual-Fuel Kerosene/Gasoline (EY20K)</td><td>Confirm dual-chamber tank if supplying agricultural kerosene markets</td></tr>
+      </tbody>
+    </table>
+    <h2>Direct FUJIHENG EY20-Class Replacement Models</h2>
+    <ul>
+      <li><strong><a href="$p/products/engines/fsh20-a/" class="text-link">FSH20-A (5.0 HP Robin EY20 Gasoline Replacement)</a></strong>: Side-valve air-cooled gasoline engine with cast-iron cylinder liner, heavy recoil starter, and multiple PTO shaft options for pumps, compactors, and tillers.</li>
+      <li><strong><a href="$p/products/engines/fsh20-ak/" class="text-link">FSH20-AK (183cc 4.3 HP Robin EY20K Kerosene/Dual-Fuel Engine)</a></strong>: Purpose-built for agricultural pumps and rural markets requiring kerosene operation.</li>
+      <li><strong>OHV Alternative</strong>: Need higher fuel efficiency with Honda GX160 mounting? Compare our <a href="$p/products/engines/fsh160/" class="text-link">FSH160 (163cc 5.5 HP OHV)</a> or browse all <a href="$p/products/engines/gasoline/" class="text-link">Gasoline Engines</a>.</li>
+    </ul>
+"@
+    } elseif ($g.path -eq '/guides/how-to-choose-a-diesel-generator') {
+      $gTitle = '60Hz & 50Hz Standby Diesel Generator Exporter & Sizing Guide | FUJIHENG'
+      $gH1    = 'How to Choose a 60Hz / 50Hz Standby Diesel Generator (5 to 1,000 kW)'
+      $gDesc  = 'Factory exporter sizing guide for 60Hz Americas & 50Hz Europe standby diesel gensets: starting surge kW, silent canopy dB(A), ATS, and 40HQ loading.'
+      $gExtra = @"
+    <h2>60Hz Americas vs. 50Hz Europe Standby Diesel Generator Specification</h2>
+    <p>As a direct <strong>60Hz and 50Hz diesel generator exporter</strong> in Yancheng, China (ISO 9001, CE, SGS), FUJIHENG configures every generating set to your destination grid before 0%–110% dynamic load-bank testing:</p>
+    <table class="spec-sheet" style="margin:24px 0;">
+      <thead><tr><th>Power Tier</th><th>Target Application</th><th>Frequency &amp; Voltage</th><th>FUJIHENG Recommended Series</th></tr></thead>
+      <tbody>
+        <tr><td><strong>5 – 10 kW Single-Cylinder Silent</strong></td><td>Residential backup, small shops, farms, telecom shelters</td><td>60Hz (110/220V, 120/240V) or 50Hz (230/400V)</td><td><a href="$p/products/generators/fsh6500ds/" class="text-link">FSH6500DS</a> · <a href="$p/products/generators/fsh7500ds/" class="text-link">FSH7500DS</a> · <a href="$p/products/generators/fsh8500ds/" class="text-link">FSH8500DS</a> · <a href="$p/products/generators/fsh11000ds/" class="text-link">FSH11000DS</a></td></tr>
+        <tr><td><strong>12 – 18 kW Twin-Cylinder Silent</strong></td><td>Commercial clinics, cold rooms, construction site offices</td><td>60Hz / 50Hz · Single or 3-Phase · ATS Ready</td><td><a href="$p/products/generators/fsh20000s/" class="text-link">FSH20000S (2V95 Twin-Cylinder)</a></td></tr>
+        <tr><td><strong>20 – 1,000 kW Water-Cooled Industrial</strong></td><td>Factories, hospitals, mining, prime &amp; standby plants</td><td>60Hz / 50Hz · Silent Canopy or ISO Container</td><td><a href="$p/high-power-generators/" class="text-link">High-Power Industrial Generators (20–1,000 kW)</a></td></tr>
+      </tbody>
+    </table>
+    <h2>3-Step Standby Genset Sizing Formula</h2>
+    <ol>
+      <li><strong>Sum continuous running loads (kW)</strong>: Lighting, servers, freezers, and resistive heaters (1.0&times; factor).</li>
+      <li><strong>Multiply inductive motor loads by 2.5&times;–3.0&times;</strong>: Submersible pumps, air compressors, and HVAC chillers draw high locked-rotor starting current.</li>
+      <li><strong>Apply 20% altitude / ambient derating</strong>: For Latin American highland cities (Bogota, Quito, Mexico City, La Paz) above 1,500 m, oversize standby rating by 15%–20%.</li>
+    </ol>
+    <p>Explore all <a href="$p/products/generators/diesel/" class="text-link">Diesel Generators</a>, review our <a href="$p/applications/standby-and-site-power/" class="text-link">Standby &amp; Site Power Solutions</a>, or read the <a href="$p/news/silent-diesel-generator-60hz-latin-america-50hz-europe-checklist/" class="text-link">60Hz/50Hz Factory Export Checklist</a>.</p>
+"@
+    } elseif ($g.path -eq '/guides/gx160-vs-186f') {
+      $gTitle = 'GX160 (163cc 5.5HP) vs 186F (418cc Diesel) Guide | FUJIHENG'
+      $gH1    = 'GX160 (163cc) vs 186F (418cc Diesel): Specs, HP & Mounting Differences'
+      $gDesc  = 'Compare Honda GX160-class 163cc (5.5 HP) gasoline engines against Yanmar 186FA-class 418cc (10 HP) diesel engines: torque, weight, fuel burn, and PTO fit.'
+      $gExtra = @"
+    <h2>163cc to HP &amp; GX160 vs. 186FA Engineering Comparison</h2>
+    <p>A <strong>163cc OHV gasoline engine equals 5.5 HP (4.0 kW) at 3,600 RPM</strong> (Honda GX160 class), whereas a <strong>186FA air-cooled diesel engine</strong> displaces <strong>418cc and delivers 10.0 HP (6.6 kW)</strong> with far higher low-end torque and lower fuel consumption for heavy continuous duty.</p>
+    <table class="spec-sheet" style="margin:24px 0;">
+      <thead><tr><th>Parameter</th><th>GX160-Class (<a href="$p/products/engines/fsh160/" class="text-link">FSH160</a>)</th><th>186FA-Class (<a href="$p/products/engines/fsh186fa/" class="text-link">FSH186FA</a>)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fuel &amp; Architecture</strong></td><td>4-Stroke OHV Gasoline</td><td>4-Stroke Direct-Injection Air-Cooled Diesel</td></tr>
+        <tr><td><strong>Displacement &amp; Horsepower</strong></td><td>163 cc · 5.5 HP (4.0 kW)</td><td>418 cc · 10.0 HP (6.6 kW)</td></tr>
+        <tr><td><strong>Dry Weight</strong></td><td>~15 kg (lightweight portable frames)</td><td>~48–52 kg (heavy-duty welded frames)</td></tr>
+        <tr><td><strong>Best Applications</strong></td><td>2&quot;–3&quot; pumps, plate compactors, pressure washers, 2–3 kW gensets</td><td>5–6.5 kW silent diesel gensets, 105m high-pressure pumps, 135cm tillers</td></tr>
+      </tbody>
+    </table>
+    <p>Need a mid-range diesel between 163cc and 418cc? Check our 296cc 5 HP <a href="$p/products/engines/fsh178f/" class="text-link">FSH178F</a>, or water-cooled <a href="$p/products/engines/zh1100/" class="text-link">ZH1100 (16 HP)</a> and <a href="$p/products/engines/zh1115/" class="text-link">ZH1115 (24 HP)</a> agricultural diesel engines.</p>
+"@
+    } elseif ($g.path -eq '/guides/how-to-choose-a-5-5-hp-engine') {
+      $gTitle = '163cc to 5.5 HP Gasoline Engine OEM Spec Guide (GX160 Class) | FUJIHENG'
+      $gH1    = '5.5 HP (163cc) Petrol Engine for OEM Equipment: Specification Guide'
+      $gDesc  = '163cc equals 5.5 HP (4.0 kW @ 3600 RPM). Complete OEM specification checklist for Honda GX160-class engines: PTO shafts, mounting pattern, oil alert, and loading.'
+      $gExtra = @"
+    <h2>163cc to HP Conversion &amp; Key OEM Spec Items</h2>
+    <p>In industrial small engines, <strong>163cc converts to 5.5 HP (4.0 kW) max output at 3,600 RPM</strong> (4.8 HP net continuous). When sourcing a GX160-class engine like the <a href="$p/products/engines/fsh160/" class="text-link">FUJIHENG FSH160</a> for pumps, compactors, or tillers, specify these five items on your PO:</p>
+    <ul>
+      <li><strong>PTO Shaft</strong>: 19.05 mm (3/4&quot;) Q-shaft, 20.0 mm S-shaft, threaded pump shaft (5/8-18 UNF), or 2:1 reduction gearbox.</li>
+      <li><strong>Air Cleaner</strong>: Dual-element paper/foam for generators vs. heavy oil-bath cyclone filter for dusty agricultural tillers and concrete cutters.</li>
+      <li><strong>Starting &amp; Safety</strong>: Recoil start or 12V electric start + low-oil shutdown sensor (standard on export units).</li>
+      <li><strong>Higher Power Upgrade</strong>: Same 162&times;76 mm mounting footprint steps up cleanly to 6.5 HP (<a href="$p/products/engines/fsh200/" class="text-link">FSH200 196cc</a>) or 7.5 HP (<a href="$p/products/engines/fsh210/" class="text-link">FSH210 212cc</a>).</li>
+    </ul>
+"@
+    } elseif ($g.path -eq '/guides/water-pump-total-head-vs-flow-rate') {
+      $gTitle = 'Water Pump Total Head vs Flow Rate Calculator & Duty Point Guide | FUJIHENG'
+      $gH1    = 'Water Pump Total Head vs Flow Rate: How to Calculate Your Duty Point'
+      $gDesc  = 'Why a pump cannot hit max head and max flow simultaneously. Calculate Total Dynamic Head (TDH) and choose between transfer pumps and 105m high-pressure diesel pumps.'
+      $gExtra = @"
+    <h2>Total Dynamic Head (TDH) Formula</h2>
+    <p><strong>TDH = Vertical Suction Lift + Vertical Discharge Elevation + Hose Friction Loss + Nozzle Pressure</strong>. Never size a pump using maximum shut-off head alone—at maximum head, flow drops to zero. Target your operating duty point at 50%–75% of the pump's max head curve.</p>
+    <ul>
+      <li><strong>Low-Head High-Flow Transfer (&lt;25 m TDH)</strong>: <a href="$p/products/water-pumps/fshwp30/" class="text-link">FSHWP30 (3&quot;, 60 m&sup3;/h)</a> and <a href="$p/products/water-pumps/fshwp40d/" class="text-link">FSHWP40D (4&quot; Diesel, 96 m&sup3;/h)</a>.</li>
+      <li><strong>High-Head Pressure &amp; Hillside Spraying (50–105 m TDH)</strong>: <a href="$p/products/water-pumps/wp20i/" class="text-link">WP20I</a>, <a href="$p/products/water-pumps/wp30i/" class="text-link">WP30I (105 m head)</a>, and <a href="$p/products/water-pumps/wp40i-2/" class="text-link">WP40I-2</a>.</li>
+    </ul>
+    <p>Also read: <a href="$p/guides/how-to-choose-a-water-pump-size/" class="text-link">2, 3, 4 &amp; 6 Inch Water Pump Sizing Chart</a>.</p>
+"@
+    } else {
+      $gTitle = 'Buying from a Chinese Engine Manufacturer: 7-Point Audit Checklist | FUJIHENG'
+      $gH1    = 'How to Qualify a Chinese Engine & Generator Factory: 7-Point Checklist'
+      $gDesc  = 'Due-diligence checklist for OEM buyers importing engines and generators from China: ISO 9001/SGS audits, 100% load-bank test logs, PTO CAD drawings, and spare parts.'
+      $gExtra = @"
+    <h2>7 Essential Verification Points Before Ordering a Container</h2>
+    <ol>
+      <li><strong>Verified Direct Factory Entity</strong>: Confirm business license, export history, and third-party <a href="$p/certifications/" class="text-link">ISO 9001, CE &amp; SGS certificates</a>.</li>
+      <li><strong>100% Dyno &amp; Load-Bank Testing</strong>: Request video or serialized logs proving 0%–110% generator load testing and engine break-in runs.</li>
+      <li><strong>Dimensional CAD Drawings</strong>: Lock PTO shaft, flange bolt circle, and muffler clearance on signed PDF/CAD sheets before tooling.</li>
+      <li><strong>2% Free Wear-Parts &amp; 5-Year Supply</strong>: Ensure gaskets, AVRs, injectors, recoil starters, and carbon brushes ship in every container.</li>
+    </ol>
+    <p>Learn more <a href="$p/about/" class="text-link">About FUJIHENG Factory (Est. 2011)</a> or explore our <a href="$p/customization/" class="text-link">Private-Label OEM Program</a>.</p>
+"@
+    }
     $gBody = @"
   <section class="page-hero">
     <div class="breadcrumb"><a href="$($p)/">$($L.nav.home)</a> / <a href="$p/guides/">$($L.nav.guides)</a></div>
-    <h1>$(HtmlEsc $g.h1)</h1>
-    <p>$(HtmlEsc $g.description)</p>
+    <h1>$(HtmlEsc $gH1)</h1>
+    <p>$(HtmlEsc $gDesc)</p>
   </section>
   <article class="article-wrap">
-    <p>$(HtmlEsc $g.description)</p>
+    $gExtra
     <div class="article-callout">
       <strong>Direct OEM Verification Tip</strong>
       <p style="margin:8px 0 0;">Before finalizing container orders, confirm destination grid standard (60Hz Americas vs. 50Hz Europe), PTO shaft dimensions, and 2% spare parts allocation with our Yancheng engineering desk.</p>
@@ -1547,12 +1687,12 @@ $homeNewsRows
     <p>Compare exact displacement, rated output, weight, and 20GP/40HQ loading figures directly in our catalog or request dimensional CAD drawings.</p>
     <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px;">
       <a href="$p/products/" class="pill-btn pill-dark">Browse Full Catalog ($($products.Count) Models)</a>
-      <button class="pill-btn pill-outline-dark add-quote" data-id="GUIDE-RFQ" data-name="Engineering Consultation: $(HtmlEsc $g.h1)" data-spec="Technical Specs & Quotation">Ask an Export Engineer</button>
+      <button class="pill-btn pill-outline-dark add-quote" data-id="GUIDE-RFQ" data-name="Engineering Consultation: $(HtmlEsc $gH1)" data-spec="Technical Specs & Quotation">Ask an Export Engineer</button>
     </div>
   </article>
 "@
-    $gLd = New-InnerSchema $L 'TechArticle' $g.path $g.h1 $g.description @(@{n=$L.nav.home;u='/'},@{n=$L.nav.guides;u='/guides/'},@{n=$g.h1;u=$g.path}) '/assets/images/mfg-dyno.jpg'
-    Write-DistFile "$p$($g.path)/index.html" (Render-Layout $L $g.path $g.title $g.description $gBody $gLd '' '/assets/images/mfg-dyno.jpg')
+    $gLd = New-InnerSchema $L 'TechArticle' $g.path $gH1 $gDesc @(@{n=$L.nav.home;u='/'},@{n=$L.nav.guides;u='/guides/'},@{n=$gH1;u=$g.path}) '/assets/images/mfg-dyno.jpg'
+    Write-DistFile "$p$($g.path)/index.html" (Render-Layout $L $g.path $gTitle $gDesc $gBody $gLd '' '/assets/images/mfg-dyno.jpg')
     $totalFiles++
     if ($L.code -eq 'en') { Add-SitemapUrl $g.path }
   }
@@ -1831,8 +1971,8 @@ $homeNewsRows
     </div>
   </section>
 "@
-  $hpLd = New-InnerSchema $L 'Service' '/high-power-generators' 'Industrial Diesel Generators 20 to 1,000 kW' 'Water-cooled prime and standby diesel generator sets from 20 kW to 1,000 kW in open-frame, silent canopy, and containerized versions with ATS.' @(@{n=$L.nav.home;u='/'},@{n=$L.ui.ft.highPow;u='/high-power-generators'}) '/assets/images/ind-standby.jpg'
-  Write-DistFile "$p/high-power-generators/index.html" (Render-Layout $L '/high-power-generators' 'Industrial Diesel Generators 20 to 1,000 kW | FUJIHENG' 'Water-cooled prime and standby diesel generator sets from 20 kW to 1,000 kW in open-frame, silent canopy, and containerized versions with ATS.' $hpBody $hpLd 'industrial diesel generator 20kW 1000kW, silent canopy diesel genset China, containerized diesel generator 60Hz 50Hz, commercial standby generator OEM' '/assets/images/ind-standby.jpg')
+  $hpLd = New-InnerSchema $L 'Service' '/high-power-generators' '60Hz & 50Hz Industrial Diesel Generator Exporter (20-1,000 kW)' 'Direct China 60Hz & 50Hz standby and prime diesel generator exporter: 20 kW to 1,000 kW water-cooled silent canopy and containerized gensets with ATS.' @(@{n=$L.nav.home;u='/'},@{n=$L.ui.ft.highPow;u='/high-power-generators'}) '/assets/images/ind-standby.jpg'
+  Write-DistFile "$p/high-power-generators/index.html" (Render-Layout $L '/high-power-generators' '60Hz & 50Hz Industrial Diesel Generator Exporter (20-1,000 kW) | FUJIHENG' 'Direct China 60Hz & 50Hz standby and prime diesel generator exporter: 20 kW to 1,000 kW water-cooled silent canopy and containerized gensets with ATS.' $hpBody $hpLd '60Hz diesel generator exporter, 50Hz diesel generator exporter, industrial diesel generator 20kW 1000kW, standby genset China OEM' '/assets/images/ind-standby.jpg')
   $totalFiles++
   if ($L.code -eq 'en') { Add-SitemapUrl '/high-power-generators' }
 
