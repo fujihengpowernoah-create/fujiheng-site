@@ -2250,22 +2250,28 @@ Write-DistFile '_headers' @"
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
 
 /assets/images/*
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/*.css
-  Cache-Control: public, max-age=300, must-revalidate
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
 
 /assets/*.js
-  Cache-Control: public, max-age=300, must-revalidate
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800
 "@
 
 Write-DistFile '_redirects' @"
 http://www.fujihengpower.com/* https://fujihengpower.com/:splat 301!
 https://www.fujihengpower.com/* https://fujihengpower.com/:splat 301!
 http://fujihengpower.com/* https://fujihengpower.com/:splat 301!
+/legal/privacy /privacy-policy/ 301
+/legal/privacy/ /privacy-policy/ 301
+/privacy /privacy-policy/ 301
+/privacy/ /privacy-policy/ 301
+/legal/terms /terms/ 301
+/legal/terms/ /terms/ 301
 "@
 
 Write-DistFile 'robots.txt' @"

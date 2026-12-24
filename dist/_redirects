@@ -1,3 +1,9 @@
 http://www.fujihengpower.com/* https://fujihengpower.com/:splat 301!
 https://www.fujihengpower.com/* https://fujihengpower.com/:splat 301!
 http://fujihengpower.com/* https://fujihengpower.com/:splat 301!
+/legal/privacy /privacy-policy/ 301
+/legal/privacy/ /privacy-policy/ 301
+/privacy /privacy-policy/ 301
+/privacy/ /privacy-policy/ 301
+/legal/terms /terms/ 301
+/legal/terms/ /terms/ 301
