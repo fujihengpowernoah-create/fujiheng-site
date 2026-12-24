@@ -1418,22 +1418,16 @@ $homeNewsRows
       ]
     },
     {
-      "@type": "Product",
+      "@type": "ItemPage",
       "name": "$(JsonEsc $sku)",
-      "sku": "$(JsonEsc $sku)",
-      "mpn": "$(JsonEsc $sku)",
+      "url": "$prodUrl",
       "description": "$(JsonEsc $locProdDesc)",
-      "image": "$($cfg.domain)$img",
-      "brand": {"@type":"Brand","name":"FUJIHENG"},
-      "manufacturer": {"@id":"$($cfg.domain)/#organization"},
-      "offers": {
-        "@type": "Offer",
-        "url": "$prodUrl",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock",
-        "itemCondition": "https://schema.org/NewCondition",
-        "seller": {"@id":"$($cfg.domain)/#organization"}
-      }
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "$($cfg.domain)$img"
+      },
+      "publisher": {"@id":"$($cfg.domain)/#organization"},
+      "keywords": "$(JsonEsc "$sku, $catSlug, FUJIHENG OEM")"
     }
   ]
 }
