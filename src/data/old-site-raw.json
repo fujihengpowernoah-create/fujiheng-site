@@ -63,7 +63,7 @@
         "url":  "https://fujihengpower.com/products/water-pumps",
         "path":  "/products/water-pumps",
         "title":  "Water Pump Manufacturer | 2â6 Inch Engine Driven Pumps",
-        "description":  "Engine-driven self-priming water pumps from 36 to 160 mÂ³/h, with 2 to 6 inch connections and an 8 m suction head. Cast-iron bodies, ceramic carbon seals.",
+        "description":  "Engine-driven self-priming water pumps from 36 to 160 m³/h, with 2 to 6 inch connections and an 8 m suction head. Cast-iron bodies, ceramic carbon seals.",
         "h1":  "Water pumps",
         "product":  null,
         "dateModified":  "2026-11-19",
@@ -908,8 +908,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "78 Ã 72 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "78 × 72 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -939,7 +939,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "460 Ã 335 Ã 475 mm"
+                                                       "value":  "460 × 335 × 475 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1018,8 +1018,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "82 Ã 72 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "82 × 72 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1049,7 +1049,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "460 Ã 335 Ã 475 mm"
+                                                       "value":  "460 × 335 × 475 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1128,8 +1128,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "85 Ã 72 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "85 × 72 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1159,7 +1159,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "510 Ã 345 Ã 495 mm"
+                                                       "value":  "510 × 345 × 495 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1238,8 +1238,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "90 Ã 78.5 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "90 × 78.5 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1269,7 +1269,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "515 Ã 383 Ã 560 mm"
+                                                       "value":  "515 × 383 × 560 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1313,8 +1313,8 @@
                         "additionalProperty":  [
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke (mm)",
-                                                       "value":  "73 Ã 59"
+                                                       "name":  "Bore × stroke (mm)",
+                                                       "value":  "73 × 59"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1338,8 +1338,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Packing size LÃWÃH (mm)",
-                                                       "value":  "415 Ã 385 Ã 470"
+                                                       "name":  "Packing size L×W×H (mm)",
+                                                       "value":  "415 × 385 × 470"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1473,8 +1473,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke (mm)",
-                                                       "value":  "78 Ã 62"
+                                                       "name":  "Bore × stroke (mm)",
+                                                       "value":  "78 × 62"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1503,8 +1503,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Packing size LÃWÃH (mm)",
-                                                       "value":  "485 Ã 475 Ã 525"
+                                                       "name":  "Packing size L×W×H (mm)",
+                                                       "value":  "485 × 475 × 525"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1588,8 +1588,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke (mm)",
-                                                       "value":  "86 Ã 72"
+                                                       "name":  "Bore × stroke (mm)",
+                                                       "value":  "86 × 72"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1618,8 +1618,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Packing size LÃWÃH (mm)",
-                                                       "value":  "500 Ã 470 Ã 555"
+                                                       "name":  "Packing size L×W×H (mm)",
+                                                       "value":  "500 × 470 × 555"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1703,8 +1703,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke (mm)",
-                                                       "value":  "88 Ã 75"
+                                                       "name":  "Bore × stroke (mm)",
+                                                       "value":  "88 × 75"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1733,8 +1733,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Packing size LÃWÃH (mm)",
-                                                       "value":  "500 Ã 470 Ã 555"
+                                                       "name":  "Packing size L×W×H (mm)",
+                                                       "value":  "500 × 470 × 555"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1818,8 +1818,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke (mm)",
-                                                       "value":  "92 Ã 75"
+                                                       "name":  "Bore × stroke (mm)",
+                                                       "value":  "92 × 75"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1848,8 +1848,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Packing size LÃWÃH (mm)",
-                                                       "value":  "500 Ã 470 Ã 555"
+                                                       "name":  "Packing size L×W×H (mm)",
+                                                       "value":  "500 × 470 × 555"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1933,8 +1933,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke (mm)",
-                                                       "value":  "95 Ã 75"
+                                                       "name":  "Bore × stroke (mm)",
+                                                       "value":  "95 × 75"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1963,8 +1963,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Packing size LÃWÃH (mm)",
-                                                       "value":  "500 Ã 470 Ã 555"
+                                                       "name":  "Packing size L×W×H (mm)",
+                                                       "value":  "500 × 470 × 555"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2048,7 +2048,7 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke (mm)",
+                                                       "name":  "Bore × stroke (mm)",
                                                        "value":  "100*85"
                                                    },
                                                    {
@@ -2078,8 +2078,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Packing size LÃWÃH (mm)",
-                                                       "value":  "510Ã500Ã590"
+                                                       "name":  "Packing size L×W×H (mm)",
+                                                       "value":  "510×500×590"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2163,7 +2163,7 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke (mm)",
+                                                       "name":  "Bore × stroke (mm)",
                                                        "value":  "105x88"
                                                    },
                                                    {
@@ -2193,7 +2193,7 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Packing size LÃWÃH (mm)",
+                                                       "name":  "Packing size L×W×H (mm)",
                                                        "value":  "545x620x725"
                                                    },
                                                    {
@@ -2278,8 +2278,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "88 Ã 72 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "88 × 72 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2309,7 +2309,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "580 Ã 385 Ã 400 mm"
+                                                       "value":  "580 × 385 × 400 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2388,8 +2388,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "92 Ã 75 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "92 × 75 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2419,7 +2419,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "560 Ã 520 Ã 640 mm"
+                                                       "value":  "560 × 520 × 640 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2498,8 +2498,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "95 Ã 88 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "95 × 88 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2529,7 +2529,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "620 Ã 580 Ã 660 mm"
+                                                       "value":  "620 × 580 × 660 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2554,7 +2554,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/engines/zh1100#product",
                         "name":  "ZH1100",
-                        "description":  "Jiangdong ZH1100 is a 903 cc single-cylinder, horizontal, four-stroke water-cooled diesel engine with swirl combustion. It delivers 16 HP at 2200 rpm and supports evaporative, water-pump or radiator cooling configurations. With hand-crank or electric-start options, a 14.5 L fuel tank, 156 kg net weight and 195 g/HPÂ·h fuel consumption, it is suitable for tractors, irrigation pumps, drainage equipment, generator sets, agricultural machinery and construction equipment. OEM and wholesale supply are available.",
+                        "description":  "Jiangdong ZH1100 is a 903 cc single-cylinder, horizontal, four-stroke water-cooled diesel engine with swirl combustion. It delivers 16 HP at 2200 rpm and supports evaporative, water-pump or radiator cooling configurations. With hand-crank or electric-start options, a 14.5 L fuel tank, 156 kg net weight and 195 g/HP·h fuel consumption, it is suitable for tractors, irrigation pumps, drainage equipment, generator sets, agricultural machinery and construction equipment. OEM and wholesale supply are available.",
                         "url":  "https://fujihengpower.com/products/engines/zh1100",
                         "dateModified":  "2026-10-26",
                         "sku":  "ZH1100",
@@ -2603,8 +2603,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "100 Ã 115 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "100 × 115 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2624,7 +2624,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Fuel consumption",
-                                                       "value":  "195 g/HPÂ·h"
+                                                       "value":  "195 g/HP·h"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2649,7 +2649,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "900 Ã 440 Ã 760 mm"
+                                                       "value":  "900 × 440 × 760 mm"
                                                    }
                                                ],
                         "isPartOf":  {
@@ -2669,7 +2669,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/engines/zh1105#product",
                         "name":  "ZH1105",
-                        "description":  "Jiangdong ZH1105 is a 996 cc single-cylinder, horizontal, four-stroke direct-injection water-cooled diesel engine. It delivers 18 HP at 2200 rpm and supports evaporative, water-pump or radiator cooling configurations. With hand-crank or electric-start options, a 16.5 L fuel tank, 166 kg net weight and 187 g/HPÂ·h fuel consumption, it is suitable for tractors, diesel water pumps, generator sets, irrigation and drainage systems, agricultural machinery and construction equipment. OEM and bulk supply are available.",
+                        "description":  "Jiangdong ZH1105 is a 996 cc single-cylinder, horizontal, four-stroke direct-injection water-cooled diesel engine. It delivers 18 HP at 2200 rpm and supports evaporative, water-pump or radiator cooling configurations. With hand-crank or electric-start options, a 16.5 L fuel tank, 166 kg net weight and 187 g/HP·h fuel consumption, it is suitable for tractors, diesel water pumps, generator sets, irrigation and drainage systems, agricultural machinery and construction equipment. OEM and bulk supply are available.",
                         "url":  "https://fujihengpower.com/products/engines/zh1105",
                         "dateModified":  "2026-10-26",
                         "sku":  "ZH1105",
@@ -2718,8 +2718,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "105 Ã 115 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "105 × 115 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2739,7 +2739,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Fuel consumption",
-                                                       "value":  "187 g/HPÂ·h"
+                                                       "value":  "187 g/HP·h"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2764,7 +2764,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "900 Ã 440 Ã 760 mm"
+                                                       "value":  "900 × 440 × 760 mm"
                                                    }
                                                ],
                         "isPartOf":  {
@@ -2784,7 +2784,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/engines/zh1110#product",
                         "name":  "ZH1110",
-                        "description":  "Jiangdong ZH1110 is a 1,093 cc single-cylinder, horizontal, four-stroke direct-injection water-cooled diesel engine. It delivers 20 HP at 2200 rpm and supports evaporative, water-pump or radiator cooling configurations. With hand-crank or electric-start options, a 16.5 L fuel tank, 177 kg net weight and 195 g/HPÂ·h fuel consumption, it is designed for tractors, high-flow irrigation pumps, drainage equipment, generator sets, agricultural machinery and construction applications. OEM engine supply is available.",
+                        "description":  "Jiangdong ZH1110 is a 1,093 cc single-cylinder, horizontal, four-stroke direct-injection water-cooled diesel engine. It delivers 20 HP at 2200 rpm and supports evaporative, water-pump or radiator cooling configurations. With hand-crank or electric-start options, a 16.5 L fuel tank, 177 kg net weight and 195 g/HP·h fuel consumption, it is designed for tractors, high-flow irrigation pumps, drainage equipment, generator sets, agricultural machinery and construction applications. OEM engine supply is available.",
                         "url":  "https://fujihengpower.com/products/engines/zh1110",
                         "dateModified":  "2026-10-26",
                         "sku":  "ZH1110",
@@ -2833,8 +2833,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "110 Ã 115 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "110 × 115 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2854,7 +2854,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Fuel consumption",
-                                                       "value":  "195 g/HPÂ·h"
+                                                       "value":  "195 g/HP·h"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2879,7 +2879,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "900 Ã 440 Ã 760 mm"
+                                                       "value":  "900 × 440 × 760 mm"
                                                    }
                                                ],
                         "isPartOf":  {
@@ -2899,7 +2899,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/engines/zh1115#product",
                         "name":  "ZH1115",
-                        "description":  "Jiangdong ZH1115 is a 1,194 cc single-cylinder, horizontal, four-stroke direct-injection water-cooled diesel engine. It delivers 24 HP at 2200 rpm and supports evaporative, water-pump or radiator cooling configurations. With hand-crank or electric-start options, a 20 L fuel tank, 179 kg net weight and 195 g/HPÂ·h fuel consumption, it is suitable for tractors, large water pumps, generator sets, irrigation and drainage equipment, agricultural machinery and construction equipment. OEM and wholesale orders are supported.",
+                        "description":  "Jiangdong ZH1115 is a 1,194 cc single-cylinder, horizontal, four-stroke direct-injection water-cooled diesel engine. It delivers 24 HP at 2200 rpm and supports evaporative, water-pump or radiator cooling configurations. With hand-crank or electric-start options, a 20 L fuel tank, 179 kg net weight and 195 g/HP·h fuel consumption, it is suitable for tractors, large water pumps, generator sets, irrigation and drainage equipment, agricultural machinery and construction equipment. OEM and wholesale orders are supported.",
                         "url":  "https://fujihengpower.com/products/engines/zh1115",
                         "dateModified":  "2026-10-26",
                         "sku":  "ZH1115",
@@ -2948,8 +2948,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "115 Ã 115 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "115 × 115 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2969,7 +2969,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Fuel consumption",
-                                                       "value":  "195 g/HPÂ·h"
+                                                       "value":  "195 g/HP·h"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2994,7 +2994,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "900 Ã 440 Ã 760 mm"
+                                                       "value":  "900 × 440 × 760 mm"
                                                    }
                                                ],
                         "isPartOf":  {
@@ -3014,7 +3014,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/engines/zh1125#product",
                         "name":  "ZH1125",
-                        "description":  "Jiangdong ZH1125 is a 1,473 cc single-cylinder, horizontal, four-stroke direct-injection water-cooled diesel engine. It delivers 28 HP at 2200 rpm and supports evaporative, water-pump or radiator cooling configurations. With hand-crank or electric-start options, a 20 L fuel tank, 196 kg net weight and 195 g/HPÂ·h fuel consumption, it is designed for tractors, high-capacity irrigation pumps, generator sets, agricultural machinery and heavy-duty construction equipment. OEM and bulk supply are available.",
+                        "description":  "Jiangdong ZH1125 is a 1,473 cc single-cylinder, horizontal, four-stroke direct-injection water-cooled diesel engine. It delivers 28 HP at 2200 rpm and supports evaporative, water-pump or radiator cooling configurations. With hand-crank or electric-start options, a 20 L fuel tank, 196 kg net weight and 195 g/HP·h fuel consumption, it is designed for tractors, high-capacity irrigation pumps, generator sets, agricultural machinery and heavy-duty construction equipment. OEM and bulk supply are available.",
                         "url":  "https://fujihengpower.com/products/engines/zh1125",
                         "dateModified":  "2026-10-26",
                         "sku":  "ZH1125",
@@ -3063,8 +3063,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "125 Ã 120 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "125 × 120 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -3084,7 +3084,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Fuel consumption",
-                                                       "value":  "195 g/HPÂ·h"
+                                                       "value":  "195 g/HP·h"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -3109,7 +3109,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "900 Ã 480 Ã 760 mm"
+                                                       "value":  "900 × 480 × 760 mm"
                                                    }
                                                ],
                         "isPartOf":  {
@@ -3129,7 +3129,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/engines/zh1133#product",
                         "name":  "ZH1133",
-                        "description":  "Jiangdong ZH1133 is a 1,724 cc single-cylinder, horizontal, four-stroke direct-injection water-cooled diesel engine. It delivers 33 HP at 2200 rpm and supports evaporative, water-pump or radiator cooling configurations. With hand-crank or electric-start options, a 20 L fuel tank, 217 kg net weight and 195 g/HPÂ·h fuel consumption, it is suitable for tractors, high-capacity water pumps, generator sets, irrigation systems, agricultural machinery and heavy-duty construction equipment. OEM engine supply is available.",
+                        "description":  "Jiangdong ZH1133 is a 1,724 cc single-cylinder, horizontal, four-stroke direct-injection water-cooled diesel engine. It delivers 33 HP at 2200 rpm and supports evaporative, water-pump or radiator cooling configurations. With hand-crank or electric-start options, a 20 L fuel tank, 217 kg net weight and 195 g/HP·h fuel consumption, it is suitable for tractors, high-capacity water pumps, generator sets, irrigation systems, agricultural machinery and heavy-duty construction equipment. OEM engine supply is available.",
                         "url":  "https://fujihengpower.com/products/engines/zh1133",
                         "dateModified":  "2026-10-26",
                         "sku":  "ZH1133",
@@ -3178,8 +3178,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "132.5 Ã 125 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "132.5 × 125 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -3199,7 +3199,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Fuel consumption",
-                                                       "value":  "195 g/HPÂ·h"
+                                                       "value":  "195 g/HP·h"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -3224,7 +3224,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "900 Ã 440 Ã 760 mm"
+                                                       "value":  "900 × 440 × 760 mm"
                                                    }
                                                ],
                         "isPartOf":  {
@@ -3244,7 +3244,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/engines/zh1138#product",
                         "name":  "ZH1138",
-                        "description":  "Jiangdong ZH1138 is a 1,798 cc single-cylinder, horizontal, four-stroke direct-injection water-cooled diesel engine. It delivers 36 HP at 2200 rpm and supports evaporative, water-pump or radiator cooling configurations. With hand-crank or electric-start options, a 20 L fuel tank, 268 kg net weight and 195 g/HPÂ·h fuel consumption, it is designed for tractors, high-capacity irrigation pumps, generator sets, agricultural machinery and heavy construction equipment. OEM and wholesale supply are available.",
+                        "description":  "Jiangdong ZH1138 is a 1,798 cc single-cylinder, horizontal, four-stroke direct-injection water-cooled diesel engine. It delivers 36 HP at 2200 rpm and supports evaporative, water-pump or radiator cooling configurations. With hand-crank or electric-start options, a 20 L fuel tank, 268 kg net weight and 195 g/HP·h fuel consumption, it is designed for tractors, high-capacity irrigation pumps, generator sets, agricultural machinery and heavy construction equipment. OEM and wholesale supply are available.",
                         "url":  "https://fujihengpower.com/products/engines/zh1138",
                         "dateModified":  "2026-10-26",
                         "sku":  "ZH1138",
@@ -3293,8 +3293,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "135 Ã 135 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "135 × 135 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -3314,7 +3314,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Fuel consumption",
-                                                       "value":  "195 g/HPÂ·h"
+                                                       "value":  "195 g/HP·h"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -3339,7 +3339,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "900 Ã 440 Ã 760 mm"
+                                                       "value":  "900 × 440 × 760 mm"
                                                    }
                                                ],
                         "isPartOf":  {
@@ -6354,7 +6354,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/water-pumps/fshwp20#product",
                         "name":  "FSHWP20",
-                        "description":  "FSHWP20 is a self-priming centrifugal pump with 50*50, 2*2 mm suction and delivery connections. Maximum delivery volume 36 mÂ³/h at 46 m total head, 8 m suction head, driven by the GX160 engine. Net weight 26 kg.",
+                        "description":  "FSHWP20 is a self-priming centrifugal pump with 50*50, 2*2 mm suction and delivery connections. Maximum delivery volume 36 m³/h at 46 m total head, 8 m suction head, driven by the GX160 engine. Net weight 26 kg.",
                         "url":  "https://fujihengpower.com/products/water-pumps/fshwp20",
                         "dateModified":  "2026-10-21",
                         "sku":  "FSHWP20",
@@ -6393,7 +6393,7 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Max delivery volume (mÂ³/h)",
+                                                       "name":  "Max delivery volume (m³/h)",
                                                        "value":  "36"
                                                    },
                                                    {
@@ -6449,7 +6449,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/water-pumps/fshwp30#product",
                         "name":  "FSHWP30",
-                        "description":  "FSHWP30 is a self-priming centrifugal pump with 80*80, 3*3 mm suction and delivery connections. Maximum delivery volume 60 mÂ³/h at 32 m total head, 8 m suction head, driven by the GX200 engine. Net weight 28 kg.",
+                        "description":  "FSHWP30 is a self-priming centrifugal pump with 80*80, 3*3 mm suction and delivery connections. Maximum delivery volume 60 m³/h at 32 m total head, 8 m suction head, driven by the GX200 engine. Net weight 28 kg.",
                         "url":  "https://fujihengpower.com/products/water-pumps/fshwp30",
                         "dateModified":  "2026-10-03",
                         "sku":  "FSHWP30",
@@ -6488,7 +6488,7 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Max delivery volume (mÂ³/h)",
+                                                       "name":  "Max delivery volume (m³/h)",
                                                        "value":  "60"
                                                    },
                                                    {
@@ -6544,7 +6544,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/water-pumps/fshwp40#product",
                         "name":  "FSHWP40",
-                        "description":  "FSHWP40 is a self-priming centrifugal pump with 100*100, 4*4 mm suction and delivery connections. Maximum delivery volume 80 mÂ³/h at 28 m total head, 8 m suction head, driven by the GX390 engine. Net weight 32 kg.",
+                        "description":  "FSHWP40 is a self-priming centrifugal pump with 100*100, 4*4 mm suction and delivery connections. Maximum delivery volume 80 m³/h at 28 m total head, 8 m suction head, driven by the GX390 engine. Net weight 32 kg.",
                         "url":  "https://fujihengpower.com/products/water-pumps/fshwp40",
                         "dateModified":  "2026-10-03",
                         "sku":  "FSHWP40",
@@ -6583,7 +6583,7 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Max delivery volume (mÂ³/h)",
+                                                       "name":  "Max delivery volume (m³/h)",
                                                        "value":  "80"
                                                    },
                                                    {
@@ -6639,7 +6639,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/water-pumps/fshwp60#product",
                         "name":  "FSHWP60",
-                        "description":  "FSHWP60 is a self-priming centrifugal pump with 150*150, 6*6 mm suction and delivery connections. Maximum delivery volume 160 mÂ³/h at 26 m total head, 8 m suction head, driven by the GX440 engine. Net weight 90 kg.",
+                        "description":  "FSHWP60 is a self-priming centrifugal pump with 150*150, 6*6 mm suction and delivery connections. Maximum delivery volume 160 m³/h at 26 m total head, 8 m suction head, driven by the GX440 engine. Net weight 90 kg.",
                         "url":  "https://fujihengpower.com/products/water-pumps/fshwp60",
                         "dateModified":  "2026-10-03",
                         "sku":  "FSHWP60",
@@ -6678,7 +6678,7 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Max delivery volume (mÂ³/h)",
+                                                       "name":  "Max delivery volume (m³/h)",
                                                        "value":  "160"
                                                    },
                                                    {
@@ -7269,7 +7269,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Efficiency per hour",
-                                                       "value":  "0.04 hmÂ²/(hÂ·m)"
+                                                       "value":  "0.04 hm²/(h·m)"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -7404,7 +7404,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Efficiency per hour",
-                                                       "value":  "0.04 hmÂ²/(hÂ·m)"
+                                                       "value":  "0.04 hm²/(h·m)"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -7539,7 +7539,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Efficiency per hour",
-                                                       "value":  "0.04 hmÂ²/(hÂ·m)"
+                                                       "value":  "0.04 hm²/(h·m)"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -7674,7 +7674,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Efficiency per hour",
-                                                       "value":  "0.04 hmÂ²/(hÂ·m)"
+                                                       "value":  "0.04 hm²/(h·m)"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -7718,7 +7718,7 @@
         "url":  "https://fujihengpower.com/applications/irrigation-and-drainage",
         "path":  "/applications/irrigation-and-drainage",
         "title":  "Irrigation \u0026 Drainage Pump Sets for Farms | Fujiheng",
-        "description":  "Engine-driven pump sets that move water where there is no mains supply â from a 2 inch portable unit to a 6 inch set delivering 160 mÂ³/h.",
+        "description":  "Engine-driven pump sets that move water where there is no mains supply â from a 2 inch portable unit to a 6 inch set delivering 160 m³/h.",
         "h1":  "Irrigation and drainage",
         "product":  null,
         "dateModified":  "2026-10-03",
@@ -7738,7 +7738,7 @@
         "url":  "https://fujihengpower.com/applications/road-and-concrete-works",
         "path":  "/applications/road-and-concrete-works",
         "title":  "Road \u0026 Concrete Works Equipment | Fujiheng",
-        "description":  "Bidirectional plate compactors on 690 Ã 480 mm and 900 Ã 680 mm plates, plus concrete placement and finishing equipment for groundworks.",
+        "description":  "Bidirectional plate compactors on 690 × 480 mm and 900 × 680 mm plates, plus concrete placement and finishing equipment for groundworks.",
         "h1":  "Road and concrete works",
         "product":  null,
         "dateModified":  "2026-10-03",

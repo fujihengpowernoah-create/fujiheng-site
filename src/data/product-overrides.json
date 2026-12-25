@@ -43,8 +43,8 @@
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Bore Ã stroke",
-                                                        "value":  "85 Ã 72 mm"
+                                                        "name":  "Bore × stroke",
+                                                        "value":  "85 × 72 mm"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -74,7 +74,7 @@
                                                     {
                                                         "@type":  "PropertyValue",
                                                         "name":  "Packing size",
-                                                        "value":  "510 Ã 345 Ã 495 mm"
+                                                        "value":  "510 × 345 × 495 mm"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -319,8 +319,8 @@
                                                      },
                                                      {
                                                          "@type":  "PropertyValue",
-                                                         "name":  "Bore Ã stroke (mm)",
-                                                         "value":  "86 Ã 72"
+                                                         "name":  "Bore × stroke (mm)",
+                                                         "value":  "86 × 72"
                                                      },
                                                      {
                                                          "@type":  "PropertyValue",
@@ -349,8 +349,8 @@
                                                      },
                                                      {
                                                          "@type":  "PropertyValue",
-                                                         "name":  "Packing size LÃWÃH (mm)",
-                                                         "value":  "500 Ã 470 Ã 555"
+                                                         "name":  "Packing size L×W×H (mm)",
+                                                         "value":  "500 × 470 × 555"
                                                      },
                                                      {
                                                          "@type":  "PropertyValue",
@@ -447,8 +447,8 @@
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Bore Ã stroke",
-                                                        "value":  "95 Ã 88 mm"
+                                                        "name":  "Bore × stroke",
+                                                        "value":  "95 × 88 mm"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -478,7 +478,7 @@
                                                     {
                                                         "@type":  "PropertyValue",
                                                         "name":  "Packing size",
-                                                        "value":  "620 Ã 580 Ã 660 mm"
+                                                        "value":  "620 × 580 × 660 mm"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -1187,8 +1187,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "115 Ã 115 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "115 × 115 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1233,7 +1233,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "900 Ã 440 Ã 760 mm"
+                                                       "value":  "900 × 440 × 760 mm"
                                                    }
                                                ]
                                  },
@@ -1276,8 +1276,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "125 Ã 120 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "125 × 120 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1322,7 +1322,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "900 Ã 480 Ã 760 mm"
+                                                       "value":  "900 × 480 × 760 mm"
                                                    }
                                                ]
                                  },
@@ -1365,8 +1365,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "100 Ã 115 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "100 × 115 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1411,7 +1411,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "900 Ã 440 Ã 760 mm"
+                                                       "value":  "900 × 440 × 760 mm"
                                                    }
                                                ]
                                  },
@@ -1563,8 +1563,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "135 Ã 135 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "135 × 135 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -1609,7 +1609,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "900 Ã 440 Ã 760 mm"
+                                                       "value":  "900 × 440 × 760 mm"
                                                    }
                                                ]
                                  },
@@ -1834,8 +1834,8 @@
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Bore Ã stroke (mm)",
-                                                        "value":  "95 Ã 75"
+                                                        "name":  "Bore × stroke (mm)",
+                                                        "value":  "95 × 75"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -1864,8 +1864,8 @@
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Packing size LÃWÃH (mm)",
-                                                        "value":  "500 Ã 470 Ã 555"
+                                                        "name":  "Packing size L×W×H (mm)",
+                                                        "value":  "500 × 470 × 555"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -2109,8 +2109,8 @@
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Bore Ã stroke",
-                                                        "value":  "78 Ã 72 mm"
+                                                        "name":  "Bore × stroke",
+                                                        "value":  "78 × 72 mm"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -2140,7 +2140,7 @@
                                                     {
                                                         "@type":  "PropertyValue",
                                                         "name":  "Packing size",
-                                                        "value":  "460 Ã 335 Ã 475 mm"
+                                                        "value":  "460 × 335 × 475 mm"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -2424,8 +2424,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "132.5 Ã 125 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "132.5 × 125 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2470,7 +2470,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "900 Ã 440 Ã 760 mm"
+                                                       "value":  "900 × 440 × 760 mm"
                                                    }
                                                ]
                                  },
@@ -2849,8 +2849,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "110 Ã 115 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "110 × 115 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -2895,7 +2895,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "900 Ã 440 Ã 760 mm"
+                                                       "value":  "900 × 440 × 760 mm"
                                                    }
                                                ]
                                  },
@@ -3017,7 +3017,7 @@
                                                      },
                                                      {
                                                          "@type":  "PropertyValue",
-                                                         "name":  "Bore Ã stroke (mm)",
+                                                         "name":  "Bore × stroke (mm)",
                                                          "value":  "105x88"
                                                      },
                                                      {
@@ -3047,7 +3047,7 @@
                                                      },
                                                      {
                                                          "@type":  "PropertyValue",
-                                                         "name":  "Packing size LÃWÃH (mm)",
+                                                         "name":  "Packing size L×W×H (mm)",
                                                          "value":  "545x620x725"
                                                      },
                                                      {
@@ -3101,8 +3101,8 @@
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
-                                                       "name":  "Bore Ã stroke",
-                                                       "value":  "105 Ã 115 mm"
+                                                       "name":  "Bore × stroke",
+                                                       "value":  "105 × 115 mm"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
@@ -3147,7 +3147,7 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Packing size",
-                                                       "value":  "900 Ã 440 Ã 760 mm"
+                                                       "value":  "900 × 440 × 760 mm"
                                                    }
                                                ]
                                  },
@@ -3195,8 +3195,8 @@
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Bore Ã stroke (mm)",
-                                                        "value":  "78 Ã 62"
+                                                        "name":  "Bore × stroke (mm)",
+                                                        "value":  "78 × 62"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -3225,8 +3225,8 @@
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Packing size LÃWÃH (mm)",
-                                                        "value":  "485 Ã 475 Ã 525"
+                                                        "name":  "Packing size L×W×H (mm)",
+                                                        "value":  "485 × 475 × 525"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -3934,8 +3934,8 @@
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Bore Ã stroke",
-                                                        "value":  "92 Ã 75 mm"
+                                                        "name":  "Bore × stroke",
+                                                        "value":  "92 × 75 mm"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -3965,7 +3965,7 @@
                                                     {
                                                         "@type":  "PropertyValue",
                                                         "name":  "Packing size",
-                                                        "value":  "560 Ã 520 Ã 640 mm"
+                                                        "value":  "560 × 520 × 640 mm"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -4571,8 +4571,8 @@
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Bore Ã stroke",
-                                                        "value":  "88 Ã 72 mm"
+                                                        "name":  "Bore × stroke",
+                                                        "value":  "88 × 72 mm"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -4602,7 +4602,7 @@
                                                     {
                                                         "@type":  "PropertyValue",
                                                         "name":  "Packing size",
-                                                        "value":  "580 Ã 385 Ã 400 mm"
+                                                        "value":  "580 × 385 × 400 mm"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -5348,8 +5348,8 @@
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Bore Ã stroke",
-                                                        "value":  "82 Ã 72 mm"
+                                                        "name":  "Bore × stroke",
+                                                        "value":  "82 × 72 mm"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -5379,7 +5379,7 @@
                                                     {
                                                         "@type":  "PropertyValue",
                                                         "name":  "Packing size",
-                                                        "value":  "460 Ã 335 Ã 475 mm"
+                                                        "value":  "460 × 335 × 475 mm"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -5432,7 +5432,7 @@
                                                      },
                                                      {
                                                          "@type":  "PropertyValue",
-                                                         "name":  "Bore Ã stroke (mm)",
+                                                         "name":  "Bore × stroke (mm)",
                                                          "value":  "100*85"
                                                      },
                                                      {
@@ -5462,8 +5462,8 @@
                                                      },
                                                      {
                                                          "@type":  "PropertyValue",
-                                                         "name":  "Packing size LÃWÃH (mm)",
-                                                         "value":  "510Ã500Ã590"
+                                                         "name":  "Packing size L×W×H (mm)",
+                                                         "value":  "510×500×590"
                                                      },
                                                      {
                                                          "@type":  "PropertyValue",
@@ -5842,8 +5842,8 @@
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Bore Ã stroke (mm)",
-                                                        "value":  "92 Ã 75"
+                                                        "name":  "Bore × stroke (mm)",
+                                                        "value":  "92 × 75"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -5872,8 +5872,8 @@
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Packing size LÃWÃH (mm)",
-                                                        "value":  "500 Ã 470 Ã 555"
+                                                        "name":  "Packing size L×W×H (mm)",
+                                                        "value":  "500 × 470 × 555"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -6088,8 +6088,8 @@
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Bore Ã stroke (mm)",
-                                                        "value":  "88 Ã 75"
+                                                        "name":  "Bore × stroke (mm)",
+                                                        "value":  "88 × 75"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -6118,8 +6118,8 @@
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Packing size LÃWÃH (mm)",
-                                                        "value":  "500 Ã 470 Ã 555"
+                                                        "name":  "Packing size L×W×H (mm)",
+                                                        "value":  "500 × 470 × 555"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -6236,8 +6236,8 @@
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Bore Ã stroke",
-                                                        "value":  "90 Ã 78.5 mm"
+                                                        "name":  "Bore × stroke",
+                                                        "value":  "90 × 78.5 mm"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -6267,7 +6267,7 @@
                                                     {
                                                         "@type":  "PropertyValue",
                                                         "name":  "Packing size",
-                                                        "value":  "515 Ã 383 Ã 560 mm"
+                                                        "value":  "515 × 383 × 560 mm"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -6819,8 +6819,8 @@
                                       "specs":  [
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Bore Ã stroke (mm)",
-                                                        "value":  "73 Ã 59"
+                                                        "name":  "Bore × stroke (mm)",
+                                                        "value":  "73 × 59"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
@@ -6844,8 +6844,8 @@
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
-                                                        "name":  "Packing size LÃWÃH (mm)",
-                                                        "value":  "415 Ã 385 Ã 470"
+                                                        "name":  "Packing size L×W×H (mm)",
+                                                        "value":  "415 × 385 × 470"
                                                     },
                                                     {
                                                         "@type":  "PropertyValue",
