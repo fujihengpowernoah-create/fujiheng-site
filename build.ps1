@@ -1366,7 +1366,8 @@ $homeNewsRows
       $subPills = "<a href=`"$p/products/engines`" class=`"cat-pill $(if(!$subCat){'active'})`">$allEngLbl</a><a href=`"$p/products/engines/gasoline`" class=`"cat-pill $(if($subCat -eq 'gasoline'){'active'})`">$gasLbl</a><a href=`"$p/products/engines/diesel`" class=`"cat-pill $(if($subCat -eq 'diesel'){'active'})`">$dslLbl</a>"
     } elseif ($mainCat -eq 'generators') {
       $allGenLbl = if ($L.code -eq 'es') { 'Todos los generadores' } elseif ($L.code -eq 'pt') { 'Todos os geradores' } else { 'All Generators' }
-      $subPills = "<a href=`"$p/products/generators`" class=`"cat-pill $(if(!$subCat){'active'})`">$allGenLbl</a><a href=`"$p/products/generators/gasoline`" class=`"cat-pill $(if($subCat -eq 'gasoline'){'active'})`">$gasLbl</a><a href=`"$p/products/generators/diesel`" class=`"cat-pill $(if($subCat -eq 'diesel'){'active'})`">$dslLbl</a>"
+      $gasTriLbl = if ($L.code -eq 'es') { 'Gasolina / GLP (LPG) / GN (NG)' } elseif ($L.code -eq 'pt') { 'Gasolina / GLP (LPG) / GN (NG)' } else { 'Gasoline / LPG / NG' }
+      $subPills = "<a href=`"$p/products/generators`" class=`"cat-pill $(if(!$subCat){'active'})`">$allGenLbl</a><a href=`"$p/products/generators/gasoline`" class=`"cat-pill $(if($subCat -eq 'gasoline'){'active'})`">$gasTriLbl</a><a href=`"$p/products/generators/diesel`" class=`"cat-pill $(if($subCat -eq 'diesel'){'active'})`">$dslLbl</a>"
     } else {
       $subPills = "<a href=`"$p/products/`" class=`"cat-pill`">← $($L.ui.allProducts)</a>"
     }
@@ -1498,23 +1499,24 @@ $homeNewsRows
     } elseif ($mainCat -eq 'generators') {
       if (-not $subCat) {
         if ($L.code -eq 'es') {
-          $catMetaTitle = 'Grupos Electrógenos Gasolina y Diésel 50/60 Hz | FUJIHENG'
-          $catMetaDesc  = 'Compare 31 generadores Fujiheng a gasolina, inverter tri-combustible, diésel silenciosos y motosoldas 50/60 Hz (110–400V). Solicite ficha técnica y cotización.'
-          $catDisplayH1 = 'Grupos Electrógenos Gasolina y Diésel 50/60 Hz'
+          $catMetaTitle = 'Generadores Gasolina, GLP, Gas Natural y Diésel | FUJIHENG'
+          $catMetaDesc  = 'Compare 31 generadores Fujiheng a gasolina, tri-combustible GLP/GN (LPG/NG) inverter y AVR, diésel silenciosos y motosoldas 50/60 Hz. Solicite cotización.'
+          $catDisplayH1 = 'Generadores a Gasolina, GLP (LPG), Gas Natural (NG) y Diésel 50/60 Hz'
         } elseif ($L.code -eq 'pt') {
-          $catMetaTitle = 'Grupos Geradores Gasolina e Diesel 50/60 Hz | FUJIHENG'
-          $catMetaDesc  = 'Compare 31 geradores Fujiheng a gasolina, inverter, diesel silenciosos e motosoldas 50/60 Hz (110–400V). Solicite ficha técnica e orçamento de fábrica.'
-          $catDisplayH1 = 'Grupos Geradores Gasolina e Diesel 50/60 Hz'
+          $catMetaTitle = 'Geradores Gasolina, GLP (LPG), GN (NG) e Diesel | FUJIHENG'
+          $catMetaDesc  = 'Compare 31 geradores Fujiheng a gasolina, tri-combustível GLP/GN (LPG/NG) inverter e AVR, diesel silenciosos e motosoldas 50/60 Hz. Solicite orçamento.'
+          $catDisplayH1 = 'Geradores a Gasolina, GLP (LPG), Gás Natural (NG) e Diesel 50/60 Hz'
         } else {
-          $catMetaTitle = 'Gasoline & Diesel Generator Sets for 50/60 Hz Markets | Fujiheng'
-          $catMetaDesc  = 'Compare 31 FUJIHENG gasoline, tri-fuel inverter, open-frame, silent diesel & welder generators (0.8–20 kVA / 1.8–18 kW) for 50/60 Hz. Get datasheets & quotes.'
-          $catDisplayH1 = 'Gasoline & Diesel Generator Sets for 50/60 Hz Markets'
+          $catMetaTitle = 'Gasoline, LPG, NG & Diesel Generators (50/60 Hz) | FUJIHENG'
+          $catMetaDesc  = 'Compare 31 FUJIHENG Gasoline, Tri-Fuel LPG/NG inverter & AVR, silent diesel, and welder generators (0.8–20 kVA / 1.8–18 kW) for 50/60 Hz. Get specs & quotes.'
+          $catDisplayH1 = 'Gasoline, LPG, Natural Gas (NG) & Diesel Generators for 50/60 Hz Markets'
         }
-        $catHeroSub = 'Factory-direct gasoline AVR (0.8–20 kVA), tri-fuel inverter (1.2–9.5 kVA), open-frame & silent diesel (1.8–18 kW), and 180–200A diesel welder-generators—configured for 50 Hz or 60 Hz, 110–240V single-phase and 220/380V or 230/400V three-phase. Filter by fuel, series, or output below and request PDF datasheets, 20GP loading plans, or FOB pricing.'
+        $catHeroSub = 'Factory-direct generator sets covering 4 fuel types—Gasoline, LPG (Propane), Natural Gas (NG), and Diesel—including Tri-Fuel (Gas/LPG/NG) inverter (1.2–9.5 kVA) and AVR open-frame sets (0.8–20 kVA), open & silent diesel (1.8–18 kW), and 180–200A diesel welder-generators for 50 Hz or 60 Hz grids (110–240V 1-Ph & 220/380V–230/400V 3-Ph). Filter by fuel or model below and request PDF datasheets, 20GP loading plans, or FOB pricing.'
       } elseif ($subCat -eq 'gasoline') {
-        $catMetaTitle = 'Gasoline & Tri-Fuel Inverter Generators 50/60 Hz | Fujiheng'
-        $catMetaDesc  = 'Compare FUJIHENG 0.8–20 kVA AVR open-frame and 1.2–9.5 kVA tri-fuel (Gas/LPG/NG) inverter generators for 50/60 Hz markets. Request datasheets & FOB quotes.'
-        $catHeroSub   = 'Gasoline AVR open-frame sets (0.8–20 kVA) and quiet tri-fuel Gasoline/LPG/NG inverter sets (1.2–9.5 kVA, 58–66 dB) built for 50 Hz or 60 Hz markets (110/120/220/230/240V & 220/380V–230/400V). Request PDF datasheets and factory quotes.'
+        $catMetaTitle = 'Gasoline & Tri-Fuel LPG / NG Generators (50/60 Hz) | FUJIHENG'
+        $catMetaDesc  = 'Compare 15 FUJIHENG Gasoline, LPG & Natural Gas (NG) tri-fuel inverter (1.2–9.5 kVA) and AVR open-frame generators (0.8–20 kVA) for 50/60 Hz. Get quotes.'
+        if ($L.code -eq 'en') { $catDisplayH1 = 'Gasoline & Tri-Fuel (LPG / NG) Generators' }
+        $catHeroSub   = 'Tri-fuel Gasoline / LPG (Propane) / Natural Gas (NG) inverter generators (1.2–9.5 kVA, 58–66 dB) and AVR open-frame sets (0.8–20 kVA) configured for 50 Hz or 60 Hz markets (110/120/220/230/240V & 220/380V–230/400V). Request PDF datasheets and factory quotes.'
       } elseif ($subCat -eq 'diesel') {
         $catMetaTitle = 'Open-Frame, Silent & Welder Diesel Generators 50/60 Hz | Fujiheng'
         $catMetaDesc  = 'Compare FUJIHENG 1.8–18 kW open-frame, silent single-cylinder & V-twin diesel generators and 180–200A welder sets for 50/60 Hz grids. Request specs & pricing.'
@@ -1522,22 +1524,49 @@ $homeNewsRows
       }
 
       $catHeroCtas = @"
-    <div style="max-width:960px;margin:20px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;text-align:left;">
-      <div style="background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:11px 14px;font-size:12.5px;line-height:1.5;"><strong style="display:block;color:#111;margin-bottom:2px;">Fuel &amp; Series</strong>Gasoline AVR · Tri-Fuel Inverter · Open &amp; Silent Diesel · Welder</div>
+    <div style="max-width:980px;margin:20px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;text-align:left;">
+      <div style="background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:11px 14px;font-size:12.5px;line-height:1.5;"><strong style="display:block;color:#111;margin-bottom:2px;">4 Fuel Options (Tri-Fuel &amp; Diesel)</strong>Gasoline · LPG (Propane) · Natural Gas (NG) · Diesel</div>
       <div style="background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:11px 14px;font-size:12.5px;line-height:1.5;"><strong style="display:block;color:#111;margin-bottom:2px;">50 / 60 Hz &amp; Voltages</strong>110/120/220/230/240V 1-Ph · 220/380V &amp; 230/400V 3-Ph</div>
-      <div style="background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:11px 14px;font-size:12.5px;line-height:1.5;"><strong style="display:block;color:#111;margin-bottom:2px;">Filter Options</strong>Switch All / Gasoline / Diesel or search by kW, kVA, silent, inverter</div>
-      <div style="background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:11px 14px;font-size:12.5px;line-height:1.5;"><strong style="display:block;color:#111;margin-bottom:2px;">Factory Documentation</strong>PDF datasheets, panel/wiring specs, 20GP loading &amp; FOB quotes</div>
+      <div style="background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:11px 14px;font-size:12.5px;line-height:1.5;"><strong style="display:block;color:#111;margin-bottom:2px;">Filter Options</strong>Switch All / Gasoline·LPG·NG / Diesel or search LPG, NG, kW, silent</div>
+      <div style="background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:11px 14px;font-size:12.5px;line-height:1.5;"><strong style="display:block;color:#111;margin-bottom:2px;">Factory Documentation</strong>PDF datasheets, LPG/NG kit specs, 20GP loading &amp; FOB quotes</div>
     </div>
     <div class="hero-actions" style="margin-top:20px;">
       <a href="#gen-catalog" class="pill-btn pill-dark">Browse Models ($($catProducts.Count)) ↓</a>
-      <a href="#gen-series" class="pill-btn pill-outline-dark">Compare by Series &amp; Voltage</a>
-      <button class="pill-btn pill-outline-dark add-quote" data-id="GENERATOR-DATASHEET-RFQ" data-name="50/60 Hz Generator Datasheet &amp; FOB Quote" data-spec="Specify kW/kVA, 50/60 Hz, Voltage &amp; Fuel">Request Datasheet &amp; Quote</button>
+      <a href="#gen-fuels" class="pill-btn pill-outline-dark">Compare LPG / NG / Diesel Fuels</a>
+      <button class="pill-btn pill-outline-dark add-quote" data-id="GENERATOR-DATASHEET-RFQ" data-name="50/60 Hz Gasoline, LPG, NG &amp; Diesel Generator Quote" data-spec="Specify kW/kVA, Fuel (Gas/LPG/NG/Diesel), 50/60 Hz &amp; Voltage">Request Datasheet &amp; Quote</button>
     </div>
 "@
       $catAfterMain = @"
-  <section class="pdp-section" id="gen-series" style="max-width:1280px;margin:0 auto;padding:44px 24px 16px;">
+  <section class="pdp-section" id="gen-fuels" style="max-width:1280px;margin:0 auto;padding:44px 24px 12px;">
+    <h2>Multi-Fuel Generator Options: Gasoline, LPG, Natural Gas (NG) &amp; Diesel</h2>
+    <p style="color:#525252;max-width:880px;margin-bottom:20px;">FUJIHENG supplies dedicated diesel sets alongside <strong>Tri-Fuel (Gasoline / LPG / NG)</strong> inverter and AVR generators so regional distributors can serve both grid-backup homes and commercial sites.</p>
+    <div class="logistics-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+      <div class="log-box" style="text-align:left;padding:18px 20px;">
+        <small>Tri-Fuel Option 1</small>
+        <strong style="display:block;margin:4px 0 6px;">LPG (Propane)</strong>
+        <span style="font-size:13px;color:#525252;line-height:1.55;">Clean-burning bottled gas with long shelf life—popular for emergency backup across North &amp; Latin America on <a href="$p/products/generators/fsh1500i/" class="text-link">FSH1500i</a>–<a href="$p/products/generators/fsh9000ie/" class="text-link">FSH9000iE</a> and AVR <a href="$p/products/generators/fsh2500/" class="text-link">FSH2500</a>–<a href="$p/products/generators/fsh20000/" class="text-link">FSH20000</a>.</span>
+      </div>
+      <div class="log-box" style="text-align:left;padding:18px 20px;">
+        <small>Tri-Fuel Option 2</small>
+        <strong style="display:block;margin:4px 0 6px;">Natural Gas (NG)</strong>
+        <span style="font-size:13px;color:#525252;line-height:1.55;">Connects directly to municipal low-pressure gas pipelines for uninterrupted standby backup without refueling cans—supported on FUJIHENG Tri-Fuel inverter &amp; AVR models.</span>
+      </div>
+      <div class="log-box" style="text-align:left;padding:18px 20px;">
+        <small>Tri-Fuel Option 3</small>
+        <strong style="display:block;margin:4px 0 6px;">Gasoline (Petrol)</strong>
+        <span style="font-size:13px;color:#525252;line-height:1.55;">Highest portable rated output (0.8–20 kVA), light weight, and universal fuel availability for jobsites, mobile tools, and portable home backup.</span>
+      </div>
+      <div class="log-box" style="text-align:left;padding:18px 20px;">
+        <small>Heavy Continuous Duty</small>
+        <strong style="display:block;margin:4px 0 6px;">Diesel (Open &amp; Silent)</strong>
+        <span style="font-size:13px;color:#525252;line-height:1.55;">High fuel economy and long engine life across 1.8–18 kW air-cooled sets (<a href="$p/products/generators/fsh6500ds/" class="text-link">FSH6500DS</a>–<a href="$p/products/generators/fsh20000s/" class="text-link">FSH20000S</a>), 180–200A welders, and <a href="$p/high-power-generators/" class="text-link">20–1,000 kW industrial gensets</a>.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="pdp-section" id="gen-series" style="max-width:1280px;margin:0 auto;padding:36px 24px 16px;">
     <h2>Generator Series Comparison (50 / 60 Hz Export Lineup)</h2>
-    <p style="color:#525252;max-width:860px;margin-bottom:20px;">Compare FUJIHENG generator families by fuel type, rated output, frequency/voltage support, acoustic enclosure, and representative models—or explore our <a href="$p/high-power-generators/" class="text-link">20–1,000 kW Water-Cooled Industrial Generators</a> for prime and standby commercial projects.</p>
+    <p style="color:#525252;max-width:860px;margin-bottom:20px;">Compare FUJIHENG generator families by fuel type (Gasoline, LPG, NG, Diesel), rated output, frequency/voltage support, acoustic enclosure, and representative models—or explore our <a href="$p/high-power-generators/" class="text-link">20–1,000 kW Water-Cooled Industrial Generators</a> for prime and standby commercial projects.</p>
     <div style="overflow-x:auto;">
       <table class="spec-sheet">
         <thead>
@@ -1553,15 +1582,15 @@ $homeNewsRows
         <tbody>
           <tr>
             <td><strong>Tri-Fuel Inverter Sets</strong></td>
-            <td>Gasoline / LPG / NG</td>
+            <td><strong>Gasoline / LPG / NG</strong></td>
             <td>1.2 – 9.5 kVA</td>
             <td>50 / 60 Hz · 110 / 120 / 230 V (1-Ph)</td>
             <td>58 – 66 dB(A)</td>
             <td><a href="$p/products/generators/fsh1500i/" class="text-link">FSH1500i</a> · <a href="$p/products/generators/fsh3000i/" class="text-link">FSH3000i</a> · <a href="$p/products/generators/fsh5500ie/" class="text-link">FSH5500iE</a> · <a href="$p/products/generators/fsh9000ie/" class="text-link">FSH9000iE</a></td>
           </tr>
           <tr>
-            <td><strong>Gasoline AVR Open-Frame</strong></td>
-            <td>Gasoline (Tri-Fuel Opt.)</td>
+            <td><strong>Gasoline / Tri-Fuel AVR Open-Frame</strong></td>
+            <td><strong>Gasoline / LPG / NG (Tri-Fuel)</strong></td>
             <td>0.8 – 9.0 kVA (1-Cyl)<br>11 – 21 kVA (V-Twin)</td>
             <td>50 / 60 Hz · 110–240 V 1-Ph · 220/380 V &amp; 230/400 V 3-Ph</td>
             <td>Open Frame</td>
@@ -1615,17 +1644,17 @@ $homeNewsRows
   <section class="pdp-section" id="gen-rfq" style="max-width:1280px;margin:0 auto;padding:36px 24px 16px;">
     <div class="dl-bar" style="align-items:flex-start;flex-direction:column;gap:16px;">
       <div>
-        <h2 style="font-size:22px;margin-bottom:8px;">Request Generator Datasheets, Panel Drawings &amp; Factory Pricing</h2>
+        <h2 style="font-size:22px;margin-bottom:8px;">Request Generator Datasheets, LPG/NG Specs &amp; Factory Pricing</h2>
         <p style="font-size:14px;color:#525252;margin-bottom:10px;">Send four project parameters to receive matched PDF specification sheets, 20GP/40HQ container loading plans, and FOB quotes within 24 hours:</p>
         <ul style="margin:0 0 4px 18px;font-size:14px;color:#262626;line-height:1.7;">
           <li><strong>Required Output (kW / kVA)</strong> and whether loads include inductive motors or sensitive electronics</li>
           <li><strong>Destination Grid Standard</strong>: <strong>60 Hz</strong> (110/120V, 120/240V, 220/380V) or <strong>50 Hz</strong> (220/230/240V, 230/400V)</li>
-          <li><strong>Fuel &amp; Enclosure</strong>: Gasoline AVR, Tri-Fuel Inverter, Open-Frame Diesel, Silent Diesel, or Welder-Generator</li>
+          <li><strong>Fuel &amp; Enclosure</strong>: Gasoline, <strong>Dual/Tri-Fuel (Gasoline + LPG + Natural Gas NG)</strong>, Open-Frame Diesel, Silent Diesel, or Welder-Generator</li>
           <li><strong>Order Quantity &amp; Destination Port</strong> (OEM logo, canopy color, socket type &amp; 2% wear-parts kit supported)</li>
         </ul>
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <button class="pill-btn pill-dark add-quote" data-id="GENERATORS-RFQ" data-name="50/60 Hz Generator Sets Factory Quote &amp; Datasheets" data-spec="Provide kW/kVA, 50/60 Hz, Voltage, Fuel &amp; Port">Request Generator Quote &amp; Datasheets</button>
+        <button class="pill-btn pill-dark add-quote" data-id="GENERATORS-RFQ" data-name="50/60 Hz Gasoline, LPG, NG &amp; Diesel Generator Quote" data-spec="Provide kW/kVA, Fuel (Gas/LPG/NG/Diesel), 50/60 Hz &amp; Port">Request Generator Quote &amp; Datasheets</button>
         <a href="$p/guides/how-to-choose-a-diesel-generator/" class="pill-btn pill-outline-dark">Read 50/60 Hz Sizing Guide</a>
         <a href="$p/contact/" class="pill-btn pill-outline-dark">Contact Export Engineers</a>
       </div>
@@ -1633,15 +1662,19 @@ $homeNewsRows
   </section>
 
   <section class="pdp-section" id="gen-faq" style="max-width:1280px;margin:0 auto;padding:32px 24px 64px;">
-    <h2>Generator Export FAQs</h2>
+    <h2>Generator Export &amp; Multi-Fuel FAQs</h2>
     <div style="display:grid;gap:16px;margin-top:16px;">
       <div class="log-box" style="text-align:left;padding:20px 22px;">
-        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">Can FUJIHENG configure generator sets for both 50 Hz and 60 Hz markets?</strong>
-        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Yes. All 31 active gasoline, inverter, open-frame diesel, silent diesel, and welder-generator models support 50 Hz (3,000 RPM) or 60 Hz (3,600 RPM) factory builds with regional voltage and receptacle panels (110/120V, 220/230/240V single-phase, or 220/380V and 230/400V three-phase).</p>
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">Which FUJIHENG generator models support LPG (Propane) and Natural Gas (NG)?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">All 5 FUJIHENG inverter generators (<a href="$p/products/generators/fsh1500i/" class="text-link">FSH1500i</a>, <a href="$p/products/generators/fsh2000i/" class="text-link">FSH2000i</a>, <a href="$p/products/generators/fsh3000i/" class="text-link">FSH3000i</a>, <a href="$p/products/generators/fsh5500ie/" class="text-link">FSH5500iE</a>, <a href="$p/products/generators/fsh9000ie/" class="text-link">FSH9000iE</a>) and our AVR open-frame series (<a href="$p/products/generators/fsh1500/" class="text-link">FSH1500</a> through <a href="$p/products/generators/fsh20000/" class="text-link">FSH20000</a>) are available with factory-fitted Tri-Fuel (Gasoline / LPG / NG) carburetors and pressure regulators for dual-fuel or tri-fuel switching.</p>
       </div>
       <div class="log-box" style="text-align:left;padding:20px 22px;">
-        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">When should buyers choose an inverter generator vs. an AVR or silent diesel set?</strong>
-        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Choose tri-fuel inverter models (<a href="$p/products/generators/fsh1500i/" class="text-link">FSH1500i</a>–<a href="$p/products/generators/fsh9000ie/" class="text-link">FSH9000iE</a>, 58–66 dB) for quiet residential backup and voltage-sensitive electronics; choose AVR open-frame gasoline (<a href="$p/products/generators/fsh2500/" class="text-link">FSH2500</a>–<a href="$p/products/generators/fsh20000/" class="text-link">FSH20000</a>) or open diesel (<a href="$p/products/generators/fsh2000d-e/" class="text-link">FSH2000D/E</a>–<a href="$p/products/generators/fsh10000d-e/" class="text-link">FSH10000D/E</a>) for rugged jobsite tools; and choose silent diesel canopies (<a href="$p/products/generators/fsh6500ds/" class="text-link">FSH6500DS</a>–<a href="$p/products/generators/fsh20000s/" class="text-link">FSH20000S</a>, 72 dB) for continuous commercial and residential standby power.</p>
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">Can FUJIHENG configure generator sets for both 50 Hz and 60 Hz markets?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Yes. All 31 active gasoline, tri-fuel LPG/NG inverter, open-frame diesel, silent diesel, and welder-generator models support 50 Hz (3,000 RPM) or 60 Hz (3,600 RPM) factory builds with regional voltage and receptacle panels (110/120V, 220/230/240V single-phase, or 220/380V and 230/400V three-phase).</p>
+      </div>
+      <div class="log-box" style="text-align:left;padding:20px 22px;">
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">When should buyers choose a Tri-Fuel inverter vs. an AVR or silent diesel set?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Choose Tri-Fuel LPG/NG inverter models (<a href="$p/products/generators/fsh1500i/" class="text-link">FSH1500i</a>–<a href="$p/products/generators/fsh9000ie/" class="text-link">FSH9000iE</a>, 58–66 dB) for quiet home backup and voltage-sensitive electronics; choose AVR open-frame gasoline/tri-fuel (<a href="$p/products/generators/fsh2500/" class="text-link">FSH2500</a>–<a href="$p/products/generators/fsh20000/" class="text-link">FSH20000</a>) or open diesel (<a href="$p/products/generators/fsh2000d-e/" class="text-link">FSH2000D/E</a>–<a href="$p/products/generators/fsh10000d-e/" class="text-link">FSH10000D/E</a>) for rugged jobsite tools; and choose silent diesel canopies (<a href="$p/products/generators/fsh6500ds/" class="text-link">FSH6500DS</a>–<a href="$p/products/generators/fsh20000s/" class="text-link">FSH20000S</a>, 72 dB) for continuous commercial standby power.</p>
       </div>
       <div class="log-box" style="text-align:left;padding:20px 22px;">
         <strong style="display:block;font-size:15.5px;margin-bottom:6px;">What technical documents and factory testing are provided before shipment?</strong>
@@ -1651,18 +1684,21 @@ $homeNewsRows
   </section>
 "@
       if (-not $subCat) {
-        $catFaqLd = ',{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can FUJIHENG configure generator sets for both 50 Hz and 60 Hz markets?","acceptedAnswer":{"@type":"Answer","text":"Yes. All 31 active FUJIHENG gasoline, tri-fuel inverter, open-frame diesel, silent diesel, and welder-generator models support 50 Hz or 60 Hz factory configuration with 110/120/220/230/240V single-phase and 220/380V or 230/400V three-phase options."}},{"@type":"Question","name":"When should buyers choose an inverter generator vs. an AVR or silent diesel set?","acceptedAnswer":{"@type":"Answer","text":"Tri-fuel inverter sets (FSH1500i-FSH9000iE, 58-66 dB) suit quiet backup and electronics; AVR open-frame gasoline and diesel sets suit portable jobsite tools; silent diesel canopies (FSH6500DS-FSH20000S, 4.6-18 kW) suit continuous residential and commercial standby power."}},{"@type":"Question","name":"What technical documents and factory testing are provided before shipment?","acceptedAnswer":{"@type":"Answer","text":"FUJIHENG supplies PDF specification datasheets, 20GP/40HQ container loading plans, control-panel and socket confirmation, and 100% dynamic load-bank testing before shipment."}}]}'
+        $catFaqLd = ',{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which FUJIHENG generator models support LPG (Propane) and Natural Gas (NG)?","acceptedAnswer":{"@type":"Answer","text":"All 5 FUJIHENG inverter generators (FSH1500i through FSH9000iE, 1.2-9.5 kVA) and AVR open-frame series (FSH1500 through FSH20000, 0.8-20 kVA) are available with factory-fitted Tri-Fuel (Gasoline / LPG / Natural Gas NG) carburetors and regulators."}},{"@type":"Question","name":"Can FUJIHENG configure generator sets for both 50 Hz and 60 Hz markets?","acceptedAnswer":{"@type":"Answer","text":"Yes. All 31 active FUJIHENG gasoline, tri-fuel LPG/NG inverter, open-frame diesel, silent diesel, and welder-generator models support 50 Hz or 60 Hz factory configuration with 110/120/220/230/240V single-phase and 220/380V or 230/400V three-phase options."}},{"@type":"Question","name":"When should buyers choose a Tri-Fuel inverter vs. an AVR or silent diesel set?","acceptedAnswer":{"@type":"Answer","text":"Tri-fuel LPG/NG inverter sets (FSH1500i-FSH9000iE, 58-66 dB) suit quiet backup and electronics; AVR open-frame gasoline/tri-fuel and open diesel sets suit portable jobsite tools; silent diesel canopies (FSH6500DS-FSH20000S, 4.6-18 kW) suit continuous residential and commercial standby power."}},{"@type":"Question","name":"What technical documents and factory testing are provided before shipment?","acceptedAnswer":{"@type":"Answer","text":"FUJIHENG supplies PDF specification datasheets, 20GP/40HQ container loading plans, control-panel and socket confirmation, and 100% dynamic load-bank testing before shipment."}}]}'
       }
     }
 
     $catGuideStrip = if ($mainCat -eq 'water-pumps') {
       "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;`"><strong>Selection Guides:</strong> <a href=`"$p/guides/how-to-choose-a-water-pump-size/`" class=`"text-link`">How to Choose a Water Pump Size (2–6 Inch) ›</a> <a href=`"$p/guides/water-pump-total-head-vs-flow-rate/`" class=`"text-link`">Total Head vs. Flow Rate Guide ›</a></div>"
     } elseif ($mainCat -eq 'generators') {
-      "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>Exporter Sizing Guides:</strong> <a href=`"$p/guides/how-to-choose-a-diesel-generator/`" class=`"text-link`">60Hz &amp; 50Hz Standby Diesel Generator Guide ›</a> <a href=`"$p/high-power-generators/`" class=`"text-link`">20–1,000 kW Industrial Gensets ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"GEN-LIST-RFQ`" data-name=`"Generator Sets Datasheets &amp; FOB Quote`" data-spec=`"50/60 Hz · Specify kW/kVA &amp; Voltage`">Request Datasheets &amp; Quote</button></div>"
+      "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>Exporter Sizing Guides:</strong> <a href=`"$p/guides/how-to-choose-a-diesel-generator/`" class=`"text-link`">60Hz &amp; 50Hz Standby Diesel Generator Guide ›</a> <a href=`"$p/high-power-generators/`" class=`"text-link`">20–1,000 kW Industrial Gensets ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"GEN-LIST-RFQ`" data-name=`"Gasoline, LPG, NG &amp; Diesel Generator Quote`" data-spec=`"50/60 Hz · Specify Fuel (Gas/LPG/NG/Diesel), kW &amp; Voltage`">Request Datasheets &amp; Quote</button></div>"
     } elseif ($mainCat -eq 'engines') {
       "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;`"><strong>OEM Replacement Guides:</strong> <a href=`"$p/guides/ey20-engine-replacement/`" class=`"text-link`">Robin EY20 Shaft &amp; Mounting Guide ›</a> <a href=`"$p/guides/gx160-vs-186f/`" class=`"text-link`">GX160 (163cc / 5.5HP) vs. 186FA Diesel ›</a> <a href=`"$p/guides/how-to-choose-a-5-5-hp-engine/`" class=`"text-link`">163cc 5.5HP OEM Spec Checklist ›</a></div>"
     } else { '' }
     $mainCatalogId = if ($mainCat -eq 'water-pumps') { 'pump-catalog' } elseif ($mainCat -eq 'generators') { 'gen-catalog' } else { 'category-catalog' }
+    $catSearchPh = if ($mainCat -eq 'generators') {
+      if ($L.code -eq 'es') { 'Buscar modelo, GLP, LPG, NG, kW, silencioso, inverter...' } elseif ($L.code -eq 'pt') { 'Buscar modelo, GLP, LPG, NG, kW, silencioso, inverter...' } else { 'Search model, LPG, NG, tri-fuel, kW, silent, inverter...' }
+    } else { $L.ui.searchPh }
     $catBody = @"
   <section class="page-hero">
     <div class="breadcrumb"><a href="$($p)/">$($L.nav.home)</a> / <a href="$p/products/">$($L.nav.products)</a> / $(HtmlEsc $catDisplayH1)</div>
@@ -1673,7 +1709,7 @@ $homeNewsRows
   <div class="filter-bar">
     <div class="filter-inner">
       <div class="cat-pills">$subPills</div>
-      <input type="search" id="catalogSearch" class="search-box" placeholder="$($L.ui.searchPh)">
+      <input type="search" id="catalogSearch" class="search-box" placeholder="$catSearchPh">
     </div>
   </div>
   <main class="catalog-wrap" id="$mainCatalogId">$catGuideStrip<h2 class="sr-only">$(HtmlEsc $catDisplayH1) Models</h2><div class="catalog-grid">$cards</div></main>
