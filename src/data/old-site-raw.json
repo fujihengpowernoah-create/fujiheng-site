@@ -12,7 +12,7 @@
     {
         "url":  "https://fujihengpower.com/products/engines/gasoline",
         "path":  "/products/engines/gasoline",
-        "title":  "Gasoline Engine Manufacturer | 5.5â18 HP OHV | Fujiheng",
+        "title":  "Gasoline Engine Manufacturer | 5.5–18 HP OHV | Fujiheng",
         "description":  "Air-cooled OHV gasoline engines from 163 cc to 459 cc, 5.5 HP to 18 HP, including 163 cc and 196 cc GX160 and GX200-class replacement engines. OEM supply.",
         "h1":  "Gasoline engines",
         "product":  null,
@@ -42,7 +42,7 @@
     {
         "url":  "https://fujihengpower.com/products/generators/gasoline",
         "path":  "/products/generators/gasoline",
-        "title":  "Gasoline Generator Set Manufacturer | 0.8â20 kVA | Fujiheng",
+        "title":  "Gasoline Generator Set Manufacturer | 0.8–20 kVA | Fujiheng",
         "description":  "Gasoline generating sets from 0.8 to 20 kVA: inverter models from 1.2 kVA and brush AVR sets to 20 kVA, at 50 or 60 Hz with recoil or electric start.",
         "h1":  "Gasoline generators",
         "product":  null,
@@ -52,7 +52,7 @@
     {
         "url":  "https://fujihengpower.com/products/generators/diesel",
         "path":  "/products/generators/diesel",
-        "title":  "Diesel Generator Set Manufacturer | 1.8â9.5 kW | Fujiheng",
+        "title":  "Diesel Generator Set Manufacturer | 1.8–9.5 kW | Fujiheng",
         "description":  "Air-cooled diesel generating sets from 1.8 to 9.5 kW: open-frame sets to 7.5 kW for portable duty, frame-type sets to 9.5 kW, AVR and 50 or 60 Hz.",
         "h1":  "Diesel generators",
         "product":  null,
@@ -62,7 +62,7 @@
     {
         "url":  "https://fujihengpower.com/products/water-pumps",
         "path":  "/products/water-pumps",
-        "title":  "Water Pump Manufacturer | 2â6 Inch Engine Driven Pumps",
+        "title":  "Water Pump Manufacturer | 2–6 Inch Engine Driven Pumps",
         "description":  "Engine-driven self-priming water pumps from 36 to 160 m³/h, with 2 to 6 inch connections and an 8 m suction head. Cast-iron bodies, ceramic carbon seals.",
         "h1":  "Water pumps",
         "product":  null,
@@ -72,8 +72,8 @@
     {
         "url":  "https://fujihengpower.com/products/construction-machinery",
         "path":  "/products/construction-machinery",
-        "title":  "Plate Compactor Manufacturer | 35â50 kN Bidirectional",
-        "description":  "Bidirectional vibratory plate compactors with 35 kN and 50 kN impact force, 20â25 m/min travel and 55â60 units per 20 ft container.",
+        "title":  "Plate Compactor Manufacturer | 35–50 kN Bidirectional",
+        "description":  "Bidirectional vibratory plate compactors with 35 kN and 50 kN impact force, 20–25 m/min travel and 55–60 units per 20 ft container.",
         "h1":  "Construction machinery",
         "product":  null,
         "dateModified":  "2026-11-19",
@@ -92,7 +92,7 @@
     {
         "url":  "https://fujihengpower.com/products/agricultural-machinery",
         "path":  "/products/agricultural-machinery",
-        "title":  "Power Tiller Manufacturer | 7â13 HP Walk-Behind Tillers",
+        "title":  "Power Tiller Manufacturer | 7–13 HP Walk-Behind Tillers",
         "description":  "Walk-behind power tillers from 7 HP to 13 HP, with tilling widths of 100, 105 and 135 cm, 24 to 40 dryland blades and forward/reverse shifting.",
         "h1":  "Agricultural machinery",
         "product":  null,
@@ -854,7 +854,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/engines/fsh2v78#product",
                         "name":  "FSH2V78",
-                        "description":  "FSH2V78 is a 669 cc, air-cooled, four-stroke, two-cylinder OHV gasoline engine with transistor magneto ignition and electric start. It delivers 12.0â13.0 kW rated power, approximately 16â17 HP, and up to 13.0â14.0 kW maximum power, approximately 17â19 HP. With counterclockwise PTO rotation, a 12 L fuel tank, 1.6 L oil capacity and 44 kg net weight, it is suitable for generator sets, high-flow water pumps, agricultural machinery and KAMA or KIPOR-type equipment applications. Confirm PTO shaft, mounting and rotation direction before ordering.",
+                        "description":  "FSH2V78 is a 669 cc, air-cooled, four-stroke, two-cylinder OHV gasoline engine with transistor magneto ignition and electric start. It delivers 12.0–13.0 kW rated power, approximately 16–17 HP, and up to 13.0–14.0 kW maximum power, approximately 17–19 HP. With counterclockwise PTO rotation, a 12 L fuel tank, 1.6 L oil capacity and 44 kg net weight, it is suitable for generator sets, high-flow water pumps, agricultural machinery and KAMA or KIPOR-type equipment applications. Confirm PTO shaft, mounting and rotation direction before ordering.",
                         "url":  "https://fujihengpower.com/products/engines/fsh2v78",
                         "dateModified":  "2026-10-25",
                         "sku":  "FSH2V78",
@@ -964,7 +964,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/engines/fsh2v80#product",
                         "name":  "FSH2V80",
-                        "description":  "FSH2V80 is a 740 cc, air-cooled, four-stroke, two-cylinder OHV gasoline engine with transistor magneto ignition and electric start. It delivers 14.8â16.0 kW rated power, approximately 20â21.5 HP, and up to 16.0â17.5 kW maximum power, approximately 21.5â23.5 HP. With counterclockwise PTO rotation, a 12 L fuel tank, 1.6 L oil capacity and 45 kg net weight, it is suitable for generator sets, large water pumps, agricultural machinery and KAMA or KIPOR-type equipment applications. Confirm PTO shaft, mounting and rotation direction before ordering.",
+                        "description":  "FSH2V80 is a 740 cc, air-cooled, four-stroke, two-cylinder OHV gasoline engine with transistor magneto ignition and electric start. It delivers 14.8–16.0 kW rated power, approximately 20–21.5 HP, and up to 16.0–17.5 kW maximum power, approximately 21.5–23.5 HP. With counterclockwise PTO rotation, a 12 L fuel tank, 1.6 L oil capacity and 45 kg net weight, it is suitable for generator sets, large water pumps, agricultural machinery and KAMA or KIPOR-type equipment applications. Confirm PTO shaft, mounting and rotation direction before ordering.",
                         "url":  "https://fujihengpower.com/products/engines/fsh2v80",
                         "dateModified":  "2026-10-25",
                         "sku":  "FSH2V80",
@@ -1074,7 +1074,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/engines/fsh2v85#product",
                         "name":  "FSH2V85",
-                        "description":  "FSH2V85 is an 824 cc, air-cooled, four-stroke, two-cylinder OHV gasoline engine with transistor magneto ignition and electric start. It delivers 18.0â19.0 kW rated power, approximately 24â25.5 HP, and up to 19.0â20.0 kW maximum power, approximately 25.5â27 HP. With counterclockwise PTO rotation, a 12 L fuel tank, 1.6 L oil capacity and 49 kg net weight, it is suitable for high-output generator sets, large water pumps, agricultural machinery and KAMA or KIPOR-type equipment applications. Confirm PTO shaft, mounting and rotation direction before ordering.",
+                        "description":  "FSH2V85 is an 824 cc, air-cooled, four-stroke, two-cylinder OHV gasoline engine with transistor magneto ignition and electric start. It delivers 18.0–19.0 kW rated power, approximately 24–25.5 HP, and up to 19.0–20.0 kW maximum power, approximately 25.5–27 HP. With counterclockwise PTO rotation, a 12 L fuel tank, 1.6 L oil capacity and 49 kg net weight, it is suitable for high-output generator sets, large water pumps, agricultural machinery and KAMA or KIPOR-type equipment applications. Confirm PTO shaft, mounting and rotation direction before ordering.",
                         "url":  "https://fujihengpower.com/products/engines/fsh2v85",
                         "dateModified":  "2026-10-25",
                         "sku":  "FSH2V85",
@@ -1184,7 +1184,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/engines/fsh2v90#product",
                         "name":  "FSH2V90",
-                        "description":  "FSH2V90 is a 999 cc, air-cooled, four-stroke, two-cylinder OHV gasoline engine with transistor magneto ignition and electric start. It delivers 21.0â22.0 kW rated power, approximately 28â29.5 HP, and up to 22.0â24.0 kW maximum power, approximately 29.5â32 HP. With counterclockwise PTO rotation, a 12 L fuel tank, 2.3 L oil capacity and 57 kg net weight, it is suitable for heavy-duty generator sets, high-flow water pumps, agricultural machinery and KAMA or KIPOR-type equipment applications. Confirm PTO shaft, mounting and rotation direction before ordering.",
+                        "description":  "FSH2V90 is a 999 cc, air-cooled, four-stroke, two-cylinder OHV gasoline engine with transistor magneto ignition and electric start. It delivers 21.0–22.0 kW rated power, approximately 28–29.5 HP, and up to 22.0–24.0 kW maximum power, approximately 29.5–32 HP. With counterclockwise PTO rotation, a 12 L fuel tank, 2.3 L oil capacity and 57 kg net weight, it is suitable for heavy-duty generator sets, high-flow water pumps, agricultural machinery and KAMA or KIPOR-type equipment applications. Confirm PTO shaft, mounting and rotation direction before ordering.",
                         "url":  "https://fujihengpower.com/products/engines/fsh2v90",
                         "dateModified":  "2026-10-25",
                         "sku":  "FSH2V90",
@@ -2224,7 +2224,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/engines/fsh2v88#product",
                         "name":  "FSH2V88",
-                        "description":  "FSH2V88 is an 875 cc, air-cooled, four-stroke, vertical two-cylinder diesel engine with direct injection. It delivers 12.0â13.0 kW rated power, equivalent to approximately 16â17 HP, and up to 13.0â14.0 kW maximum power, approximately 17â19 HP. It features counterclockwise PTO rotation, recoil or electric start, a 12 L fuel tank and 70 kg net weight. Suitable for generator sets, high-flow water pumps, agricultural machinery and KAMA or KIPOR-type equipment applications. Confirm mounting, PTO shaft and rotation direction before ordering.",
+                        "description":  "FSH2V88 is an 875 cc, air-cooled, four-stroke, vertical two-cylinder diesel engine with direct injection. It delivers 12.0–13.0 kW rated power, equivalent to approximately 16–17 HP, and up to 13.0–14.0 kW maximum power, approximately 17–19 HP. It features counterclockwise PTO rotation, recoil or electric start, a 12 L fuel tank and 70 kg net weight. Suitable for generator sets, high-flow water pumps, agricultural machinery and KAMA or KIPOR-type equipment applications. Confirm mounting, PTO shaft and rotation direction before ordering.",
                         "url":  "https://fujihengpower.com/products/engines/fsh2v88",
                         "dateModified":  "2026-10-25",
                         "sku":  "FSH2V88",
@@ -2334,7 +2334,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/engines/fsh2v92#product",
                         "name":  "FSH2V92",
-                        "description":  "FSH2V92 is a 997 cc, air-cooled, four-stroke, vertical two-cylinder diesel engine with direct injection. It delivers 14.8â16.0 kW rated power, equivalent to approximately 20â21.5 HP, and up to 16.0â17.5 kW maximum power, approximately 21.5â23.5 HP. It features counterclockwise PTO rotation, recoil or electric start, a 12 L fuel tank, 4 L lubricating oil capacity and 75 kg net weight. Suitable for generator sets, large water pumps, agricultural machinery and KAMA or KIPOR-type equipment applications. Confirm mounting, PTO shaft and rotation direction before ordering.",
+                        "description":  "FSH2V92 is a 997 cc, air-cooled, four-stroke, vertical two-cylinder diesel engine with direct injection. It delivers 14.8–16.0 kW rated power, equivalent to approximately 20–21.5 HP, and up to 16.0–17.5 kW maximum power, approximately 21.5–23.5 HP. It features counterclockwise PTO rotation, recoil or electric start, a 12 L fuel tank, 4 L lubricating oil capacity and 75 kg net weight. Suitable for generator sets, large water pumps, agricultural machinery and KAMA or KIPOR-type equipment applications. Confirm mounting, PTO shaft and rotation direction before ordering.",
                         "url":  "https://fujihengpower.com/products/engines/fsh2v92",
                         "dateModified":  "2026-10-25",
                         "sku":  "FSH2V92",
@@ -2444,7 +2444,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/engines/fsh2v95#product",
                         "name":  "FSH2V95",
-                        "description":  "FSH2V95 is a 1,247 cc, air-cooled, four-stroke, vertical two-cylinder diesel engine with direct injection. It delivers 18.0â19.0 kW rated power, equivalent to approximately 24â25.5 HP, and up to 19.0â20.0 kW maximum power, approximately 25.5â27 HP. It features counterclockwise PTO rotation, recoil or electric start, a 12 L fuel tank, 4 L lubricating oil capacity and 90 kg net weight. Suitable for high-output generator sets, large water pumps, agricultural machinery and KAMA or KIPOR-type equipment applications. Confirm mounting, PTO shaft and rotation direction before ordering.",
+                        "description":  "FSH2V95 is a 1,247 cc, air-cooled, four-stroke, vertical two-cylinder diesel engine with direct injection. It delivers 18.0–19.0 kW rated power, equivalent to approximately 24–25.5 HP, and up to 19.0–20.0 kW maximum power, approximately 25.5–27 HP. It features counterclockwise PTO rotation, recoil or electric start, a 12 L fuel tank, 4 L lubricating oil capacity and 90 kg net weight. Suitable for high-output generator sets, large water pumps, agricultural machinery and KAMA or KIPOR-type equipment applications. Confirm mounting, PTO shaft and rotation direction before ordering.",
                         "url":  "https://fujihengpower.com/products/engines/fsh2v95",
                         "dateModified":  "2026-10-25",
                         "sku":  "FSH2V95",
@@ -3953,13 +3953,13 @@
         "url":  "https://fujihengpower.com/products/generators/fsh1500",
         "path":  "/products/generators/fsh1500",
         "title":  "FSH1500 1.2 kVA Dual-Fuel Generator | Fujiheng",
-        "description":  "FSH1500 is a portable AVR gasoline generator with 0.8â1.0 kVA rated output and up to 1.0â1.2 kVA maximum output. Quotation and drawing on request.",
+        "description":  "FSH1500 is a portable AVR gasoline generator with 0.8–1.0 kVA rated output and up to 1.0–1.2 kVA maximum output. Quotation and drawing on request.",
         "h1":  "FSH1500",
         "product":  {
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/generators/fsh1500#product",
                         "name":  "FSH1500",
-                        "description":  "FSH1500 is a portable AVR gasoline generator with 0.8â1.0 kVA rated output and up to 1.0â1.2 kVA maximum output. Powered by an air-cooled OHV four-stroke engine, it supports 110/120/220/230/240 V output, 50/60 Hz frequency and recoil or electric start. It is suitable for camping, small workshops, emergency backup, lighting, pumps and outdoor tools. The engine can be configured for gasoline, LPG/propane or natural gas through a dual-fuel or tri-fuel conversion system, and is suitable for selected Honda GX160-class applications. Verify fuel-system and engine compatibility before ordering.",
+                        "description":  "FSH1500 is a portable AVR gasoline generator with 0.8–1.0 kVA rated output and up to 1.0–1.2 kVA maximum output. Powered by an air-cooled OHV four-stroke engine, it supports 110/120/220/230/240 V output, 50/60 Hz frequency and recoil or electric start. It is suitable for camping, small workshops, emergency backup, lighting, pumps and outdoor tools. The engine can be configured for gasoline, LPG/propane or natural gas through a dual-fuel or tri-fuel conversion system, and is suitable for selected Honda GX160-class applications. Verify fuel-system and engine compatibility before ordering.",
                         "url":  "https://fujihengpower.com/products/generators/fsh1500",
                         "dateModified":  "2026-10-31",
                         "sku":  "FSH1500",
@@ -4063,13 +4063,13 @@
         "url":  "https://fujihengpower.com/products/generators/fsh2500",
         "path":  "/products/generators/fsh2500",
         "title":  "FSH2500 2.5 kVA Dual-Fuel LPG Generator | Fujiheng",
-        "description":  "FSH2500 is a portable AVR gasoline generator with 2.0â2.2 kVA rated output and up to 2.2â2.5 kVA maximum output. Quotation and drawing on request.",
+        "description":  "FSH2500 is a portable AVR gasoline generator with 2.0–2.2 kVA rated output and up to 2.2–2.5 kVA maximum output. Quotation and drawing on request.",
         "h1":  "FSH2500",
         "product":  {
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/generators/fsh2500#product",
                         "name":  "FSH2500",
-                        "description":  "FSH2500 is a portable AVR gasoline generator with 2.0â2.2 kVA rated output and up to 2.2â2.5 kVA maximum output. It uses an air-cooled OHV four-stroke engine, supports 110/120/220/230/240 V output at 50/60 Hz, and is available with recoil or electric start. With a 15 L fuel tank and 42 kg net weight, it is suitable for home backup, small construction sites, workshops, agricultural tools, lighting and water pumps. Optional dual-fuel or tri-fuel configuration supports gasoline, LPG/propane and natural gas, with compatibility for selected Honda GX200-class applications.",
+                        "description":  "FSH2500 is a portable AVR gasoline generator with 2.0–2.2 kVA rated output and up to 2.2–2.5 kVA maximum output. It uses an air-cooled OHV four-stroke engine, supports 110/120/220/230/240 V output at 50/60 Hz, and is available with recoil or electric start. With a 15 L fuel tank and 42 kg net weight, it is suitable for home backup, small construction sites, workshops, agricultural tools, lighting and water pumps. Optional dual-fuel or tri-fuel configuration supports gasoline, LPG/propane and natural gas, with compatibility for selected Honda GX200-class applications.",
                         "url":  "https://fujihengpower.com/products/generators/fsh2500",
                         "dateModified":  "2026-10-31",
                         "sku":  "FSH2500",
@@ -4173,13 +4173,13 @@
         "url":  "https://fujihengpower.com/products/generators/fsh3500",
         "path":  "/products/generators/fsh3500",
         "title":  "FSH3500 3.5kVA Generator | Honda GX210-Class Dual-Fuel AVR",
-        "description":  "FSH3500 is a portable AVR gasoline generator with 2.5â3.0 kVA rated output and up to 2.8â3.5 kVA maximum output. Quotation and drawing on request.",
+        "description":  "FSH3500 is a portable AVR gasoline generator with 2.5–3.0 kVA rated output and up to 2.8–3.5 kVA maximum output. Quotation and drawing on request.",
         "h1":  "FSH3500",
         "product":  {
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/generators/fsh3500#product",
                         "name":  "FSH3500",
-                        "description":  "FSH3500 is a portable AVR gasoline generator with 2.5â3.0 kVA rated output and up to 2.8â3.5 kVA maximum output. Powered by an air-cooled OHV four-stroke engine, it provides 110/120/220/230/240 V output at 50/60 Hz with recoil or electric start. With a 15 L fuel tank and 51 kg net weight, it is designed for home emergency power, workshops, construction tools, agricultural equipment, lighting and water pumps. It can be configured with a gasoline/LPG dual-fuel system or gasoline/LPG/natural-gas tri-fuel system for selected Honda GX210-class applications.",
+                        "description":  "FSH3500 is a portable AVR gasoline generator with 2.5–3.0 kVA rated output and up to 2.8–3.5 kVA maximum output. Powered by an air-cooled OHV four-stroke engine, it provides 110/120/220/230/240 V output at 50/60 Hz with recoil or electric start. With a 15 L fuel tank and 51 kg net weight, it is designed for home emergency power, workshops, construction tools, agricultural equipment, lighting and water pumps. It can be configured with a gasoline/LPG dual-fuel system or gasoline/LPG/natural-gas tri-fuel system for selected Honda GX210-class applications.",
                         "url":  "https://fujihengpower.com/products/generators/fsh3500",
                         "dateModified":  "2026-10-31",
                         "sku":  "FSH3500",
@@ -5137,7 +5137,7 @@
     {
         "url":  "https://fujihengpower.com/products/generators/fsh7500ds",
         "path":  "/products/generators/fsh7500ds",
-        "title":  "FSH7500DS Diesel Generator Set â Specifications | Fujiheng",
+        "title":  "FSH7500DS Diesel Generator Set — Specifications | Fujiheng",
         "description":  "FSH7500DS is a diesel generating set rated 5.0/5.5 kW with a maximum of 5.5/6.0 kW and 12V-8.3A DC output. Quotation and drawing on request.",
         "h1":  "FSH7500DS",
         "product":  {
@@ -5237,7 +5237,7 @@
     {
         "url":  "https://fujihengpower.com/products/generators/fsh8500ds",
         "path":  "/products/generators/fsh8500ds",
-        "title":  "FSH8500DS Diesel Generator Set â Specifications | Fujiheng",
+        "title":  "FSH8500DS Diesel Generator Set — Specifications | Fujiheng",
         "description":  "FSH8500DS is a diesel generating set rated 6.0/6.5 kW with a maximum of 6.5/7.0 kW and 12V-8.3A DC output. Quotation and drawing on request.",
         "h1":  "FSH8500DS",
         "product":  {
@@ -5337,7 +5337,7 @@
     {
         "url":  "https://fujihengpower.com/products/generators/fsh10000ds",
         "path":  "/products/generators/fsh10000ds",
-        "title":  "FSH10000DS Diesel Generator Set â Specifications | Fujiheng",
+        "title":  "FSH10000DS Diesel Generator Set — Specifications | Fujiheng",
         "description":  "FSH10000DS is a diesel generating set rated 7.0/7.5 kW with a maximum of 7.5/8.5 kW and 12V-8.3A DC output. Quotation and drawing on request.",
         "h1":  "FSH10000DS",
         "product":  {
@@ -5437,7 +5437,7 @@
     {
         "url":  "https://fujihengpower.com/products/generators/fsh11000ds",
         "path":  "/products/generators/fsh11000ds",
-        "title":  "FSH11000DS Diesel Generator Set â Specifications | Fujiheng",
+        "title":  "FSH11000DS Diesel Generator Set — Specifications | Fujiheng",
         "description":  "FSH11000DS is a diesel generating set rated 9.0/9.5 kW with a maximum of 10.0/10.5 kW and 12V-8.3A DC output. Quotation and drawing on request.",
         "h1":  "FSH11000DS",
         "product":  {
@@ -6442,7 +6442,7 @@
     {
         "url":  "https://fujihengpower.com/products/water-pumps/fshwp30",
         "path":  "/products/water-pumps/fshwp30",
-        "title":  "FSHWP30 Engine Driven Water Pump â Specifications | Fujiheng",
+        "title":  "FSHWP30 Engine Driven Water Pump — Specifications | Fujiheng",
         "description":  "FSHWP30 is a self-priming centrifugal pump with 80*80, 3*3 mm suction and delivery connections. Quotation and drawing on request.",
         "h1":  "FSHWP30",
         "product":  {
@@ -6537,7 +6537,7 @@
     {
         "url":  "https://fujihengpower.com/products/water-pumps/fshwp40",
         "path":  "/products/water-pumps/fshwp40",
-        "title":  "FSHWP40 Engine Driven Water Pump â Specifications | Fujiheng",
+        "title":  "FSHWP40 Engine Driven Water Pump — Specifications | Fujiheng",
         "description":  "FSHWP40 is a self-priming centrifugal pump with 100*100, 4*4 mm suction and delivery connections. Quotation and drawing on request.",
         "h1":  "FSHWP40",
         "product":  {
@@ -6632,7 +6632,7 @@
     {
         "url":  "https://fujihengpower.com/products/water-pumps/fshwp60",
         "path":  "/products/water-pumps/fshwp60",
-        "title":  "FSHWP60 Engine Driven Water Pump â Specifications | Fujiheng",
+        "title":  "FSHWP60 Engine Driven Water Pump — Specifications | Fujiheng",
         "description":  "FSHWP60 is a self-priming centrifugal pump with 150*150, 6*6 mm suction and delivery connections. Quotation and drawing on request.",
         "h1":  "FSHWP60",
         "product":  {
@@ -6727,7 +6727,7 @@
     {
         "url":  "https://fujihengpower.com/products/construction-machinery/fshc-160",
         "path":  "/products/construction-machinery/fshc-160",
-        "title":  "FSHC-160 Vibratory Plate Compactor â Specifications",
+        "title":  "FSHC-160 Vibratory Plate Compactor — Specifications",
         "description":  "FSHC-160 is a bidirectional vibratory plate compactor with a 690*480 mm plate. Full specification, container loading and quotation on request.",
         "h1":  "FSHC-160",
         "product":  {
@@ -6812,7 +6812,7 @@
     {
         "url":  "https://fujihengpower.com/products/construction-machinery/fshc-330",
         "path":  "/products/construction-machinery/fshc-330",
-        "title":  "FSHC-330 Vibratory Plate Compactor â Specifications",
+        "title":  "FSHC-330 Vibratory Plate Compactor — Specifications",
         "description":  "FSHC-330 is a bidirectional vibratory plate compactor with a 900*680 mm plate. Full specification, container loading and quotation on request.",
         "h1":  "FSHC-330",
         "product":  {
@@ -6897,7 +6897,7 @@
     {
         "url":  "https://fujihengpower.com/products/garden-machinery/fshw220",
         "path":  "/products/garden-machinery/fshw220",
-        "title":  "FSHW220 Petrol Pressure Washer â Specifications | Fujiheng",
+        "title":  "FSHW220 Petrol Pressure Washer — Specifications | Fujiheng",
         "description":  "FSHW220 is a petrol high-pressure washer rated 6.5 HP, producing 165 (2200) bar at a water flow of 510 L/h. Quotation and drawing on request.",
         "h1":  "FSHW220",
         "product":  {
@@ -6967,7 +6967,7 @@
     {
         "url":  "https://fujihengpower.com/products/garden-machinery/fshw270",
         "path":  "/products/garden-machinery/fshw270",
-        "title":  "FSHW270 Petrol Pressure Washer â Specifications | Fujiheng",
+        "title":  "FSHW270 Petrol Pressure Washer — Specifications | Fujiheng",
         "description":  "FSHW270 is a petrol high-pressure washer rated 6.5 HP, producing 186 (2700) bar at a water flow of 756 L/h. Quotation and drawing on request.",
         "h1":  "FSHW270",
         "product":  {
@@ -7037,7 +7037,7 @@
     {
         "url":  "https://fujihengpower.com/products/garden-machinery/fshw360b",
         "path":  "/products/garden-machinery/fshw360b",
-        "title":  "FSHW360B Petrol Pressure Washer â Specifications | Fujiheng",
+        "title":  "FSHW360B Petrol Pressure Washer — Specifications | Fujiheng",
         "description":  "FSHW360B is a petrol high-pressure washer rated 13 HP, producing 248 (3600) bar at a water flow of 1092 L/h. Quotation and drawing on request.",
         "h1":  "FSHW360B",
         "product":  {
@@ -7107,7 +7107,7 @@
     {
         "url":  "https://fujihengpower.com/products/garden-machinery/fshw360d",
         "path":  "/products/garden-machinery/fshw360d",
-        "title":  "FSHW360D Petrol Pressure Washer â Specifications | Fujiheng",
+        "title":  "FSHW360D Petrol Pressure Washer — Specifications | Fujiheng",
         "description":  "FSHW360D is a petrol high-pressure washer rated 10 HP, producing 248 (3600) bar at a water flow of 1092 L/h. Quotation and drawing on request.",
         "h1":  "FSHW360D",
         "product":  {
@@ -7177,7 +7177,7 @@
     {
         "url":  "https://fujihengpower.com/products/agricultural-machinery/wg4-0-95fq-d",
         "path":  "/products/agricultural-machinery/wg4-0-95fq-d",
-        "title":  "WG4.0-95FQ-D Walk-Behind Power Tiller â Specifications",
+        "title":  "WG4.0-95FQ-D Walk-Behind Power Tiller — Specifications",
         "description":  "WG4.0-95FQ-D is a walk-behind power tiller powered by the FSH210 (7 HP) engine. Full specification, container loading and quotation on request.",
         "h1":  "WG4.0-95FQ-D",
         "product":  {
@@ -7312,7 +7312,7 @@
     {
         "url":  "https://fujihengpower.com/products/agricultural-machinery/wg4-0-100fq-zc",
         "path":  "/products/agricultural-machinery/wg4-0-100fq-zc",
-        "title":  "WG4.0-100FQ-ZC Walk-Behind Power Tiller â Specifications",
+        "title":  "WG4.0-100FQ-ZC Walk-Behind Power Tiller — Specifications",
         "description":  "WG4.0-100FQ-ZC is a walk-behind power tiller powered by the FSH210 (7 HP) engine. Full specification, container loading and quotation on request.",
         "h1":  "WG4.0-100FQ-ZC",
         "product":  {
@@ -7447,7 +7447,7 @@
     {
         "url":  "https://fujihengpower.com/products/agricultural-machinery/wg4-5-105fq-zc",
         "path":  "/products/agricultural-machinery/wg4-5-105fq-zc",
-        "title":  "WG4.5-105FQ-ZC Walk-Behind Power Tiller â Specifications",
+        "title":  "WG4.5-105FQ-ZC Walk-Behind Power Tiller — Specifications",
         "description":  "WG4.5-105FQ-ZC is a walk-behind power tiller powered by the FSH270 (9 HP) engine. Full specification, container loading and quotation on request.",
         "h1":  "WG4.5-105FQ-ZC",
         "product":  {
@@ -7582,7 +7582,7 @@
     {
         "url":  "https://fujihengpower.com/products/agricultural-machinery/wg6-5-135fq-zc",
         "path":  "/products/agricultural-machinery/wg6-5-135fq-zc",
-        "title":  "WG6.5-135FQ-ZC Walk-Behind Power Tiller â Specifications",
+        "title":  "WG6.5-135FQ-ZC Walk-Behind Power Tiller — Specifications",
         "description":  "WG6.5-135FQ-ZC is a walk-behind power tiller powered by the FSH390 (13 HP) engine. Full specification, container loading and quotation on request.",
         "h1":  "WG6.5-135FQ-ZC",
         "product":  {
@@ -7718,7 +7718,7 @@
         "url":  "https://fujihengpower.com/applications/irrigation-and-drainage",
         "path":  "/applications/irrigation-and-drainage",
         "title":  "Irrigation \u0026 Drainage Pump Sets for Farms | Fujiheng",
-        "description":  "Engine-driven pump sets that move water where there is no mains supply â from a 2 inch portable unit to a 6 inch set delivering 160 m³/h.",
+        "description":  "Engine-driven pump sets that move water where there is no mains supply — from a 2 inch portable unit to a 6 inch set delivering 160 m³/h.",
         "h1":  "Irrigation and drainage",
         "product":  null,
         "dateModified":  "2026-10-03",
@@ -7767,8 +7767,8 @@
     {
         "url":  "https://fujihengpower.com/guides/gx160-vs-186f",
         "path":  "/guides/gx160-vs-186f",
-        "title":  "GX160 vs 186F â What Actually Differs Before You Order",
-        "description":  "GX160 is a 163 cc petrol engine; 186F is a 406â418 cc diesel. What the trade names do not tell you, and the dimensions that decide a fit.",
+        "title":  "GX160 vs 186F — What Actually Differs Before You Order",
+        "description":  "GX160 is a 163 cc petrol engine; 186F is a 406–418 cc diesel. What the trade names do not tell you, and the dimensions that decide a fit.",
         "h1":  "GX160 vs 186F: What Buyers Should Check Before Ordering",
         "product":  null,
         "dateModified":  "2026-10-20",
@@ -7778,7 +7778,7 @@
         "url":  "https://fujihengpower.com/guides/ey20-engine-replacement",
         "path":  "/guides/ey20-engine-replacement",
         "title":  "EY20 Replacement Engine: What to Measure Before Ordering",
-        "description":  "The EY20 is a 183 cc petrol engine. A replacement guide built on measurements â shaft, mounting, PTO height â rather than on model names.",
+        "description":  "The EY20 is a 183 cc petrol engine. A replacement guide built on measurements — shaft, mounting, PTO height — rather than on model names.",
         "h1":  "EY20 Engine Replacement Guide: Dimensions, Output and Compatibility",
         "product":  null,
         "dateModified":  "2026-10-25",
@@ -7787,7 +7787,7 @@
     {
         "url":  "https://fujihengpower.com/guides/how-to-choose-a-water-pump-size",
         "path":  "/guides/how-to-choose-a-water-pump-size",
-        "title":  "2, 3 or 4 Inch Water Pump â How to Choose the Right Size",
+        "title":  "2, 3 or 4 Inch Water Pump — How to Choose the Right Size",
         "description":  "Choosing between 2, 3, 4 and 6 inch self-priming pumps on head, flow, suction lift, hose size and weight, with the catalogue figures for each model.",
         "h1":  "How to Choose a 2 Inch, 3 Inch or 4 Inch Water Pump",
         "product":  null,
@@ -7797,7 +7797,7 @@
     {
         "url":  "https://fujihengpower.com/guides/how-to-choose-a-5-5-hp-engine",
         "path":  "/guides/how-to-choose-a-5-5-hp-engine",
-        "title":  "5.5 HP Petrol Engine for OEM Equipment â What to Specify",
+        "title":  "5.5 HP Petrol Engine for OEM Equipment — What to Specify",
         "description":  "Specifying a 5.5 HP petrol engine for equipment you build: shaft, mounting, starting, fuel tank, duty cycle and what to put on the drawing.",
         "h1":  "How to Choose a 5.5 HP Gasoline Engine for OEM Equipment",
         "product":  null,
@@ -7807,7 +7807,7 @@
     {
         "url":  "https://fujihengpower.com/guides/water-pump-total-head-vs-flow-rate",
         "path":  "/guides/water-pump-total-head-vs-flow-rate",
-        "title":  "Pump Total Head vs Flow Rate â How the Two Figures Interact",
+        "title":  "Pump Total Head vs Flow Rate — How the Two Figures Interact",
         "description":  "Why a pump cannot deliver its maximum head and maximum flow at once, how to calculate the total head your job needs, and how to specify a duty point.",
         "h1":  "Water Pump Total Head vs Flow Rate: A Practical Buyer Guide",
         "product":  null,
@@ -7817,7 +7817,7 @@
     {
         "url":  "https://fujihengpower.com/guides/what-to-check-before-buying-a-chinese-engine-manufacturer",
         "path":  "/guides/what-to-check-before-buying-a-chinese-engine-manufacturer",
-        "title":  "Buying a Chinese Engine Maker â A Due Diligence Checklist",
+        "title":  "Buying a Chinese Engine Maker — A Due Diligence Checklist",
         "description":  "A practical checklist for qualifying a Chinese engine supplier: legal entity, inspection records, test evidence, packing data and the document set.",
         "h1":  "What to Check Before Buying a Chinese Engine Manufacturer",
         "product":  null,
