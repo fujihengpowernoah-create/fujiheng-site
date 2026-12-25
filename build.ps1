@@ -635,7 +635,7 @@ function Trim-Meta([string]$s, [int]$maxLen, [switch]$isTitle) {
 function Render-Layout($L, [string]$canonicalPath, [string]$title, [string]$desc, [string]$bodyHtml, [string]$extraJsonLd = '', [string]$keywords = '', [string]$ogImage = '/assets/images/hero-rammer-2560.jpg') {
   $p = $L.prefix
   $np = Norm-Path $canonicalPath
-  $title = Trim-Meta (Localize-Text $title $L.code) 62 -isTitle
+  $title = Trim-Meta (Localize-Text $title $L.code) 65 -isTitle
   $desc  = Trim-Meta (Localize-Text $desc $L.code) 158
   $fullOgImg = if ($ogImage -match '^https?://') { $ogImage } else { "$($cfg.domain)$ogImage" }
   $fullCanon = if ($np -eq '/') { if ($p -eq '') { "$($cfg.domain)/" } else { "$($cfg.domain)$p/" } } else { "$($cfg.domain)$p$np" }
@@ -1495,15 +1495,174 @@ $homeNewsRows
   </section>
 "@
       $catFaqLd = ',{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between standard self-priming pumps and cast-iron high-pressure pumps?","acceptedAnswer":{"@type":"Answer","text":"Standard self-priming centrifugal pumps (FSHWP20 to FSHWP60D and FSHPTG210/310) deliver 36-160 m3/h at 26-46 m total head for irrigation, drainage, and water transfer. Cast-iron high-pressure models (WP20I, WP30I, WP40I-2) deliver 75-105 m lift head for hillside irrigation, sprinkler boosters, and rural firefighting."}},{"@type":"Question","name":"Should I choose a gasoline or diesel water pump?","acceptedAnswer":{"@type":"Answer","text":"Gasoline water pumps (26-32 kg for 2-4 inch models) are lighter and easier to move for intermittent transfer. Diesel water pumps (173F-192F engines, 35-100 kg) provide lower hourly fuel consumption and higher endurance for continuous agricultural irrigation and 6-inch high-volume drainage."}},{"@type":"Question","name":"What is the maximum suction lift on 2-6 inch self-priming models?","acceptedAnswer":{"@type":"Answer","text":"FUJIHENG 2-6 inch self-priming centrifugal water pumps are rated for up to 8 m vertical suction head when fitted with airtight suction hoses and a foot strainer."}},{"@type":"Question","name":"How many water pumps fit into a 20FT container?","acceptedAnswer":{"@type":"Answer","text":"20FT loading is 330 units for FSHWP20/FSHWP30/FSHPTG210/FSHPTG310, 270 units for FSHWP40, 220 units for FSHWP20D, 176 units for FSHWP30D, 128 units for FSHWP40D, and 105 units for FSHWP60D. Mixed-SKU containers are supported."}}]}'
+    } elseif ($mainCat -eq 'generators') {
+      if (-not $subCat) {
+        if ($L.code -eq 'es') {
+          $catMetaTitle = 'Grupos Electrógenos Gasolina y Diésel 50/60 Hz | FUJIHENG'
+          $catMetaDesc  = 'Compare 31 generadores Fujiheng a gasolina, inverter tri-combustible, diésel silenciosos y motosoldas 50/60 Hz (110–400V). Solicite ficha técnica y cotización.'
+          $catDisplayH1 = 'Grupos Electrógenos Gasolina y Diésel 50/60 Hz'
+        } elseif ($L.code -eq 'pt') {
+          $catMetaTitle = 'Grupos Geradores Gasolina e Diesel 50/60 Hz | FUJIHENG'
+          $catMetaDesc  = 'Compare 31 geradores Fujiheng a gasolina, inverter, diesel silenciosos e motosoldas 50/60 Hz (110–400V). Solicite ficha técnica e orçamento de fábrica.'
+          $catDisplayH1 = 'Grupos Geradores Gasolina e Diesel 50/60 Hz'
+        } else {
+          $catMetaTitle = 'Gasoline & Diesel Generator Sets for 50/60 Hz Markets | Fujiheng'
+          $catMetaDesc  = 'Compare 31 FUJIHENG gasoline, tri-fuel inverter, open-frame, silent diesel & welder generators (0.8–20 kVA / 1.8–18 kW) for 50/60 Hz. Get datasheets & quotes.'
+          $catDisplayH1 = 'Gasoline & Diesel Generator Sets for 50/60 Hz Markets'
+        }
+        $catHeroSub = 'Factory-direct gasoline AVR (0.8–20 kVA), tri-fuel inverter (1.2–9.5 kVA), open-frame & silent diesel (1.8–18 kW), and 180–200A diesel welder-generators—configured for 50 Hz or 60 Hz, 110–240V single-phase and 220/380V or 230/400V three-phase. Filter by fuel, series, or output below and request PDF datasheets, 20GP loading plans, or FOB pricing.'
+      } elseif ($subCat -eq 'gasoline') {
+        $catMetaTitle = 'Gasoline & Tri-Fuel Inverter Generators 50/60 Hz | Fujiheng'
+        $catMetaDesc  = 'Compare FUJIHENG 0.8–20 kVA AVR open-frame and 1.2–9.5 kVA tri-fuel (Gas/LPG/NG) inverter generators for 50/60 Hz markets. Request datasheets & FOB quotes.'
+        $catHeroSub   = 'Gasoline AVR open-frame sets (0.8–20 kVA) and quiet tri-fuel Gasoline/LPG/NG inverter sets (1.2–9.5 kVA, 58–66 dB) built for 50 Hz or 60 Hz markets (110/120/220/230/240V & 220/380V–230/400V). Request PDF datasheets and factory quotes.'
+      } elseif ($subCat -eq 'diesel') {
+        $catMetaTitle = 'Open-Frame, Silent & Welder Diesel Generators 50/60 Hz | Fujiheng'
+        $catMetaDesc  = 'Compare FUJIHENG 1.8–18 kW open-frame, silent single-cylinder & V-twin diesel generators and 180–200A welder sets for 50/60 Hz grids. Request specs & pricing.'
+        $catHeroSub   = 'Air-cooled open-frame diesel (1.8–8.0 kW), 72 dB silent canopy diesel (4.6–18.0 kW, single-cylinder & V-Twin), and 180–200A diesel welder-generators configured for 50/60 Hz single-phase or three-phase grids. Request factory datasheets and FOB quotes.'
+      }
+
+      $catHeroCtas = @"
+    <div style="max-width:960px;margin:20px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;text-align:left;">
+      <div style="background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:11px 14px;font-size:12.5px;line-height:1.5;"><strong style="display:block;color:#111;margin-bottom:2px;">Fuel &amp; Series</strong>Gasoline AVR · Tri-Fuel Inverter · Open &amp; Silent Diesel · Welder</div>
+      <div style="background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:11px 14px;font-size:12.5px;line-height:1.5;"><strong style="display:block;color:#111;margin-bottom:2px;">50 / 60 Hz &amp; Voltages</strong>110/120/220/230/240V 1-Ph · 220/380V &amp; 230/400V 3-Ph</div>
+      <div style="background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:11px 14px;font-size:12.5px;line-height:1.5;"><strong style="display:block;color:#111;margin-bottom:2px;">Filter Options</strong>Switch All / Gasoline / Diesel or search by kW, kVA, silent, inverter</div>
+      <div style="background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:11px 14px;font-size:12.5px;line-height:1.5;"><strong style="display:block;color:#111;margin-bottom:2px;">Factory Documentation</strong>PDF datasheets, panel/wiring specs, 20GP loading &amp; FOB quotes</div>
+    </div>
+    <div class="hero-actions" style="margin-top:20px;">
+      <a href="#gen-catalog" class="pill-btn pill-dark">Browse Models ($($catProducts.Count)) ↓</a>
+      <a href="#gen-series" class="pill-btn pill-outline-dark">Compare by Series &amp; Voltage</a>
+      <button class="pill-btn pill-outline-dark add-quote" data-id="GENERATOR-DATASHEET-RFQ" data-name="50/60 Hz Generator Datasheet &amp; FOB Quote" data-spec="Specify kW/kVA, 50/60 Hz, Voltage &amp; Fuel">Request Datasheet &amp; Quote</button>
+    </div>
+"@
+      $catAfterMain = @"
+  <section class="pdp-section" id="gen-series" style="max-width:1280px;margin:0 auto;padding:44px 24px 16px;">
+    <h2>Generator Series Comparison (50 / 60 Hz Export Lineup)</h2>
+    <p style="color:#525252;max-width:860px;margin-bottom:20px;">Compare FUJIHENG generator families by fuel type, rated output, frequency/voltage support, acoustic enclosure, and representative models—or explore our <a href="$p/high-power-generators/" class="text-link">20–1,000 kW Water-Cooled Industrial Generators</a> for prime and standby commercial projects.</p>
+    <div style="overflow-x:auto;">
+      <table class="spec-sheet">
+        <thead>
+          <tr>
+            <th>Generator Series</th>
+            <th>Fuel Type</th>
+            <th>Output Range</th>
+            <th>Frequency &amp; Voltage</th>
+            <th>Noise @ 7 m</th>
+            <th>Representative Models</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tri-Fuel Inverter Sets</strong></td>
+            <td>Gasoline / LPG / NG</td>
+            <td>1.2 – 9.5 kVA</td>
+            <td>50 / 60 Hz · 110 / 120 / 230 V (1-Ph)</td>
+            <td>58 – 66 dB(A)</td>
+            <td><a href="$p/products/generators/fsh1500i/" class="text-link">FSH1500i</a> · <a href="$p/products/generators/fsh3000i/" class="text-link">FSH3000i</a> · <a href="$p/products/generators/fsh5500ie/" class="text-link">FSH5500iE</a> · <a href="$p/products/generators/fsh9000ie/" class="text-link">FSH9000iE</a></td>
+          </tr>
+          <tr>
+            <td><strong>Gasoline AVR Open-Frame</strong></td>
+            <td>Gasoline (Tri-Fuel Opt.)</td>
+            <td>0.8 – 9.0 kVA (1-Cyl)<br>11 – 21 kVA (V-Twin)</td>
+            <td>50 / 60 Hz · 110–240 V 1-Ph · 220/380 V &amp; 230/400 V 3-Ph</td>
+            <td>Open Frame</td>
+            <td><a href="$p/products/generators/fsh2500/" class="text-link">FSH2500</a> · <a href="$p/products/generators/fsh6500/" class="text-link">FSH6500</a> · <a href="$p/products/generators/fsh10000/" class="text-link">FSH10000</a> · <a href="$p/products/generators/fsh20000/" class="text-link">FSH20000</a></td>
+          </tr>
+          <tr>
+            <td><strong>Open-Frame Air-Cooled Diesel</strong></td>
+            <td>Diesel (170F – 195F)</td>
+            <td>1.8 – 8.0 kW</td>
+            <td>50 / 60 Hz · 110–240 V 1-Ph · 220/380 V 3-Ph</td>
+            <td>77 – 80 dB(A)</td>
+            <td><a href="$p/products/generators/fsh2000d-e/" class="text-link">FSH2000D/E</a> · <a href="$p/products/generators/fsh6500d-e/" class="text-link">FSH6500D/E</a> · <a href="$p/products/generators/fsh10000d-e/" class="text-link">FSH10000D/E</a></td>
+          </tr>
+          <tr>
+            <td><strong>Silent Canopy Diesel (1-Cyl)</strong></td>
+            <td>Diesel (186F – 1100F)</td>
+            <td>4.6 – 10.5 kW</td>
+            <td>50 / 60 Hz · 110–240 V 1-Ph · 220/380 V 3-Ph</td>
+            <td>72 dB(A)</td>
+            <td><a href="$p/products/generators/fsh6500ds/" class="text-link">FSH6500DS</a> · <a href="$p/products/generators/fsh8500ds/" class="text-link">FSH8500DS</a> · <a href="$p/products/generators/fsh11000ds/" class="text-link">FSH11000DS</a></td>
+          </tr>
+          <tr>
+            <td><strong>V-Twin Silent Diesel</strong></td>
+            <td>Diesel (2V88 / 2V92 / 2V95)</td>
+            <td>10.0 – 18.0 kW</td>
+            <td>50 / 60 Hz · 110–240 V 1-Ph · 220/380 V 3-Ph</td>
+            <td>Silent Canopy</td>
+            <td><a href="$p/products/generators/fsh12000s/" class="text-link">FSH12000S</a> · <a href="$p/products/generators/fsh15000s/" class="text-link">FSH15000S</a> · <a href="$p/products/generators/fsh20000s/" class="text-link">FSH20000S</a></td>
+          </tr>
+          <tr>
+            <td><strong>Diesel Welder-Generators</strong></td>
+            <td>Diesel (188FE / 192FE)</td>
+            <td>4.6 – 7.0 kW + 180–200A DC</td>
+            <td>50 / 60 Hz · 110–240 V &amp; 220/380 V · 1.6–4.0 mm rod</td>
+            <td>77 dB(A) Open / Silent Opt.</td>
+            <td><a href="$p/products/generators/fsh6500dew/" class="text-link">FSH6500D(E)W</a> · <a href="$p/products/generators/fsh7500dew/" class="text-link">FSH7500D(E)W</a></td>
+          </tr>
+          <tr>
+            <td><strong>Industrial Water-Cooled Gensets</strong></td>
+            <td>Diesel (Multi-Cylinder)</td>
+            <td>20 – 1,000 kW</td>
+            <td>50 / 60 Hz · Custom 3-Phase Voltage &amp; ATS</td>
+            <td>Open / Super-Silent</td>
+            <td><a href="$p/high-power-generators/" class="text-link">Explore 20–1,000 kW Industrial Series ›</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pdp-section" id="gen-rfq" style="max-width:1280px;margin:0 auto;padding:36px 24px 16px;">
+    <div class="dl-bar" style="align-items:flex-start;flex-direction:column;gap:16px;">
+      <div>
+        <h2 style="font-size:22px;margin-bottom:8px;">Request Generator Datasheets, Panel Drawings &amp; Factory Pricing</h2>
+        <p style="font-size:14px;color:#525252;margin-bottom:10px;">Send four project parameters to receive matched PDF specification sheets, 20GP/40HQ container loading plans, and FOB quotes within 24 hours:</p>
+        <ul style="margin:0 0 4px 18px;font-size:14px;color:#262626;line-height:1.7;">
+          <li><strong>Required Output (kW / kVA)</strong> and whether loads include inductive motors or sensitive electronics</li>
+          <li><strong>Destination Grid Standard</strong>: <strong>60 Hz</strong> (110/120V, 120/240V, 220/380V) or <strong>50 Hz</strong> (220/230/240V, 230/400V)</li>
+          <li><strong>Fuel &amp; Enclosure</strong>: Gasoline AVR, Tri-Fuel Inverter, Open-Frame Diesel, Silent Diesel, or Welder-Generator</li>
+          <li><strong>Order Quantity &amp; Destination Port</strong> (OEM logo, canopy color, socket type &amp; 2% wear-parts kit supported)</li>
+        </ul>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="pill-btn pill-dark add-quote" data-id="GENERATORS-RFQ" data-name="50/60 Hz Generator Sets Factory Quote &amp; Datasheets" data-spec="Provide kW/kVA, 50/60 Hz, Voltage, Fuel &amp; Port">Request Generator Quote &amp; Datasheets</button>
+        <a href="$p/guides/how-to-choose-a-diesel-generator/" class="pill-btn pill-outline-dark">Read 50/60 Hz Sizing Guide</a>
+        <a href="$p/contact/" class="pill-btn pill-outline-dark">Contact Export Engineers</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pdp-section" id="gen-faq" style="max-width:1280px;margin:0 auto;padding:32px 24px 64px;">
+    <h2>Generator Export FAQs</h2>
+    <div style="display:grid;gap:16px;margin-top:16px;">
+      <div class="log-box" style="text-align:left;padding:20px 22px;">
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">Can FUJIHENG configure generator sets for both 50 Hz and 60 Hz markets?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Yes. All 31 active gasoline, inverter, open-frame diesel, silent diesel, and welder-generator models support 50 Hz (3,000 RPM) or 60 Hz (3,600 RPM) factory builds with regional voltage and receptacle panels (110/120V, 220/230/240V single-phase, or 220/380V and 230/400V three-phase).</p>
+      </div>
+      <div class="log-box" style="text-align:left;padding:20px 22px;">
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">When should buyers choose an inverter generator vs. an AVR or silent diesel set?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Choose tri-fuel inverter models (<a href="$p/products/generators/fsh1500i/" class="text-link">FSH1500i</a>–<a href="$p/products/generators/fsh9000ie/" class="text-link">FSH9000iE</a>, 58–66 dB) for quiet residential backup and voltage-sensitive electronics; choose AVR open-frame gasoline (<a href="$p/products/generators/fsh2500/" class="text-link">FSH2500</a>–<a href="$p/products/generators/fsh20000/" class="text-link">FSH20000</a>) or open diesel (<a href="$p/products/generators/fsh2000d-e/" class="text-link">FSH2000D/E</a>–<a href="$p/products/generators/fsh10000d-e/" class="text-link">FSH10000D/E</a>) for rugged jobsite tools; and choose silent diesel canopies (<a href="$p/products/generators/fsh6500ds/" class="text-link">FSH6500DS</a>–<a href="$p/products/generators/fsh20000s/" class="text-link">FSH20000S</a>, 72 dB) for continuous commercial and residential standby power.</p>
+      </div>
+      <div class="log-box" style="text-align:left;padding:20px 22px;">
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">What technical documents and factory testing are provided before shipment?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Every generator model can be quoted with PDF specification datasheets, container loading tables (e.g., 66–72 silent diesel sets or 96–132 open-frame sets per 20GP), and custom control-panel/socket confirmation. All sets undergo dynamic load-bank testing prior to crating.</p>
+      </div>
+    </div>
+  </section>
+"@
+      if (-not $subCat) {
+        $catFaqLd = ',{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can FUJIHENG configure generator sets for both 50 Hz and 60 Hz markets?","acceptedAnswer":{"@type":"Answer","text":"Yes. All 31 active FUJIHENG gasoline, tri-fuel inverter, open-frame diesel, silent diesel, and welder-generator models support 50 Hz or 60 Hz factory configuration with 110/120/220/230/240V single-phase and 220/380V or 230/400V three-phase options."}},{"@type":"Question","name":"When should buyers choose an inverter generator vs. an AVR or silent diesel set?","acceptedAnswer":{"@type":"Answer","text":"Tri-fuel inverter sets (FSH1500i-FSH9000iE, 58-66 dB) suit quiet backup and electronics; AVR open-frame gasoline and diesel sets suit portable jobsite tools; silent diesel canopies (FSH6500DS-FSH20000S, 4.6-18 kW) suit continuous residential and commercial standby power."}},{"@type":"Question","name":"What technical documents and factory testing are provided before shipment?","acceptedAnswer":{"@type":"Answer","text":"FUJIHENG supplies PDF specification datasheets, 20GP/40HQ container loading plans, control-panel and socket confirmation, and 100% dynamic load-bank testing before shipment."}}]}'
+      }
     }
 
     $catGuideStrip = if ($mainCat -eq 'water-pumps') {
       "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;`"><strong>Selection Guides:</strong> <a href=`"$p/guides/how-to-choose-a-water-pump-size/`" class=`"text-link`">How to Choose a Water Pump Size (2–6 Inch) ›</a> <a href=`"$p/guides/water-pump-total-head-vs-flow-rate/`" class=`"text-link`">Total Head vs. Flow Rate Guide ›</a></div>"
     } elseif ($mainCat -eq 'generators') {
-      "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;`"><strong>Exporter Sizing Guides:</strong> <a href=`"$p/guides/how-to-choose-a-diesel-generator/`" class=`"text-link`">60Hz &amp; 50Hz Standby Diesel Generator Guide ›</a> <a href=`"$p/high-power-generators/`" class=`"text-link`">20–1,000 kW Industrial Gensets ›</a></div>"
+      "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>Exporter Sizing Guides:</strong> <a href=`"$p/guides/how-to-choose-a-diesel-generator/`" class=`"text-link`">60Hz &amp; 50Hz Standby Diesel Generator Guide ›</a> <a href=`"$p/high-power-generators/`" class=`"text-link`">20–1,000 kW Industrial Gensets ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"GEN-LIST-RFQ`" data-name=`"Generator Sets Datasheets &amp; FOB Quote`" data-spec=`"50/60 Hz · Specify kW/kVA &amp; Voltage`">Request Datasheets &amp; Quote</button></div>"
     } elseif ($mainCat -eq 'engines') {
       "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;`"><strong>OEM Replacement Guides:</strong> <a href=`"$p/guides/ey20-engine-replacement/`" class=`"text-link`">Robin EY20 Shaft &amp; Mounting Guide ›</a> <a href=`"$p/guides/gx160-vs-186f/`" class=`"text-link`">GX160 (163cc / 5.5HP) vs. 186FA Diesel ›</a> <a href=`"$p/guides/how-to-choose-a-5-5-hp-engine/`" class=`"text-link`">163cc 5.5HP OEM Spec Checklist ›</a></div>"
     } else { '' }
+    $mainCatalogId = if ($mainCat -eq 'water-pumps') { 'pump-catalog' } elseif ($mainCat -eq 'generators') { 'gen-catalog' } else { 'category-catalog' }
     $catBody = @"
   <section class="page-hero">
     <div class="breadcrumb"><a href="$($p)/">$($L.nav.home)</a> / <a href="$p/products/">$($L.nav.products)</a> / $(HtmlEsc $catDisplayH1)</div>
@@ -1517,7 +1676,7 @@ $homeNewsRows
       <input type="search" id="catalogSearch" class="search-box" placeholder="$($L.ui.searchPh)">
     </div>
   </div>
-  <main class="catalog-wrap" id="pump-catalog">$catGuideStrip<h2 class="sr-only">$(HtmlEsc $catDisplayH1) Models</h2><div class="catalog-grid">$cards</div></main>
+  <main class="catalog-wrap" id="$mainCatalogId">$catGuideStrip<h2 class="sr-only">$(HtmlEsc $catDisplayH1) Models</h2><div class="catalog-grid">$cards</div></main>
   $catAfterMain
 "@
     $catOgImg = Get-CategoryImage $mainCat
