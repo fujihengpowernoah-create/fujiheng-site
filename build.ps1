@@ -1617,12 +1617,12 @@ $homeNewsRows
       $gDesc  = 'Compare Honda GX160-class 163cc (5.5 HP) gasoline engines against Yanmar 186FA-class 418cc (10 HP) diesel engines: torque, weight, fuel burn, and PTO fit.'
       $gExtra = @"
     <h2>163cc to HP &amp; GX160 vs. 186FA Engineering Comparison</h2>
-    <p>A <strong>163cc OHV gasoline engine equals 5.5 HP (4.0 kW) at 3,600 RPM</strong> (Honda GX160 class), whereas a <strong>186FA air-cooled diesel engine</strong> displaces <strong>418cc and delivers 10.0 HP (6.6 kW)</strong> with far higher low-end torque and lower fuel consumption for heavy continuous duty.</p>
+    <p>A <strong>163cc OHV gasoline engine equals 5.5 HP (4.1 kW) at 3,600 RPM</strong> (Honda GX160 class), whereas a <strong>186FA air-cooled diesel engine</strong> displaces <strong>418cc and delivers 10.0 HP (6.6 kW)</strong> with far higher low-end torque and lower fuel consumption for heavy continuous duty.</p>
     <table class="spec-sheet" style="margin:24px 0;">
       <thead><tr><th>Parameter</th><th>GX160-Class (<a href="$p/products/engines/fsh160/" class="text-link">FSH160</a>)</th><th>186FA-Class (<a href="$p/products/engines/fsh186fa/" class="text-link">FSH186FA</a>)</th></tr></thead>
       <tbody>
         <tr><td><strong>Fuel &amp; Architecture</strong></td><td>4-Stroke OHV Gasoline</td><td>4-Stroke Direct-Injection Air-Cooled Diesel</td></tr>
-        <tr><td><strong>Displacement &amp; Horsepower</strong></td><td>163 cc · 5.5 HP (4.0 kW)</td><td>418 cc · 10.0 HP (6.6 kW)</td></tr>
+        <tr><td><strong>Displacement &amp; Horsepower</strong></td><td>163 cc · 5.5 HP (4.1 kW)</td><td>418 cc · 10.0 HP (6.6 kW)</td></tr>
         <tr><td><strong>Dry Weight</strong></td><td>~15 kg (lightweight portable frames)</td><td>~48–52 kg (heavy-duty welded frames)</td></tr>
         <tr><td><strong>Best Applications</strong></td><td>2&quot;–3&quot; pumps, plate compactors, pressure washers, 2–3 kW gensets</td><td>5–6.5 kW silent diesel gensets, 105m high-pressure pumps, 135cm tillers</td></tr>
       </tbody>
@@ -1632,10 +1632,10 @@ $homeNewsRows
     } elseif ($g.path -eq '/guides/how-to-choose-a-5-5-hp-engine') {
       $gTitle = '163cc to 5.5 HP Gasoline Engine OEM Spec Guide (GX160 Class) | FUJIHENG'
       $gH1    = '5.5 HP (163cc) Petrol Engine for OEM Equipment: Specification Guide'
-      $gDesc  = '163cc equals 5.5 HP (4.0 kW @ 3600 RPM). Complete OEM specification checklist for Honda GX160-class engines: PTO shafts, mounting pattern, oil alert, and loading.'
+      $gDesc  = '163cc equals 5.5 HP (4.1 kW @ 3600 RPM). Complete OEM specification checklist for Honda GX160-class engines: PTO shafts, mounting pattern, oil alert, and loading.'
       $gExtra = @"
     <h2>163cc to HP Conversion &amp; Key OEM Spec Items</h2>
-    <p>In industrial small engines, <strong>163cc converts to 5.5 HP (4.0 kW) max output at 3,600 RPM</strong> (4.8 HP net continuous). When sourcing a GX160-class engine like the <a href="$p/products/engines/fsh160/" class="text-link">FUJIHENG FSH160</a> for pumps, compactors, or tillers, specify these five items on your PO:</p>
+    <p>In industrial small engines, <strong>163cc converts to 5.5 HP (4.1 kW) max output at 3,600 RPM</strong> (4.8 HP net continuous). When sourcing a GX160-class engine like the <a href="$p/products/engines/fsh160/" class="text-link">FUJIHENG FSH160</a> for pumps, compactors, or tillers, specify these five items on your PO:</p>
     <ul>
       <li><strong>PTO Shaft</strong>: 19.05 mm (3/4&quot;) Q-shaft, 20.0 mm S-shaft, threaded pump shaft (5/8-18 UNF), or 2:1 reduction gearbox.</li>
       <li><strong>Air Cleaner</strong>: Dual-element paper/foam for generators vs. heavy oil-bath cyclone filter for dusty agricultural tillers and concrete cutters.</li>
