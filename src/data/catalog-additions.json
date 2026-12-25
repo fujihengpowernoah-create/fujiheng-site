@@ -1241,5 +1241,143 @@
                                                    }
                                                ]
                     }
+    },
+    {
+        "ok":  true,
+        "path":  "/products/agricultural-machinery/fsh-18l",
+        "title":  "18HP Diesel Walking Tractor \u0026 Power Tiller | ZS1105 | Fujiheng",
+        "h1":  "FSH-18L 18HP Diesel Walking Tractor (Two-Wheel Hand Tractor) with ZS1105 Engine \u0026 600mm Rotavator",
+        "description":  "Factory-direct 18HP diesel walking tractor \u0026 hand tractor (FSH-18L) with ZS1105 water-cooled engine (17–18 HP), 6F+2R gears, 600mm rotavator \u0026 6.00-12 tires.",
+        "product":  {
+                        "sku":  "FSH-18L",
+                        "category":  "Agricultural Machinery",
+                        "additionalProperty":  [
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Model of Power Tiller",
+                                                       "value":  "FSH-18L"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Type of Tractor",
+                                                       "value":  "Single axle, dual-purpose (traction \u0026 driving)"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Engine Model",
+                                                       "value":  "ZS1105"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Engine Type",
+                                                       "value":  "Horizontal 4-stroke, water-cooled diesel (Direct injection)"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "1-Hour Rated Output",
+                                                       "value":  "18 HP"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "12-Hour Rated Output",
+                                                       "value":  "17 HP"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Total Displacement",
+                                                       "value":  "0.996 L"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Bore × Stroke",
+                                                       "value":  "105 × 115 mm"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Compression Ratio",
+                                                       "value":  "17:1"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Crankshaft Rated Speed",
+                                                       "value":  "2200 rpm"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Specific Fuel Consumption",
+                                                       "value":  "≤250 g/kW·h"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Specific Lube Oil Consumption",
+                                                       "value":  "≤2.00 g/kW·h"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Rototilling Width",
+                                                       "value":  "600 mm"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Number of Blades",
+                                                       "value":  "18 PCS"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Rototilling Shaft Speed",
+                                                       "value":  "188 / 300 rpm"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Forward Travelling Speed (6 Gears)",
+                                                       "value":  "1.4, 2.5, 4.1, 5.3, 9.4, 15.3 km/h"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Reverse Travelling Speed (2 Gears)",
+                                                       "value":  "1.1, 3.8 km/h"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Tire Size",
+                                                       "value":  "6.00-12"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Wheel Track",
+                                                       "value":  "800, 740, 640, 580 mm (standard)"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Min. Ground Clearance",
+                                                       "value":  "185 mm"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Min. Turning Radius",
+                                                       "value":  "0.9 m (without rotavator)"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Structure Weight (Without Rotavator)",
+                                                       "value":  "363 kg"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Structure Weight (With Rotavator)",
+                                                       "value":  "468 kg"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Working Weight (With Rotavator)",
+                                                       "value":  "508 kg"
+                                                   },
+                                                   {
+                                                       "@type":  "PropertyValue",
+                                                       "name":  "Overall Dimensions (L×W×H)",
+                                                       "value":  "2680 × 960 × 1250 mm"
+                                                   }
+                                               ]
+                    }
     }
 ]

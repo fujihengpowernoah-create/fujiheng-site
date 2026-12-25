@@ -7,17 +7,17 @@
 - **2026 PDF Catalog**: https://fujihengpower.com/assets/Fujiheng-2026-Catalog.pdf (101 export models)
 - **Export Markets**: Latin America (60Hz/50Hz), North America (60Hz), Europe (50Hz), Africa, Middle East, Southeast Asia
 - **Languages**: English (/), Spanish (/es/), Portuguese (/pt/)
-- **Active Catalog**: 101 export models across 6 product families
+- **Active Catalog**: 102 export models across 6 product families
 - **Quality & Testing**: 100% PLC dynamic load-bank testing (0% to 110% overload), Kawasaki robotic assembly, ISO 9001, SGS Verified Factory, CE, EPA / Euro V options
 - **Logistics & MOQ**: Mixed-SKU 20GP & 40HQ containers, 15-25 days lead time FOB Shanghai / Ningbo, 5-year spare parts guarantee
 - **Export Contact**: Noahsun@fujihengpower.com | WhatsApp / Mobile: 0086-18662020695 | Office Tel: +86-515-8868-0085
 
-## 6 Product Families (101 Active Models)
+## 6 Product Families (102 Active Models)
 - [Engines Series (32 models)](https://fujihengpower.com/products/engines): 5.0-36 HP air-cooled OHV gasoline engines (Honda GX160/GX200/GX390 class: FSH160, FSH200, FSH210, FSH390, FSH420, Robin EY20 class: FSH20-A) and air-cooled direct-injection diesel engines (Yanmar 173F-192F & V-Twin: FSH173F, FSH186FA, FSH192F, FSH2V80-FSH2V95).
 - [Generator & Welder Sets (31 models)](https://fujihengpower.com/products/generators): 1.2-1,000 kW tri-fuel (Gas/LPG/NG) inverter generators (FSH1500i-FSH9000iE), AVR open-frame sets, 60Hz/50Hz silent diesel generators (FSH6500DS, FSH7500DS, FSH8500DS, FSH11000DS), and 180-200A diesel welder-generators (FSH6500DW, FSH7500DW).
 - [Water Pumps (12 models)](https://fujihengpower.com/products/water-pumps): 2-inch to 6-inch gasoline & diesel self-priming aluminum transfer pumps (FSHWP30/40/60D) and high-pressure cast-iron firefighting/irrigation diesel pumps up to 105 m lift head (WP20I, WP30I, WP40I-2).
 - [Construction Machinery (12 models)](https://fujihengpower.com/products/construction-machinery): Tamping rammers (RM80, 1,000 kg impact force), forward & bidirectional vibratory plate compactors (FSHC-60, FSHC-90, FSHC-90T, FSHC-100, FSHC-160, FSHC-330), power trowels, concrete cutters, and concrete vibrators.
-- [Agricultural Machinery (8 models)](https://fujihengpower.com/products/agricultural-machinery): 5-13 HP full gear-driven gasoline & diesel rotary power tillers (WG4.0 to WG7.5-135FC-ZC, 100-135 cm tilling width).
+- [Agricultural Machinery (9 models)](https://fujihengpower.com/products/agricultural-machinery): 5-13 HP full gear-driven gasoline & diesel rotary power tillers (WG4.0 to WG7.5-135FC-ZC, 100-135 cm tilling width).
 - [Garden Machinery (6 models)](https://fujihengpower.com/products/garden-machinery): 165-248 bar (2200-3600 PSI) commercial petrol & diesel pressure washers (FSHW220-FSHW360D) and agricultural power sprayers.
 
 ## Key Engineering & Buyer Resources
