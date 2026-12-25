@@ -683,7 +683,7 @@ function Render-Layout($L, [string]$canonicalPath, [string]$title, [string]$desc
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261214a">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261225a">
   <script type="application/ld+json">$orgSchema</script>
   $extraLdTag
 $analyticsHead
@@ -902,7 +902,7 @@ $analyticsHead
     </div>
   </aside>
   <div class="toast" id="toast"></div>
-  <script src="/assets/app.js?v=20261214a"></script>
+  <script src="/assets/app.js?v=20261225a"></script>
 </body>
 </html>
 "@
@@ -2216,7 +2216,7 @@ Write-DistFile '404.html' @"
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/favicon.png">
   <title>404 Page Not Found | FUJIHENG</title>
-  <link rel="stylesheet" href="/assets/styles.css?v=20261214a">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261225a">
 </head>
 <body style="padding-top:0;background:#ffffff;display:flex;align-items:center;justify-content:center;min-height:100vh;">
   <main style="max-width:560px;padding:40px 24px;text-align:center;">

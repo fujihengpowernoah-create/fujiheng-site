@@ -291,7 +291,7 @@ button, input, select, textarea { font-family: inherit; }
   object-fit: cover;
   object-position: center bottom;
   transform: scale(1.02);
-  transition: transform 6s ease-out;
+  transition: transform 4s ease-out;
 }
 
 .hero-slide.active img {
@@ -604,7 +604,7 @@ button, input, select, textarea { font-family: inherit; }
   position: absolute;
   inset: 0;
   background: var(--white);
-  animation: progressFill 6s linear forwards;
+  animation: progressFill 4s linear forwards;
 }
 
 @keyframes progressFill {

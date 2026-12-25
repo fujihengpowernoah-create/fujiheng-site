@@ -215,7 +215,7 @@ function initHeroCarousel() {
     slides.forEach((s, i) => s.classList.toggle('active', i === current));
     inds.forEach((b, i) => b.classList.toggle('active', i === current));
     clearInterval(timer);
-    timer = setInterval(() => go(current + 1), 6000);
+    timer = setInterval(() => go(current + 1), 4000);
   }
 
   const prev = document.getElementById('heroPrev');
