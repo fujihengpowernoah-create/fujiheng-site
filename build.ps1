@@ -2300,6 +2300,7 @@ http://fujihengpower.com/* https://fujihengpower.com/:splat 301!
 /Gasoline-Engine-pl61115977.html /products/engines/gasoline/ 301
 /Gasoline-Engine-EY20-pd783067988.html /products/engines/gasoline/ 301
 /Gasoline-Engine-pd701766098.html /products/engines/gasoline/ 301
+/Honda-Gasoline-Engine-Gx390-13hp-pd505741358.html /products/engines/fsh390/ 301
 /Air-Cooled-Single-Cylinder-4-Stroke-Diesel-Engine-10HP-for-Agricultural-Machinery-186F-pd132069438.html /products/engines/fsh186fa/ 301
 /products/ey20.html /products/engines/gasoline/ 301
 /products/small-engine.html /products/engines/ 301
