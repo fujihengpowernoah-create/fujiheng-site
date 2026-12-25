@@ -48,16 +48,16 @@ function showToast(msg) {
 const ENGINE_DB = {
   gx160: {
     model: 'FSH160',
-    url: '/products/engines/fsh160',
+    url: '/products/engines/fsh160/',
     tag: 'GX160 CLASS · OEM',
     sub: '163 cc · 5.5 HP Air-Cooled 4-Stroke OHV Gasoline Engine',
-    s1: '163 cc', s2: '5.5 HP / 3.1 kW', s3: '16.0 kg',
+    s1: '163 cc', s2: '5.5 HP / 4.1 kW', s3: '16.0 kg',
     s4: '750 pcs / 20GP', s5: '19.05 / 20 mm', s6: 'CE / EPA Opt.',
     note: 'Direct-class replacement for 2"–3" water pumps, plate compactors, and portable generators. Full CAD PTO shaft drawing supplied with quotation.'
   },
   gx200: {
     model: 'FSH200 / FSH210',
-    url: '/products/engines/fsh200',
+    url: '/products/engines/fsh200/',
     tag: 'GX200 CLASS · OEM',
     sub: '196–212 cc · 6.5–7.0 HP Commercial OHV Gasoline Engine',
     s1: '196 / 212 cc', s2: '6.5 – 7.0 HP', s3: '16.5 kg',
@@ -66,7 +66,7 @@ const ENGINE_DB = {
   },
   gx390: {
     model: 'FSH390 / FSH420',
-    url: '/products/engines/fsh390',
+    url: '/products/engines/fsh390/',
     tag: 'GX390 CLASS · OEM',
     sub: '389–420 cc · 13–15 HP Heavy-Duty OHV Gasoline Engine',
     s1: '389 / 420 cc', s2: '13.0 – 15.0 HP', s3: '31.5 kg',
@@ -75,7 +75,7 @@ const ENGINE_DB = {
   },
   '186fa': {
     model: 'FSH186FA',
-    url: '/products/engines/fsh186fa',
+    url: '/products/engines/fsh186fa/',
     tag: '186FA / L100 DIESEL',
     sub: '418 cc · 10.0 HP Direct-Injection Air-Cooled Diesel Engine',
     s1: '418 cc', s2: '10.0 HP / 6.3 kW', s3: '48.0 kg',
@@ -84,7 +84,7 @@ const ENGINE_DB = {
   },
   ey20: {
     model: 'FSH20-A',
-    url: '/products/engines/fsh20-a',
+    url: '/products/engines/fsh20-a/',
     tag: 'EY20 CLASS · OEM',
     sub: '183 cc · 5.0 HP Side-Valve Industrial Gasoline Engine',
     s1: '183 cc', s2: '5.0 HP / 3.7 kW', s3: '15.5 kg',

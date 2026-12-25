@@ -344,7 +344,7 @@ $searchIdx = @($products | ForEach-Object {
     sku  = $sku
     t    = $_.h1
     cat  = $catSlug
-    path = $_.path
+    path = ($_.path.TrimEnd('/') + '/')
     img  = (Get-ProductImage $_ $catSlug)
     spec = $specShort
     kw   = "$sku $($_.title) $($_.keywords) $specShort"
@@ -661,7 +661,7 @@ function Render-Layout($L, [string]$canonicalPath, [string]$title, [string]$desc
     return "<img$attrs>"
   })
 
-  return @"
+  $pageHtml = @"
 <!DOCTYPE html>
 <html lang="$($L.code)">
 <head>
@@ -908,10 +908,21 @@ $analyticsHead
     </div>
   </aside>
   <div class="toast" id="toast"></div>
-  <script src="/assets/app.js?v=20261225a"></script>
+  <script src="/assets/app.js?v=20261225b"></script>
 </body>
 </html>
 "@
+  # Enforce canonical trailing-slash format on every internal page link (nav, breadcrumbs, cards, guides, news, footer)
+  $pageHtml = [regex]::Replace($pageHtml, 'href="((?:/(?!/)[^"#?]*|https://fujihengpower\.com/[^"#?]*))([#?][^"]*)?"', {
+    param($m)
+    $u = $m.Groups[1].Value
+    $suffix = $m.Groups[2].Value
+    if ($u -ne '/' -and -not $u.EndsWith('/') -and $u -notmatch '\.[a-zA-Z0-9]{2,5}$') {
+      $u = "$u/"
+    }
+    return "href=`"$u$suffix`""
+  })
+  return $pageHtml
 }
 
 function Add-SitemapUrl([string]$canonicalPath, [string]$realLastmod = '') {
@@ -2284,6 +2295,7 @@ http://fujihengpower.com/* https://fujihengpower.com/:splat 301!
 /products/generators/diesel/:sku /products/generators/:sku/ 301
 /products/generators/gasoline/:sku /products/generators/:sku/ 301
 /es/products/water-pumps/fshwp60 /es/products/water-pumps/ 301
+/es/products/water-pumps/fshwp60/ /es/products/water-pumps/ 301
 # Legacy old-site .html product & category URLs
 /Gasoline-Engine-pl61115977.html /products/engines/gasoline/ 301
 /Gasoline-Engine-EY20-pd783067988.html /products/engines/gasoline/ 301
@@ -2361,7 +2373,7 @@ Sitemap: $($cfg.domain)/sitemap.xml
 "@
 
 # GEO Standard: /llms.txt for AI Search Engines (ChatGPT, Perplexity, Claude, Google AI Overviews)
-$llmsNewsLines = ($newsList | Sort-Object date -Descending | ForEach-Object { "- [$($_.title)]($($cfg.domain)/news/$($_.slug)) ($($_.date))" }) -join "`n"
+$llmsNewsLines = ($newsList | Sort-Object date -Descending | ForEach-Object { "- [$($_.title)]($($cfg.domain)/news/$($_.slug)/) ($($_.date))" }) -join "`n"
 Write-DistFile 'llms.txt' @"
 # Yancheng Fujiheng Power Machinery Co., Ltd. (FUJIHENG / FSH)
 
@@ -2378,19 +2390,19 @@ Write-DistFile 'llms.txt' @"
 - **Export Contact**: $($cfg.email) | WhatsApp / Mobile: $($cfg.phoneE164) | Office Tel: $($cfg.officePhone)
 
 ## 6 Product Families ($($products.Count) Active Models)
-- [Engines Series ($cntEng models)]($($cfg.domain)/products/engines): 5.0-36 HP air-cooled OHV gasoline engines (Honda GX160/GX200/GX390 class: FSH160, FSH200, FSH210, FSH390, FSH420, Robin EY20 class: FSH20-A) and air-cooled direct-injection diesel engines (Yanmar 173F-192F & V-Twin: FSH173F, FSH186FA, FSH192F, FSH2V80-FSH2V95).
-- [Generator & Welder Sets ($cntGen models)]($($cfg.domain)/products/generators): 1.2-1,000 kW tri-fuel (Gas/LPG/NG) inverter generators (FSH1500i-FSH9000iE), AVR open-frame sets, 60Hz/50Hz silent diesel generators (FSH6500DS, FSH7500DS, FSH8500DS, FSH11000DS), and 180-200A diesel welder-generators (FSH6500DW, FSH7500DW).
-- [Water Pumps ($cntPump models)]($($cfg.domain)/products/water-pumps): 2-inch to 6-inch gasoline & diesel self-priming aluminum transfer pumps (FSHWP30/40/60D) and high-pressure cast-iron firefighting/irrigation diesel pumps up to 105 m lift head (WP20I, WP30I, WP40I-2).
-- [Construction Machinery ($cntCon models)]($($cfg.domain)/products/construction-machinery): Tamping rammers (RM80, 1,000 kg impact force), forward & bidirectional vibratory plate compactors (FSHC-60, FSHC-90, FSHC-90T, FSHC-100, FSHC-160, FSHC-330), power trowels, concrete cutters, and concrete vibrators.
-- [Agricultural Machinery ($cntAgr models)]($($cfg.domain)/products/agricultural-machinery): 5-13 HP full gear-driven gasoline & diesel rotary power tillers (WG4.0 to WG7.5-135FC-ZC, 100-135 cm tilling width).
-- [Garden Machinery ($cntGar models)]($($cfg.domain)/products/garden-machinery): 165-248 bar (2200-3600 PSI) commercial petrol & diesel pressure washers (FSHW220-FSHW360D) and agricultural power sprayers.
+- [Engines Series ($cntEng models)]($($cfg.domain)/products/engines/): 5.0-36 HP air-cooled OHV gasoline engines (Honda GX160/GX200/GX390 class: FSH160, FSH200, FSH210, FSH390, FSH420, Robin EY20 class: FSH20-A) and air-cooled direct-injection diesel engines (Yanmar 173F-192F & V-Twin: FSH173F, FSH186FA, FSH192F, FSH2V80-FSH2V95).
+- [Generator & Welder Sets ($cntGen models)]($($cfg.domain)/products/generators/): 1.2-1,000 kW tri-fuel (Gas/LPG/NG) inverter generators (FSH1500i-FSH9000iE), AVR open-frame sets, 60Hz/50Hz silent diesel generators (FSH6500DS, FSH7500DS, FSH8500DS, FSH11000DS), and 180-200A diesel welder-generators (FSH6500DW, FSH7500DW).
+- [Water Pumps ($cntPump models)]($($cfg.domain)/products/water-pumps/): 2-inch to 6-inch gasoline & diesel self-priming aluminum transfer pumps (FSHWP30/40/60D) and high-pressure cast-iron firefighting/irrigation diesel pumps up to 105 m lift head (WP20I, WP30I, WP40I-2).
+- [Construction Machinery ($cntCon models)]($($cfg.domain)/products/construction-machinery/): Tamping rammers (RM80, 1,000 kg impact force), forward & bidirectional vibratory plate compactors (FSHC-60, FSHC-90, FSHC-90T, FSHC-100, FSHC-160, FSHC-330), power trowels, concrete cutters, and concrete vibrators.
+- [Agricultural Machinery ($cntAgr models)]($($cfg.domain)/products/agricultural-machinery/): 5-18 HP gear-driven gasoline & diesel rotary power tillers (WG4.0 to WG7.5-135FC-ZC) and 18 HP ZS1105 water-cooled diesel walking tractor with 600mm rotavator (FSH-18L).
+- [Garden Machinery ($cntGar models)]($($cfg.domain)/products/garden-machinery/): 165-248 bar (2200-3600 PSI) commercial petrol & diesel pressure washers (FSHW220-FSHW360D) and agricultural power sprayers.
 
 ## Key Engineering & Buyer Resources
-- [OEM Customization & Private Label]($($cfg.domain)/customization)
-- [Manufacturing, Automated Lines & Certifications]($($cfg.domain)/certifications)
-- [Direct Factory RFQ & Contact]($($cfg.domain)/contact)
+- [OEM Customization & Private Label]($($cfg.domain)/customization/)
+- [Manufacturing, Automated Lines & Certifications]($($cfg.domain)/certifications/)
+- [Direct Factory RFQ & Contact]($($cfg.domain)/contact/)
 - [Technical Buying Guides]($($cfg.domain)/guides/)
-- [High-Power Industrial Generators (20-1,000 kW)]($($cfg.domain)/high-power-generators)
+- [High-Power Industrial Generators (20-1,000 kW)]($($cfg.domain)/high-power-generators/)
 
 ## Latest Industry News & Export Briefings
 $llmsNewsLines

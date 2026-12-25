@@ -19,6 +19,7 @@ http://fujihengpower.com/* https://fujihengpower.com/:splat 301!
 /products/generators/diesel/:sku /products/generators/:sku/ 301
 /products/generators/gasoline/:sku /products/generators/:sku/ 301
 /es/products/water-pumps/fshwp60 /es/products/water-pumps/ 301
+/es/products/water-pumps/fshwp60/ /es/products/water-pumps/ 301
 # Legacy old-site .html product & category URLs
 /Gasoline-Engine-pl61115977.html /products/engines/gasoline/ 301
 /Gasoline-Engine-EY20-pd783067988.html /products/engines/gasoline/ 301
