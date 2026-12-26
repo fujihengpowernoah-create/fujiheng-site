@@ -26,6 +26,7 @@
 
 ## Interactive Tools & Regional Export Pages
 - [Interactive 50/60 Hz Generator Sizing & 20GP Loading Calculator](https://fujihengpower.com/generator-sizing-calculator/)
+- [Interactive 2–6 Inch Water Pump Sizing & 20FT Loading Calculator](https://fujihengpower.com/water-pump-sizing-calculator/)
 - [60Hz Diesel & Tri-Fuel Generators for Latin America](https://fujihengpower.com/markets/60hz-generators-latin-america/)
 - [50Hz Silent & Open-Frame Diesel Generators for Europe & Africa](https://fujihengpower.com/markets/50hz-generators-europe-africa/)
 - [Tri-Fuel (Gasoline / LPG / NG) Generators for North America](https://fujihengpower.com/markets/tri-fuel-lpg-ng-generators-north-america/)
