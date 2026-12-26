@@ -1226,10 +1226,10 @@ $homeNewsRows
           <a href="$p/water-pump-sizing-calculator/" class="text-link">Pump Sizing Calculator ›</a> &nbsp;·&nbsp; <a href="$p/products/water-pumps/" class="text-link">All 12 Models ›</a>
         </div>
         <div class="log-box" style="background:#fff;text-align:left;padding:20px;">
-          <small>GX160 · EY20 · 186FA</small>
+          <small>GX160 · EY20 · 186F · V-TWIN · ZH</small>
           <strong style="display:block;margin:4px 0 8px;">OEM Engine Replacement?</strong>
-          <p style="font-size:13px;color:#525252;line-height:1.55;margin:0 0 12px;">Direct mounting footprints (5.0–36 HP) with keyed, tapered, or threaded PTO shafts.</p>
-          <a href="$p/products/engines/" class="text-link">Browse 32 Engines ›</a>
+          <p style="font-size:13px;color:#525252;line-height:1.55;margin:0 0 12px;">32 drop-in gas, diesel &amp; water-cooled engines (4.3–36 HP) with keyed, tapered, or threaded PTO shafts.</p>
+          <a href="$p/products/engines/" class="text-link">Browse 32 Engines ›</a> &nbsp;·&nbsp; <a href="$p/guides/oem-engine-pto-shaft-and-mounting-guide/" class="text-link">PTO Shaft Guide ›</a>
         </div>
         <div class="log-box" style="background:#fff;text-align:left;padding:20px;">
           <small>5–18 HP · TILLERS &amp; WALKING TRACTOR</small>
@@ -1447,6 +1447,22 @@ $homeNewsRows
         if ($allTxt -match 'FSH200|FSH20-A|FSH390|FSH160|Petrol|Gasoline') { $gTags.Add('gasoline') }
         if ($sku -match '360D$' -or $allTxt -match '186FE|173F|Diesel') { $gTags.Add('diesel') }
         $pumpTagsAttr = " data-gar-tags=`"$($gTags -join ' ')`""
+      } elseif ($mainCat -eq 'engines') {
+        $eTags = [System.Collections.Generic.List[string]]::new()
+        if ($sku -match '^ZH') {
+          $eTags.Add('water-diesel'); $eTags.Add('diesel')
+        } elseif ($sku -match '^FSH2V(78|80|85|90)$') {
+          $eTags.Add('vtwin'); $eTags.Add('gasoline')
+        } elseif ($sku -match '^FSH2V(88|92|95)$') {
+          $eTags.Add('vtwin'); $eTags.Add('diesel')
+        } elseif ($sku -match '^FSH20-A') {
+          $eTags.Add('ey20'); $eTags.Add('gasoline')
+        } elseif ($sku -match '^FSH1\d+F$') {
+          $eTags.Add('air-diesel'); $eTags.Add('diesel')
+        } else {
+          $eTags.Add('gx-ohv'); $eTags.Add('gasoline')
+        }
+        $pumpTagsAttr = " data-eng-tags=`"$($eTags -join ' ')`""
       }
       @"
       <article class="cat-card" data-search="$(HtmlEsc "$sku $($_.title) $specLine")"$pumpTagsAttr>
@@ -1478,8 +1494,23 @@ $homeNewsRows
     $dslLbl = if ($L.code -eq 'es') { 'Diésel' } elseif ($L.code -eq 'pt') { 'Diesel' } else { 'Diesel' }
     $subPills = ''
     if ($mainCat -eq 'engines') {
-      $allEngLbl = if ($L.code -eq 'es') { 'Todos los motores' } elseif ($L.code -eq 'pt') { 'Todos os motores' } else { 'All Engines' }
-      $subPills = "<a href=`"$p/products/engines`" class=`"cat-pill $(if(!$subCat){'active'})`">$allEngLbl</a><a href=`"$p/products/engines/gasoline`" class=`"cat-pill $(if($subCat -eq 'gasoline'){'active'})`">$gasLbl</a><a href=`"$p/products/engines/diesel`" class=`"cat-pill $(if($subCat -eq 'diesel'){'active'})`">$dslLbl</a>"
+      $allEngLbl   = if ($L.code -eq 'es') { 'Todos (32)' } elseif ($L.code -eq 'pt') { 'Todos (32)' } else { 'All (32)' }
+      $gxLbl       = if ($L.code -eq 'es') { 'OHV Tipo GX (8)' } elseif ($L.code -eq 'pt') { 'OHV Classe GX (8)' } else { 'GX-Class OHV (8)' }
+      $eyLbl       = if ($L.code -eq 'es') { 'Robin EY20 / Queroseno (2)' } elseif ($L.code -eq 'pt') { 'Robin EY20 / Querosene (2)' } else { 'Robin EY20 / Kerosene (2)' }
+      $vtAllLbl    = if ($L.code -eq 'es') { 'V-Twin (7)' } elseif ($L.code -eq 'pt') { 'V-Twin (7)' } else { 'V-Twin (7)' }
+      $vtGasLbl    = if ($L.code -eq 'es') { 'V-Twin Gasolina (4)' } elseif ($L.code -eq 'pt') { 'V-Twin Gasolina (4)' } else { 'V-Twin Gas (4)' }
+      $vtDslLbl    = if ($L.code -eq 'es') { 'V-Twin Diésel (3)' } elseif ($L.code -eq 'pt') { 'V-Twin Diesel (3)' } else { 'V-Twin Diesel (3)' }
+      $airDslLbl   = if ($L.code -eq 'es') { 'Diésel Aire 173F–1105F (8)' } elseif ($L.code -eq 'pt') { 'Diesel Ar 173F–1105F (8)' } else { 'Air-Cooled Diesel (8)' }
+      $watDslLbl   = if ($L.code -eq 'es') { 'Diésel Agua ZH 16–36HP (7)' } elseif ($L.code -eq 'pt') { 'Diesel Água ZH 16–36HP (7)' } else { 'Water-Cooled ZH (7)' }
+      if ($subCat -eq 'gasoline') {
+        $allGasLbl = if ($L.code -eq 'es') { 'Toda Gasolina (14)' } elseif ($L.code -eq 'pt') { 'Toda Gasolina (14)' } else { 'All Gasoline (14)' }
+        $subPills  = "<button type=`"button`" class=`"cat-pill eng-filter-pill active`" data-ef=`"all`">$allGasLbl</button><button type=`"button`" class=`"cat-pill eng-filter-pill`" data-ef=`"gx-ohv`">$gxLbl</button><button type=`"button`" class=`"cat-pill eng-filter-pill`" data-ef=`"ey20`">$eyLbl</button><button type=`"button`" class=`"cat-pill eng-filter-pill`" data-ef=`"vtwin`">$vtGasLbl</button><a href=`"$p/products/engines/diesel/`" class=`"cat-pill`">$dslLbl (18) ›</a><a href=`"$p/products/engines/`" class=`"cat-pill`">$allEngLbl</a>"
+      } elseif ($subCat -eq 'diesel') {
+        $allDslLbl = if ($L.code -eq 'es') { 'Todo Diésel (18)' } elseif ($L.code -eq 'pt') { 'Todo Diesel (18)' } else { 'All Diesel (18)' }
+        $subPills  = "<button type=`"button`" class=`"cat-pill eng-filter-pill active`" data-ef=`"all`">$allDslLbl</button><button type=`"button`" class=`"cat-pill eng-filter-pill`" data-ef=`"air-diesel`">$airDslLbl</button><button type=`"button`" class=`"cat-pill eng-filter-pill`" data-ef=`"vtwin`">$vtDslLbl</button><button type=`"button`" class=`"cat-pill eng-filter-pill`" data-ef=`"water-diesel`">$watDslLbl</button><a href=`"$p/products/engines/gasoline/`" class=`"cat-pill`">$gasLbl (14) ›</a><a href=`"$p/products/engines/`" class=`"cat-pill`">$allEngLbl</a>"
+      } else {
+        $subPills  = "<button type=`"button`" class=`"cat-pill eng-filter-pill active`" data-ef=`"all`">$allEngLbl</button><button type=`"button`" class=`"cat-pill eng-filter-pill`" data-ef=`"gx-ohv`">$gxLbl</button><button type=`"button`" class=`"cat-pill eng-filter-pill`" data-ef=`"ey20`">$eyLbl</button><button type=`"button`" class=`"cat-pill eng-filter-pill`" data-ef=`"vtwin`">$vtAllLbl</button><button type=`"button`" class=`"cat-pill eng-filter-pill`" data-ef=`"air-diesel`">$airDslLbl</button><button type=`"button`" class=`"cat-pill eng-filter-pill`" data-ef=`"water-diesel`">$watDslLbl</button>"
+      }
     } elseif ($mainCat -eq 'generators') {
       $allGenLbl = if ($L.code -eq 'es') { 'Todos los generadores' } elseif ($L.code -eq 'pt') { 'Todos os geradores' } else { 'All Generators' }
       $gasTriLbl = if ($L.code -eq 'es') { 'Gasolina / GLP (LPG) / GN (NG)' } elseif ($L.code -eq 'pt') { 'Gasolina / GLP (LPG) / GN (NG)' } else { 'Gasoline / LPG / NG' }
@@ -2253,6 +2284,197 @@ $homeNewsRows
   </section>
 "@
       $catFaqLd = ',{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do commercial buyers compare GPM and Cleaning Units (PSI x GPM), not just PSI?","acceptedAnswer":{"@type":"Answer","text":"PSI breaks loose dirt and grease while GPM flushes debris away. FSHW220 delivers 2,200 PSI at 2.25 GPM (~4,950 CU), while FSHW360B and FSHW360D deliver 3,600 PSI at 4.81 GPM (~17,300 CU) for roughly 3.5x faster heavy commercial cleaning."}},{"@type":"Question","name":"What is the difference between FSHW360B (13 HP Gasoline) and FSHW360D (10 HP Diesel)?","acceptedAnswer":{"@type":"Answer","text":"Both deliver 248 bar (3,600 PSI) and 1,092 L/h (4.81 GPM) with manual or electric start. FSHW360B (82 kg, FSH390 gas) is lighter with lower initial cost, while FSHW360D (97 kg, FSH186FE diesel) suits continuous multi-shift diesel jobsites and agricultural fleets."}},{"@type":"Question","name":"When should I choose FSHS22A or FSHS30A-D power sprayers instead of a pressure washer?","acceptedAnswer":{"@type":"Answer","text":"Use 165-248 bar pressure washers for concrete, vehicles, and machinery. For orchards, plantations, and crop protection, choose FSHS22A (10-40 bar, 13-22 L/min) or FSHS30A-D (20-35 bar, 30-40 L/min) agricultural power sprayers with gasoline or FSH173F diesel engines."}}]}'
+    } elseif ($mainCat -eq 'engines') {
+      if ($subCat -eq 'gasoline') {
+        if ($L.code -eq 'es') {
+          $catMetaTitle = 'Motores Gasolina OHV, V-Twin y Queroseno 5–32 HP | FUJIHENG'
+          $catMetaDesc  = 'Compare 14 motores a gasolina y queroseno: monocilíndricos OHV 163–459 cc (5.5–18 HP), Robin EY20/EY20K y V-Twin eléctricos de hasta 24 kW máx.'
+          $catDisplayH1 = 'Motores OEM a Gasolina, V-Twin y Queroseno (4.3–32 HP)'
+        } elseif ($L.code -eq 'pt') {
+          $catMetaTitle = 'Motores Gasolina OHV, V-Twin e Querosene 5–32 HP | FUJIHENG'
+          $catMetaDesc  = 'Compare 14 motores a gasolina e querosene: monocilíndricos OHV 163–459 cc (5.5–18 HP), Robin EY20/EY20K e V-Twin elétricos de até 24 kW máx.'
+          $catDisplayH1 = 'Motores OEM a Gasolina, V-Twin e Querosene (4.3–32 HP)'
+        } else {
+          $catMetaTitle = '5–32 HP OHV, V-Twin & Kerosene Gasoline Engines | FUJIHENG'
+          $catMetaDesc  = 'Compare 14 gasoline & kerosene OEM engines: GX-class OHV (163–459 cc, 5.5–18 HP), Robin EY20/EY20K (4.3–5 HP) & V-Twin (669–999 cc, up to 24 kW max).'
+          $catDisplayH1 = 'Gasoline OHV, V-Twin & Kerosene OEM Engines (4.3–32 HP)'
+        }
+        $catHeroSub = 'Compare 14 factory-direct gasoline & kerosene engines for OEM equipment builders and aftermarket distributors: 8 Honda GX-class OHV single-cylinder engines (163–459 cc, 5.5–18 HP), 2 Robin EY20/EY20K side-valve engines (169–183 cc), and 4 electric-start V-Twin OHV engines (669–999 cc, 12–24 kW max) with custom keyed, tapered, threaded, or gear-reduction PTO shafts.'
+      } elseif ($subCat -eq 'diesel') {
+        if ($L.code -eq 'es') {
+          $catMetaTitle = 'Motores Diésel 5.5–36 HP (Aire, V-Twin y Agua) | FUJIHENG'
+          $catMetaDesc  = 'Compare 18 motores diésel OEM: refrigerados por aire 173F–1105F, bicilíndricos V-Twin 2V88–2V95 (12–20 kW) y horizontales por agua ZH 16–36 HP.'
+          $catDisplayH1 = 'Motores Diésel OEM: Aire, V-Twin y Enfriados por Agua (5.5–36 HP)'
+        } elseif ($L.code -eq 'pt') {
+          $catMetaTitle = 'Motores Diesel 5.5–36 HP (Ar, V-Twin e Água) | FUJIHENG'
+          $catMetaDesc  = 'Compare 18 motores diesel OEM: refrigerados a ar 173F–1105F, bicilíndricos V-Twin 2V88–2V95 (12–20 kW) e horizontais a água ZH de 16 a 36 HP.'
+          $catDisplayH1 = 'Motores Diesel OEM: Ar, V-Twin e Refrigerados a Água (5.5–36 HP)'
+        } else {
+          $catMetaTitle = '5.5–36 HP Air-Cooled, V-Twin & ZH Diesel Engines | FUJIHENG'
+          $catMetaDesc  = 'Compare 18 OEM diesel engines: Yanmar-class air-cooled 173F–1105F (5.5–16 HP), V-Twin 2V88–2V95 (12–20 kW) & horizontal water-cooled ZH 16–36 HP.'
+          $catDisplayH1 = 'Air-Cooled, V-Twin & Water-Cooled Diesel Engines (5.5–36 HP)'
+        }
+        $catHeroSub = 'Compare 18 direct-injection OEM diesel engines across 3 architectures: 8 Yanmar-class air-cooled single-cylinder engines (173F–1105F, 247–761 cc, 192–312 pcs/20GP), 3 air-cooled V-Twin diesel engines (2V88–2V95, 875–1,247 cc, up to 20 kW), and 7 horizontal water-cooled ZH engines (16–36 HP, evaporative or radiator cooling) for pumps, gensets, tractors, and heavy equipment.'
+      } else {
+        if ($L.code -eq 'es') {
+          $catMetaTitle = 'Motores OEM Gasolina, Diésel y V-Twin (4.3–36 HP) | FUJIHENG'
+          $catMetaDesc  = 'Compare 32 motores OEM Fujiheng: OHV tipo GX (5.5–18 HP), Robin EY20, bicilíndricos V-Twin hasta 24 kW y diésel enfriados por agua ZH de 16 a 36 HP.'
+          $catDisplayH1 = 'Motores OEM Gasolina, Diésel, V-Twin y Enfriados por Agua (4.3–36 HP)'
+        } elseif ($L.code -eq 'pt') {
+          $catMetaTitle = 'Motores OEM Gasolina, Diesel e V-Twin (4.3–36 HP) | FUJIHENG'
+          $catMetaDesc  = 'Compare 32 motores OEM Fujiheng: OHV classe GX (5.5–18 HP), Robin EY20, bicilíndricos V-Twin até 24 kW e diesel refrigerados a água ZH de 16 a 36 HP.'
+          $catDisplayH1 = 'Motores OEM Gasolina, Diesel, V-Twin e Refrigerados a Água (4.3–36 HP)'
+        } else {
+          $catMetaTitle = 'Gasoline, Diesel & V-Twin OEM Engines (4.3–36 HP) | FUJIHENG'
+          $catMetaDesc  = 'Compare 32 OEM engines: Honda GX-class OHV (5.5–18 HP), Robin EY20, V-Twin gas/diesel up to 24 kW & water-cooled ZH diesel (16–36 HP). Keyed/taper PTO.'
+          $catDisplayH1 = 'Gasoline, Diesel, V-Twin & Water-Cooled OEM Engines (4.3–36 HP)'
+        }
+        $catHeroSub = 'Compare 32 factory-direct horizontal-shaft OEM engines across 5 proven families: Honda GX-class OHV gasoline (163–459 cc), Robin EY20/EY20K gas & kerosene, air-cooled V-Twin gas & diesel (669–1,247 cc, up to 24 kW), Yanmar-class single-cylinder air-cooled diesel (173F–1105F), and horizontal water-cooled ZH diesel (16–36 HP)—with custom PTO shafts and 2D/3D CAD mounting drawings.'
+      }
+      $catHeroCtas = @"
+    <div class="hero-actions" style="margin-top:20px;">
+      <a href="#eng-catalog" class="pill-btn pill-dark">Filter Engines ↓</a>
+      <a href="#eng-pto" class="pill-btn pill-outline-dark">PTO Shaft Options</a>
+      <a href="#eng-compare" class="pill-btn pill-outline-dark">Compare All 5 Families</a>
+      <a href="$p/guides/oem-engine-pto-shaft-and-mounting-guide/" class="pill-btn pill-outline-dark">OEM PTO &amp; CAD Guide ›</a>
+      $(if(!$subCat){"<a href=`"$p/products/engines/gasoline/`" class=`"pill-btn pill-outline-dark`">Gasoline (14) ›</a><a href=`"$p/products/engines/diesel/`" class=`"pill-btn pill-outline-dark`">Diesel (18) ›</a>"}else{''})
+    </div>
+"@
+      $catAfterMain = @"
+  <script>
+  (function(){
+    var pills = document.querySelectorAll('.eng-filter-pill');
+    var cards = document.querySelectorAll('#eng-catalog .cat-card');
+    var search = document.getElementById('catalogSearch');
+    var activeTag = 'all';
+    function applyEngFilter(){
+      var q = search ? (search.value || '').trim().toLowerCase() : '';
+      cards.forEach(function(c){
+        var tags = (c.getAttribute('data-eng-tags') || '').split(/\s+/);
+        var txt = (c.getAttribute('data-search') || '').toLowerCase();
+        var okTag = (activeTag === 'all') || (tags.indexOf(activeTag) !== -1);
+        var okQ = (!q) || (txt.indexOf(q) !== -1);
+        c.style.display = (okTag && okQ) ? '' : 'none';
+      });
+    }
+    pills.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        activeTag = btn.getAttribute('data-ef') || 'all';
+        pills.forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        applyEngFilter();
+      });
+    });
+    if (search) search.addEventListener('input', applyEngFilter);
+  })();
+  </script>
+  <section class="pdp-section" id="eng-selection" style="max-width:1280px;margin:0 auto;padding:48px 24px 16px;">
+    <h2>OEM Engine Selection Criteria (Mounting, PTO Shaft &amp; Architecture)</h2>
+    <p style="color:#525252;max-width:860px;margin-bottom:24px;">Specify the right FUJIHENG replacement or OEM build engine by architecture, PTO shaft code, and base footprint—or read our <a href="$p/guides/oem-engine-pto-shaft-and-mounting-guide/" class="text-link">OEM Engine PTO Shaft &amp; Mounting Guide</a>.</p>
+    <div class="logistics-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">
+      <div class="log-box"><small>5 Engine Architectures</small><strong>4.3 – 36 HP (163 cc – 1.8 L)</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">GX OHV gas, Robin EY20/K gas &amp; kerosene, V-Twin gas/diesel, air-cooled 173F–1105F &amp; water-cooled ZH.</span></div>
+      <div class="log-box"><small>PTO Shaft Options</small><strong>Keyed · Tapered · Threaded</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">Q/S straight keyed (19.05/20/25.4 mm), V/T generator taper, P pump thread, plus 2:1 / 6:1 gear reduction.</span></div>
+      <div class="log-box"><small>Drop-In OEM Footprints</small><strong>GX · EY20 · Yanmar · ZH</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">Standardized bolt patterns &amp; CCW PTO rotation matching Honda GX160–390, Robin EY20, Yanmar L-series &amp; JD/ZH.</span></div>
+      <div class="log-box"><small>Start &amp; Cooling Options</small><strong>Recoil · Electric · Radiator</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">Recoil or 12V electric start with charging coil; evaporative hopper, water-pump, or radiator cooling on ZH.</span></div>
+      <div class="log-box"><small>20GP Export Density</small><strong>192 – 750 Units / 20GP</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">Up to 750 FSH160, 450 FSH20-AK, 312 FSH173F, 220 FSH178F, or 192 FSH186F–1105F engines per 20GP.</span></div>
+    </div>
+  </section>
+
+  <section class="pdp-section" id="eng-pto" style="max-width:1280px;margin:0 auto;padding:36px 24px 16px;">
+    <h2>PTO Output Shaft &amp; OEM Application Matrix</h2>
+    <p style="color:#525252;max-width:860px;margin-bottom:20px;">All horizontal single-cylinder and V-Twin engines rotate <strong>counterclockwise (CCW)</strong> facing the PTO shaft. Confirm your shaft code and dimensional CAD drawing before tooling or container booking.</p>
+    <div style="overflow-x:auto;">
+      <table class="spec-sheet">
+        <thead>
+          <tr>
+            <th>PTO Shaft Type</th>
+            <th>Industry Code</th>
+            <th>Typical Diameters / Specs</th>
+            <th>Primary OEM Equipment</th>
+            <th>Matching FUJIHENG Series</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Straight Keyed Shaft</strong></td><td>Q / S Type</td><td>3/4&quot; (19.05 mm), 20 mm, 1&quot; (25.4 mm) w/ keyway</td><td>Water pumps, pressure washers, plate compactors, cutters, trowels, air compressors</td><td><a href="$p/products/engines/fsh160/" class="text-link">FSH160</a>–<a href="$p/products/engines/fsh460/" class="text-link">FSH460</a> · <a href="$p/products/engines/fsh20-a/" class="text-link">FSH20-A</a> · <a href="$p/products/engines/fsh173f/" class="text-link">FSH173F</a>–<a href="$p/products/engines/fsh1105f/" class="text-link">FSH1105F</a></td></tr>
+          <tr><td><strong>Tapered Shaft</strong></td><td>V / T Type</td><td>1:5 or 1:10 generator taper w/ internal bolt thread</td><td>Single- &amp; three-phase 50/60 Hz AVR generators, welder-generators</td><td><a href="$p/products/engines/fsh200/" class="text-link">FSH200</a>–<a href="$p/products/engines/fsh460/" class="text-link">FSH460</a> · <a href="$p/products/engines/fsh2v78/" class="text-link">FSH2V78</a>–<a href="$p/products/engines/fsh2v95/" class="text-link">FSH2V95</a> · <a href="$p/products/engines/fsh186fa/" class="text-link">FSH186F</a>–<a href="$p/products/engines/fsh192f/" class="text-link">FSH192F</a></td></tr>
+          <tr><td><strong>Threaded Direct-Drive Shaft</strong></td><td>P Type</td><td>External UNF / metric pump thread</td><td>Direct-coupled self-priming &amp; high-pressure irrigation pumps</td><td><a href="$p/products/engines/fsh160/" class="text-link">FSH160</a> · <a href="$p/products/engines/fsh200/" class="text-link">FSH200</a> · <a href="$p/products/engines/fsh20-a/" class="text-link">FSH20-A</a> · <a href="$p/products/engines/fsh173f/" class="text-link">FSH173F</a></td></tr>
+          <tr><td><strong>Gear-Reduction / Clutch</strong></td><td>R / L Type</td><td>2:1 wet clutch or 6:1 internal gear reduction</td><td>Rotary power tillers, concrete mixers, winches, slow-speed farm drives</td><td><a href="$p/products/engines/fsh160/" class="text-link">FSH160</a> · <a href="$p/products/engines/fsh200/" class="text-link">FSH200</a> · <a href="$p/products/engines/fsh270/" class="text-link">FSH270</a> · <a href="$p/products/engines/fsh390/" class="text-link">FSH390</a></td></tr>
+          <tr><td><strong>Flywheel Belt Pulley</strong></td><td>ZH Horizontal</td><td>Multi-groove V-belt pulley (2,200 rpm rated)</td><td>Walking tractors, large irrigation pumps, grain mills, belt-drive gensets</td><td><a href="$p/products/engines/zh1100/" class="text-link">ZH1100</a>–<a href="$p/products/engines/zh1138/" class="text-link">ZH1138</a> (16–36 HP)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pdp-section" id="eng-compare" style="max-width:1280px;margin:0 auto;padding:36px 24px 16px;">
+    <h2>All 5 FUJIHENG Engine Families Comparison (32 Active Models)</h2>
+    <p style="color:#525252;max-width:860px;margin-bottom:20px;">Compare displacement, power output, cooling, start configuration, net weight, and 20GP container density across our entire 32-model OEM lineup.</p>
+    <div style="overflow-x:auto;">
+      <table class="spec-sheet">
+        <thead>
+          <tr>
+            <th>Engine Family</th>
+            <th>Models (Qty)</th>
+            <th>Displacement</th>
+            <th>Output Range</th>
+            <th>Cooling &amp; Start</th>
+            <th>Net Weight</th>
+            <th>Key Reference Models</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>GX-Class OHV Gasoline</strong></td><td>8 Models</td><td>163 – 459 cc</td><td>5.5 – 18 HP (4.1 – 12 kW)</td><td>Air-Cooled OHV · Recoil / Electric</td><td>16 – 38 kg</td><td><a href="$p/products/engines/fsh160/" class="text-link">FSH160</a> · <a href="$p/products/engines/fsh200/" class="text-link">FSH200</a> · <a href="$p/products/engines/fsh210/" class="text-link">FSH210</a> · <a href="$p/products/engines/fsh270/" class="text-link">FSH270</a> · <a href="$p/products/engines/fsh390/" class="text-link">FSH390</a> · <a href="$p/products/engines/fsh420/" class="text-link">FSH420</a> · <a href="$p/products/engines/fsh440/" class="text-link">FSH440</a> · <a href="$p/products/engines/fsh460/" class="text-link">FSH460</a></td></tr>
+          <tr><td><strong>Robin EY20 Gas &amp; Kerosene</strong></td><td>2 Models</td><td>169 – 183 cc</td><td>4.3 – 5.0 HP (3.2 – 3.7 kW)</td><td>Air-Cooled Side-Valve · Recoil</td><td>16 kg</td><td><a href="$p/products/engines/fsh20-a/" class="text-link">FSH20-A (5HP Gas)</a> · <a href="$p/products/engines/fsh20-ak/" class="text-link">FSH20-AK (4.3HP Kerosene, 450/20GP)</a></td></tr>
+          <tr><td><strong>V-Twin Air-Cooled Gasoline</strong></td><td>4 Models</td><td>669 – 999 cc</td><td>12.0 – 24.0 kW Max</td><td>Air-Cooled V-Twin OHV · Electric</td><td>44 – 57 kg</td><td><a href="$p/products/engines/fsh2v78/" class="text-link">FSH2V78</a> · <a href="$p/products/engines/fsh2v80/" class="text-link">FSH2V80</a> · <a href="$p/products/engines/fsh2v85/" class="text-link">FSH2V85</a> · <a href="$p/products/engines/fsh2v90/" class="text-link">FSH2V90</a></td></tr>
+          <tr><td><strong>Air-Cooled Single-Cyl Diesel</strong></td><td>8 Models</td><td>247 – 761 cc</td><td>3.7 – 12.5 kW (5.5 – 16+ HP)</td><td>Air-Cooled DI · Recoil / Electric</td><td>28 – 65 kg</td><td><a href="$p/products/engines/fsh173f/" class="text-link">FSH173F</a> (312/20GP) · <a href="$p/products/engines/fsh178f/" class="text-link">FSH178F</a> (220/20GP) · <a href="$p/products/engines/fsh186fa/" class="text-link">FSH186F</a>–<a href="$p/products/engines/fsh1105f/" class="text-link">FSH1105F</a> (192/20GP)</td></tr>
+          <tr><td><strong>V-Twin Air-Cooled Diesel</strong></td><td>3 Models</td><td>875 – 1,247 cc</td><td>12.0 – 20.0 kW Max</td><td>Air-Cooled V-Twin DI · Recoil / Electric</td><td>70 – 90 kg</td><td><a href="$p/products/engines/fsh2v88/" class="text-link">FSH2V88</a> · <a href="$p/products/engines/fsh2v92/" class="text-link">FSH2V92</a> · <a href="$p/products/engines/fsh2v95/" class="text-link">FSH2V95</a></td></tr>
+          <tr><td><strong>Horizontal Water-Cooled Diesel</strong></td><td>7 Models</td><td>0.903 – 1.798 L</td><td><strong>16 – 36 HP @ 2,200 rpm</strong></td><td>Evaporative / Radiator · Crank / Electric</td><td>156 – 260 kg</td><td><a href="$p/products/engines/zh1100/" class="text-link">ZH1100 (16HP)</a> · <a href="$p/products/engines/zh1105/" class="text-link">ZH1105 (18HP)</a> · <a href="$p/products/engines/zh1110/" class="text-link">ZH1110</a> · <a href="$p/products/engines/zh1115/" class="text-link">ZH1115</a> · <a href="$p/products/engines/zh1125/" class="text-link">ZH1125</a> · <a href="$p/products/engines/zh1133/" class="text-link">ZH1133</a> · <a href="$p/products/engines/zh1138/" class="text-link">ZH1138 (36HP)</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pdp-section" id="eng-rfq" style="max-width:1280px;margin:0 auto;padding:36px 24px 16px;">
+    <div class="dl-bar" style="align-items:flex-start;flex-direction:column;gap:16px;">
+      <div>
+        <h2 style="font-size:22px;margin-bottom:8px;">Request OEM Engine CAD Drawings &amp; Factory Pricing</h2>
+        <p style="font-size:14px;color:#525252;margin-bottom:10px;">Share four engineering parameters for dimensional PTO drawings, 20GP/40HQ loading plans, and FOB Shanghai/Ningbo pricing within 24 hours:</p>
+        <ul style="margin:0 0 4px 18px;font-size:14px;color:#262626;line-height:1.7;">
+          <li><strong>Target Model or Replacement Class</strong>: Honda GX160–GX390, Robin EY20/EY20K, V-Twin (669–1,247 cc), Yanmar 173F–1105F, or ZH1100–ZH1138</li>
+          <li><strong>PTO Output Shaft Spec</strong>: Keyed straight (19.05 / 20 / 25.4 mm), generator taper, pump thread, or 2:1 / 6:1 reduction gear</li>
+          <li><strong>Configuration &amp; Compliance</strong>: Recoil vs. 12V electric start, air-cleaner type (oil-bath / dual-element / cyclone), fuel tank color &amp; CE/EPA/Euro V</li>
+          <li><strong>Destination Port &amp; Container Qty</strong> (mixed-SKU containers and private-label recoil/tank decals supported)</li>
+        </ul>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="pill-btn pill-dark add-quote" data-id="OEM-ENGINE-RFQ" data-name="OEM Gasoline, Diesel &amp; V-Twin Engine Quote" data-spec="Specify Model/HP, PTO Shaft (Keyed/Tapered/Threaded), Start &amp; Port">Request CAD &amp; Factory Quote</button>
+        <a href="$p/contact/" class="pill-btn pill-outline-dark">Contact Export Team</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pdp-section" id="eng-faq" style="max-width:1280px;margin:0 auto;padding:32px 24px 64px;">
+    <h2>OEM Engine &amp; Replacement FAQs</h2>
+    <div style="display:grid;gap:16px;margin-top:16px;">
+      <div class="log-box" style="text-align:left;padding:20px 22px;">
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">Are FUJIHENG OHV &amp; diesel engines drop-in replacements for Honda GX, Robin EY20, and Yanmar L-series?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Yes. Our <a href="$p/products/engines/fsh160/" class="text-link">FSH160</a>/<a href="$p/products/engines/fsh200/" class="text-link">FSH200</a>/<a href="$p/products/engines/fsh390/" class="text-link">FSH390</a> match Honda GX160/GX200/GX390 base bolt circles and CCW PTO rotation; <a href="$p/products/engines/fsh20-a/" class="text-link">FSH20-A</a> matches Robin EY20 (see our <a href="$p/guides/ey20-engine-replacement/" class="text-link">EY20 Replacement Guide</a>); and <a href="$p/products/engines/fsh173f/" class="text-link">FSH173F</a>–<a href="$p/products/engines/fsh192f/" class="text-link">FSH192F</a> match standard Yanmar air-cooled diesel footprints.</p>
+      </div>
+      <div class="log-box" style="text-align:left;padding:20px 22px;">
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">Which PTO crankshaft options can FUJIHENG supply for OEM orders?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">We manufacture straight keyed shafts (Q/S-type: 19.05 mm / 3/4&quot;, 20 mm, 25.4 mm / 1&quot;), generator tapered shafts (V/T-type), threaded pump shafts (P-type), and 2:1 or 6:1 gear-reduction outputs. Read our <a href="$p/guides/oem-engine-pto-shaft-and-mounting-guide/" class="text-link">OEM PTO Shaft &amp; Mounting Guide</a> for shaft selection.</p>
+      </div>
+      <div class="log-box" style="text-align:left;padding:20px 22px;">
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">When should I choose air-cooled diesel (173F–1105F) vs. horizontal water-cooled ZH diesel (16–36 HP)?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Choose compact air-cooled 3,000/3,600 rpm engines (<a href="$p/products/engines/fsh173f/" class="text-link">FSH173F</a>–<a href="$p/products/engines/fsh1105f/" class="text-link">FSH1105F</a>, 28–65 kg) for portable pumps, generators, tillers, and compactors. Choose heavy 2,200 rpm horizontal water-cooled engines (<a href="$p/products/engines/zh1100/" class="text-link">ZH1100</a>–<a href="$p/products/engines/zh1138/" class="text-link">ZH1138</a>, 156–260 kg net) for walking tractors, high-head irrigation sets, and continuous agricultural mills.</p>
+      </div>
+      <div class="log-box" style="text-align:left;padding:20px 22px;">
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">Does FUJIHENG supply V-Twin engines for high-output commercial equipment?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Yes. We build 4 electric-start V-Twin gasoline engines (<a href="$p/products/engines/fsh2v78/" class="text-link">FSH2V78</a>–<a href="$p/products/engines/fsh2v90/" class="text-link">FSH2V90</a>, 669–999 cc, up to 24 kW max) and 3 V-Twin diesel engines (<a href="$p/products/engines/fsh2v88/" class="text-link">FSH2V88</a>–<a href="$p/products/engines/fsh2v95/" class="text-link">FSH2V95</a>, 875–1,247 cc, up to 20 kW max) for 10–18 kW gensets, commercial turf machines, and heavy hydraulic packs.</p>
+      </div>
+    </div>
+  </section>
+"@
+      $catFaqLd = ',{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are FUJIHENG OHV and diesel engines drop-in replacements for Honda GX, Robin EY20, and Yanmar L-series?","acceptedAnswer":{"@type":"Answer","text":"Yes. FSH160, FSH200, and FSH390 match Honda GX160/GX200/GX390 base bolt circles and CCW PTO rotation; FSH20-A matches Robin EY20; and FSH173F through FSH192F match Yanmar air-cooled diesel footprints."}},{"@type":"Question","name":"Which PTO crankshaft options can FUJIHENG supply for OEM orders?","acceptedAnswer":{"@type":"Answer","text":"FUJIHENG supplies straight keyed shafts (19.05 mm / 3/4 in, 20 mm, 25.4 mm / 1 in), generator tapered shafts, threaded pump shafts, and 2:1 or 6:1 gear-reduction boxes."}},{"@type":"Question","name":"When should I choose air-cooled diesel (173F-1105F) vs. horizontal water-cooled ZH diesel (16-36 HP)?","acceptedAnswer":{"@type":"Answer","text":"Choose compact 28-65 kg air-cooled 173F-1105F engines for portable pumps, generators, tillers, and compactors. Choose 156-260 kg horizontal water-cooled ZH1100-ZH1138 engines (16-36 HP at 2,200 rpm) for walking tractors, heavy irrigation pumps, and continuous agricultural duty."}},{"@type":"Question","name":"Does FUJIHENG supply V-Twin engines for high-output commercial equipment?","acceptedAnswer":{"@type":"Answer","text":"Yes. FUJIHENG manufactures 4 electric-start V-Twin gasoline engines (FSH2V78-FSH2V90, 669-999 cc, up to 24 kW max) and 3 V-Twin diesel engines (FSH2V88-FSH2V95, 875-1,247 cc, up to 20 kW max)."}}]}'
     }
 
     $catGuideStrip = if ($mainCat -eq 'water-pumps') {
@@ -2260,7 +2482,7 @@ $homeNewsRows
     } elseif ($mainCat -eq 'generators') {
       "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>Tools &amp; Guides:</strong> <a href=`"$p/generator-sizing-calculator/`" class=`"text-link`">50/60 Hz Sizing Calculator ›</a> <a href=`"$p/guides/lpg-vs-natural-gas-vs-gasoline-generators/`" class=`"text-link`">LPG vs. NG vs. Gasoline ›</a> <a href=`"$p/guides/silent-vs-open-frame-diesel-generators/`" class=`"text-link`">Silent vs. Open Diesel ›</a> <a href=`"$p/high-power-generators/`" class=`"text-link`">20–1,000 kW Industrial ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"GEN-LIST-RFQ`" data-name=`"Gasoline, LPG, NG &amp; Diesel Generator Quote`" data-spec=`"50/60 Hz · Specify Fuel (Gas/LPG/NG/Diesel), kW &amp; Voltage`">Request Datasheets &amp; Quote</button></div>"
     } elseif ($mainCat -eq 'engines') {
-      "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;`"><strong>OEM Replacement Guides:</strong> <a href=`"$p/guides/ey20-engine-replacement/`" class=`"text-link`">Robin EY20 Shaft &amp; Mounting Guide ›</a> <a href=`"$p/guides/gx160-vs-186f/`" class=`"text-link`">GX160 (163cc / 5.5HP) vs. 186FA Diesel ›</a> <a href=`"$p/guides/how-to-choose-a-5-5-hp-engine/`" class=`"text-link`">163cc 5.5HP OEM Spec Checklist ›</a></div>"
+      "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>OEM Guides:</strong> <a href=`"$p/guides/oem-engine-pto-shaft-and-mounting-guide/`" class=`"text-link`">PTO Shaft &amp; Mounting Guide ›</a> <a href=`"$p/guides/ey20-engine-replacement/`" class=`"text-link`">Robin EY20 Replacement ›</a> <a href=`"$p/guides/gx160-vs-186f/`" class=`"text-link`">GX160 vs. 186F Diesel ›</a> <a href=`"$p/guides/how-to-choose-a-5-5-hp-engine/`" class=`"text-link`">163cc 5.5HP Checklist ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"ENG-LIST-RFQ`" data-name=`"OEM Gasoline &amp; Diesel Engine Quote`" data-spec=`"Specify Model/HP, PTO Shaft Type, Start &amp; 20GP Qty`">Request CAD &amp; Quote</button></div>"
     } elseif ($mainCat -eq 'agricultural-machinery') {
       "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>Selection Guide:</strong> <a href=`"$p/guides/power-tiller-vs-walking-tractor/`" class=`"text-link`">Rotary Power Tiller (5–13 HP) vs. 18HP Diesel Walking Tractor ›</a> <a href=`"$p/products/agricultural-machinery/fsh-18l/`" class=`"text-link`">Flagship FSH-18L 18HP Walking Tractor ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"AGR-LIST-RFQ`" data-name=`"Power Tillers &amp; Walking Tractor Quote`" data-spec=`"Specify HP, Fuel, Tilling Width &amp; 40HQ Qty`">Request Factory Quote</button></div>"
     } elseif ($mainCat -eq 'construction-machinery') {
@@ -2268,9 +2490,11 @@ $homeNewsRows
     } elseif ($mainCat -eq 'garden-machinery') {
       "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>Selection Guide:</strong> <a href=`"$p/guides/commercial-pressure-washer-psi-gpm-guide/`" class=`"text-link`">Commercial Gas vs. Diesel Pressure Washers (PSI, GPM &amp; Bar) ›</a> <a href=`"$p/products/garden-machinery/fshw360d/`" class=`"text-link`">FSHW360D 3600 PSI Diesel ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"GAR-LIST-RFQ`" data-name=`"Pressure Washers &amp; Power Sprayers Quote`" data-spec=`"Specify PSI/Bar, GPM or L/min, Fuel &amp; Port`">Request Factory Quote</button></div>"
     } else { '' }
-    $mainCatalogId = if ($mainCat -eq 'water-pumps') { 'pump-catalog' } elseif ($mainCat -eq 'generators') { 'gen-catalog' } elseif ($mainCat -eq 'agricultural-machinery') { 'agr-catalog' } elseif ($mainCat -eq 'construction-machinery') { 'con-catalog' } elseif ($mainCat -eq 'garden-machinery') { 'gar-catalog' } else { 'category-catalog' }
+    $mainCatalogId = if ($mainCat -eq 'water-pumps') { 'pump-catalog' } elseif ($mainCat -eq 'generators') { 'gen-catalog' } elseif ($mainCat -eq 'engines') { 'eng-catalog' } elseif ($mainCat -eq 'agricultural-machinery') { 'agr-catalog' } elseif ($mainCat -eq 'construction-machinery') { 'con-catalog' } elseif ($mainCat -eq 'garden-machinery') { 'gar-catalog' } else { 'category-catalog' }
     $catSearchPh = if ($mainCat -eq 'generators') {
       if ($L.code -eq 'es') { 'Buscar modelo, GLP, LPG, NG, kW, silencioso, inverter...' } elseif ($L.code -eq 'pt') { 'Buscar modelo, GLP, LPG, NG, kW, silencioso, inverter...' } else { 'Search model, LPG, NG, tri-fuel, kW, silent, inverter...' }
+    } elseif ($mainCat -eq 'engines') {
+      if ($L.code -eq 'es') { 'Buscar GX160, EY20, 186F, V-Twin, ZH1105, 13HP, diésel...' } elseif ($L.code -eq 'pt') { 'Buscar GX160, EY20, 186F, V-Twin, ZH1105, 13HP, diesel...' } else { 'Search GX160, EY20, 186F, V-Twin, ZH1105, 13HP, diesel...' }
     } elseif ($mainCat -eq 'garden-machinery') {
       if ($L.code -eq 'es') { 'Buscar PSI, bar, GPM, diésel, FSHW360D, fumigadora...' } elseif ($L.code -eq 'pt') { 'Buscar PSI, bar, GPM, diesel, FSHW360D, pulverizador...' } else { 'Search PSI, bar, GPM, diesel, FSHW360D, sprayer...' }
     } else { $L.ui.searchPh }
@@ -2463,6 +2687,12 @@ $homeNewsRows
       title = 'Commercial Pressure Washer PSI, GPM & Diesel Guide | FUJIHENG'
       h1 = 'Commercial Gas vs. Diesel Pressure Washers: PSI, GPM & Bar Sizing Guide'
       description = 'Compare 2,200–3,600 PSI (165–248 bar) and 2.25–4.81 GPM commercial gas & diesel pressure washers, Cleaning Units (PSI × GPM), and orchard power sprayers.'
+    },
+    [pscustomobject]@{
+      path = '/guides/oem-engine-pto-shaft-and-mounting-guide'
+      title = 'OEM Engine PTO Shaft Guide: Keyed, Tapered & Gear | FUJIHENG'
+      h1 = 'OEM Engine PTO Shaft & Mounting Guide: Keyed, Tapered, Threaded & Reduction'
+      description = 'Match horizontal engine PTO shafts (Q/S keyed, V/T tapered, P threaded, 2:1/6:1 reduction), CCW rotation, and GX/EY20/186F mounting footprints for OEM.'
     }
   )
   $allGuides = @($guides) + @($extraGuides)
@@ -2880,6 +3110,42 @@ $homeNewsRows
       <li><strong>High-Pressure Washers (165–248 bar / 2,200–3,600 PSI)</strong>: Concentrated high-velocity jets for hard surfaces (concrete, machinery, livestock pens, vehicle undercarriages).</li>
       <li><strong>Agricultural Power Sprayers (10–40 bar / 145–580 PSI)</strong>: Gentle, high-volume atomized spraying across tall fruit trees, vineyards, and crop rows without damaging foliage—<a href="$p/products/garden-machinery/fshs22a/" class="text-link">FSHS22A</a> (13–22 L/min / 3.4–5.8 GPM, 28 kg) for compact orchards, and <a href="$p/products/garden-machinery/fshs30a-d/" class="text-link">FSHS30A-D</a> (30–40 L/min / 7.9–10.6 GPM, 40 kg) for high-flow plantations. Both run on 5.0–5.5 HP gasoline (FSH20-A / FSH160) or FSH173F diesel engines.</li>
     </ul>
+"@
+    } elseif ($g.path -eq '/guides/oem-engine-pto-shaft-and-mounting-guide') {
+      if ($L.code -eq 'es') {
+        $gTitle = 'Guía de Ejes PTO en Motores OEM: Chaveta y Cónico | FUJIHENG'
+        $gH1    = 'Guía de Ejes PTO y Montaje en Motores OEM (Chaveta, Cónico, Roscado y Reductor)'
+        $gDesc  = 'Elija el eje PTO correcto (recto con chaveta Q/S, cónico V/T, roscado P o reductor 2:1/6:1) y base compatible GX160–GX390, EY20 y diésel 173F–192F.'
+      } elseif ($L.code -eq 'pt') {
+        $gTitle = 'Guia de Eixo PTO em Motores OEM: Chaveta e Cônico | FUJIHENG'
+        $gH1    = 'Guia de Eixo PTO e Fixação em Motores OEM (Chaveta, Cônico, Roscado e Redutor)'
+        $gDesc  = 'Escolha o eixo PTO certo (chavetado Q/S, cônico V/T, roscado P ou redutor 2:1/6:1) e base compatível GX160–GX390, EY20 e diesel 173F–192F para OEM.'
+      } else {
+        $gTitle = 'OEM Engine PTO Shaft Guide: Keyed, Tapered & Gear | FUJIHENG'
+        $gH1    = 'OEM Engine PTO Shaft & Mounting Guide: Keyed, Tapered, Threaded & Reduction'
+        $gDesc  = 'Match horizontal engine PTO shafts (Q/S keyed, V/T tapered, P threaded, 2:1/6:1 reduction), CCW rotation, and GX/EY20/186F mounting footprints for OEM.'
+      }
+      $gExtra = @"
+    <h2>Quick Answer: 4 Measurements Every OEM Buyer Must Confirm Before Ordering</h2>
+    <p>Matching horsepower alone will not guarantee a drop-in fit. Before ordering replacement engines or private-label OEM containers, verify four mechanical parameters: <strong>(1) PTO shaft geometry &amp; diameter</strong>, <strong>(2) crankshaft stick-out length &amp; keyway</strong>, <strong>(3) PTO rotation direction (counterclockwise / CCW facing the shaft)</strong>, and <strong>(4) base mounting bolt circle &amp; muffler clearance</strong>. Browse all 32 factory-direct models on our <a href="$p/products/engines/" class="text-link">Gasoline, Diesel &amp; V-Twin OEM Engines</a> catalog.</p>
+    <table class="spec-sheet" style="margin:24px 0;">
+      <thead><tr><th>Shaft Type</th><th>Common Code</th><th>Standard Dimensions</th><th>Target Equipment</th><th>FUJIHENG Engine Series</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Straight Keyed (General Purpose)</strong></td><td>Q / S Type</td><td>3/4&quot; (19.05 mm) · 20 mm · 1&quot; (25.4 mm)</td><td>Centrifugal pumps, pressure washers, plate compactors, concrete saws, trowels</td><td><a href="$p/products/engines/fsh160/" class="text-link">FSH160</a> (163 cc) · <a href="$p/products/engines/fsh200/" class="text-link">FSH200</a> (196 cc) · <a href="$p/products/engines/fsh390/" class="text-link">FSH390</a> (389 cc) · <a href="$p/products/engines/fsh173f/" class="text-link">FSH173F</a>–<a href="$p/products/engines/fsh1105f/" class="text-link">FSH1105F</a></td></tr>
+        <tr><td><strong>Tapered Generator Shaft</strong></td><td>V / T Type</td><td>1:5 or 1:10 taper w/ center tie-bolt thread</td><td>50/60 Hz AVR generators (2–18 kW) &amp; diesel welder-generators</td><td><a href="$p/products/engines/fsh200/" class="text-link">FSH200</a>–<a href="$p/products/engines/fsh460/" class="text-link">FSH460</a> · <a href="$p/products/engines/fsh2v78/" class="text-link">FSH2V78</a>–<a href="$p/products/engines/fsh2v95/" class="text-link">FSH2V95</a> · <a href="$p/products/engines/fsh186fa/" class="text-link">FSH186F</a>–<a href="$p/products/engines/fsh192f/" class="text-link">FSH192F</a></td></tr>
+        <tr><td><strong>Threaded Direct-Drive Shaft</strong></td><td>P Type</td><td>External UNF / metric thread</td><td>Direct-mount 2&quot;–3&quot; water pumps &amp; high-pressure pumps</td><td><a href="$p/products/engines/fsh160/" class="text-link">FSH160</a> · <a href="$p/products/engines/fsh200/" class="text-link">FSH200</a> · <a href="$p/products/engines/fsh20-a/" class="text-link">FSH20-A</a> · <a href="$p/products/engines/fsh20-ak/" class="text-link">FSH20-AK (Kerosene)</a></td></tr>
+        <tr><td><strong>Gear-Reduction Output</strong></td><td>R / L Type</td><td>2:1 wet clutch (1,800 rpm) or 6:1 gear (600 rpm)</td><td>Power tillers, concrete mixers, winches, slow-speed conveyors</td><td><a href="$p/products/engines/fsh160/" class="text-link">FSH160</a> · <a href="$p/products/engines/fsh200/" class="text-link">FSH200</a> · <a href="$p/products/engines/fsh270/" class="text-link">FSH270</a> · <a href="$p/products/engines/fsh390/" class="text-link">FSH390</a></td></tr>
+        <tr><td><strong>Horizontal Flywheel Belt Drive</strong></td><td>ZH Series</td><td>Multi-groove V-belt pulley @ 2,200 rpm</td><td>Walking tractors, large irrigation pumps, grain mills</td><td><a href="$p/products/engines/zh1100/" class="text-link">ZH1100 (16 HP)</a> – <a href="$p/products/engines/zh1138/" class="text-link">ZH1138 (36 HP)</a></td></tr>
+      </tbody>
+    </table>
+    <h2>Matching Engine Families by Displacement &amp; 20GP Loading</h2>
+    <ul>
+      <li><strong>Small-Frame Gasoline &amp; Kerosene (163–212 cc · 16–18 kg)</strong>: <a href="$p/products/engines/fsh160/" class="text-link">FSH160</a> (5.5 HP / 4.1 kW), <a href="$p/products/engines/fsh200/" class="text-link">FSH200</a> (6.5 HP), <a href="$p/products/engines/fsh210/" class="text-link">FSH210</a> (7.5 HP), <a href="$p/products/engines/fsh20-a/" class="text-link">FSH20-A</a> (Robin EY20-class), and <a href="$p/products/engines/fsh20-ak/" class="text-link">FSH20-AK</a> (183 cc kerosene, 450 pcs/20GP).</li>
+      <li><strong>Big-Block Single &amp; V-Twin Gasoline (270–999 cc · 27–57 kg)</strong>: <a href="$p/products/engines/fsh270/" class="text-link">FSH270</a>–<a href="$p/products/engines/fsh460/" class="text-link">FSH460</a> (9–18 HP) and electric-start V-Twins <a href="$p/products/engines/fsh2v78/" class="text-link">FSH2V78</a>–<a href="$p/products/engines/fsh2v90/" class="text-link">FSH2V90</a> (12–24 kW max).</li>
+      <li><strong>Air-Cooled Single &amp; V-Twin Diesel (247–1,247 cc · 28–90 kg)</strong>: <a href="$p/products/engines/fsh173f/" class="text-link">FSH173F</a> (312/20GP), <a href="$p/products/engines/fsh178f/" class="text-link">FSH178F</a> (220/20GP), <a href="$p/products/engines/fsh186fa/" class="text-link">FSH186F</a>–<a href="$p/products/engines/fsh1105f/" class="text-link">FSH1105F</a> (192/20GP), plus V-Twins <a href="$p/products/engines/fsh2v88/" class="text-link">FSH2V88</a>–<a href="$p/products/engines/fsh2v95/" class="text-link">FSH2V95</a> (12–20 kW max).</li>
+      <li><strong>Horizontal Water-Cooled Diesel (0.903–1.798 L · 156–260 kg net)</strong>: <a href="$p/products/engines/zh1100/" class="text-link">ZH1100</a>–<a href="$p/products/engines/zh1138/" class="text-link">ZH1138</a> (16–36 HP at 2,200 rpm) with evaporative, water-pump, or radiator cooling.</li>
+    </ul>
+    <p>Also read our dedicated comparison guides: <a href="$p/guides/ey20-engine-replacement/" class="text-link">Robin EY20 Replacement Guide</a>, <a href="$p/guides/gx160-vs-186f/" class="text-link">GX160 (163 cc) vs. 186F Diesel</a>, and <a href="$p/guides/how-to-choose-a-5-5-hp-engine/" class="text-link">How to Choose a 5.5 HP OEM Engine</a>.</p>
 "@
     } else {
       $gTitle = 'Buying from a Chinese Engine Manufacturer: 7-Point Audit Checklist | FUJIHENG'
@@ -4016,7 +4282,7 @@ Write-DistFile 'llms.txt' @"
 - **Export Contact**: $($cfg.email) | WhatsApp / Mobile: $($cfg.phoneE164) | Office Tel: $($cfg.officePhone)
 
 ## 6 Product Families ($($products.Count) Active Models)
-- [Engines Series ($cntEng models)]($($cfg.domain)/products/engines/): 5.0-36 HP air-cooled OHV gasoline engines (Honda GX160/GX200/GX390 class: FSH160 163cc 5.5HP/4.1kW, FSH200, FSH210, FSH390, FSH420; Robin EY20 class: FSH20-A) and air-cooled direct-injection diesel engines (Yanmar 173F-192F & V-Twin: FSH173F, FSH186FA, FSH192F, FSH2V80-FSH2V95; horizontal water-cooled ZH1100–ZH1138).
+- [Engines Series ($cntEng models)]($($cfg.domain)/products/engines/): 4.3–36 HP OEM horizontal-shaft engines across 5 families — Honda GX-class OHV gasoline (FSH160 163cc 5.5HP/4.1kW through FSH460 18HP), Robin EY20/EY20K gas & kerosene (FSH20-A, FSH20-AK), V-Twin electric-start gasoline (FSH2V78–FSH2V90, up to 24 kW), Yanmar-class air-cooled single & V-Twin diesel (FSH173F–FSH1105F, FSH2V88–FSH2V95), and horizontal water-cooled ZH diesel (ZH1100–ZH1138, 16–36 HP) with keyed, tapered, threaded, or gear-reduction PTO shafts.
 - [Gasoline, LPG, NG & Diesel Generators ($cntGen models)]($($cfg.domain)/products/generators/): Tri-fuel (Gas/LPG/NG) inverter sets (FSH1500i–FSH9000iE, 1.2–9.5 kVA, 58–66 dB), AVR open-frame sets (0.8–20 kVA), open-frame diesel (1.8–8.0 kW), 72 dB silent single-cylinder & V-twin diesel (FSH6500DS–FSH20000S, 4.6–18 kW), 180–200A diesel welder-generators (FSH6500D(E)W, FSH7500D(E)W), plus [20–1,000 kW Industrial Water-Cooled Gensets]($($cfg.domain)/high-power-generators/).
 - [2–6 Inch Gasoline & Diesel Water Pumps ($cntPump models)]($($cfg.domain)/products/water-pumps/): 2" to 6" self-priming aluminum transfer pumps (36–160 m³/h, 8 m suction: FSHWP20–FSHWP60D, FSHPTG210/310) and cast-iron high-pressure irrigation/firefighting pumps up to 105 m lift head (WP20I 80m, WP30I 105m, WP40I-2 75m/110 m³/h).
 - [Construction Machinery ($cntCon models)]($($cfg.domain)/products/construction-machinery/): Tamping rammers (RM80, 1,000 kg impact force), forward & bidirectional vibratory plate compactors (FSHC-60, FSHC-90, FSHC-90T, FSHC-100, FSHC-160, FSHC-330), power trowels, concrete cutters, and concrete vibrators.
@@ -4040,6 +4306,7 @@ Write-DistFile 'llms.txt' @"
 - [Rotary Power Tiller (5–13 HP) vs. 18HP Diesel Walking Tractor Guide]($($cfg.domain)/guides/power-tiller-vs-walking-tractor/)
 - [Tamping Rammer vs. Plate Compactor (Soil & kN Guide)]($($cfg.domain)/guides/tamping-rammer-vs-plate-compactor/)
 - [Commercial Gas vs. Diesel Pressure Washers (PSI, GPM & Bar Guide)]($($cfg.domain)/guides/commercial-pressure-washer-psi-gpm-guide/)
+- [OEM Engine PTO Shaft & Mounting Guide (Keyed, Tapered, Threaded & Reduction)]($($cfg.domain)/guides/oem-engine-pto-shaft-and-mounting-guide/)
 - [OEM Customization & Private Label]($($cfg.domain)/customization/)
 - [Manufacturing, Automated Lines & Certifications]($($cfg.domain)/certifications/)
 - [Direct Factory RFQ & Contact]($($cfg.domain)/contact/)

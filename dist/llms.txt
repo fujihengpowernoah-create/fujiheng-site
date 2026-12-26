@@ -17,7 +17,7 @@
 - **Export Contact**: Noahsun@fujihengpower.com | WhatsApp / Mobile: 0086-18662020695 | Office Tel: +86-515-8868-0085
 
 ## 6 Product Families (102 Active Models)
-- [Engines Series (32 models)](https://fujihengpower.com/products/engines/): 5.0-36 HP air-cooled OHV gasoline engines (Honda GX160/GX200/GX390 class: FSH160 163cc 5.5HP/4.1kW, FSH200, FSH210, FSH390, FSH420; Robin EY20 class: FSH20-A) and air-cooled direct-injection diesel engines (Yanmar 173F-192F & V-Twin: FSH173F, FSH186FA, FSH192F, FSH2V80-FSH2V95; horizontal water-cooled ZH1100–ZH1138).
+- [Engines Series (32 models)](https://fujihengpower.com/products/engines/): 4.3–36 HP OEM horizontal-shaft engines across 5 families — Honda GX-class OHV gasoline (FSH160 163cc 5.5HP/4.1kW through FSH460 18HP), Robin EY20/EY20K gas & kerosene (FSH20-A, FSH20-AK), V-Twin electric-start gasoline (FSH2V78–FSH2V90, up to 24 kW), Yanmar-class air-cooled single & V-Twin diesel (FSH173F–FSH1105F, FSH2V88–FSH2V95), and horizontal water-cooled ZH diesel (ZH1100–ZH1138, 16–36 HP) with keyed, tapered, threaded, or gear-reduction PTO shafts.
 - [Gasoline, LPG, NG & Diesel Generators (31 models)](https://fujihengpower.com/products/generators/): Tri-fuel (Gas/LPG/NG) inverter sets (FSH1500i–FSH9000iE, 1.2–9.5 kVA, 58–66 dB), AVR open-frame sets (0.8–20 kVA), open-frame diesel (1.8–8.0 kW), 72 dB silent single-cylinder & V-twin diesel (FSH6500DS–FSH20000S, 4.6–18 kW), 180–200A diesel welder-generators (FSH6500D(E)W, FSH7500D(E)W), plus [20–1,000 kW Industrial Water-Cooled Gensets](https://fujihengpower.com/high-power-generators/).
 - [2–6 Inch Gasoline & Diesel Water Pumps (12 models)](https://fujihengpower.com/products/water-pumps/): 2" to 6" self-priming aluminum transfer pumps (36–160 m³/h, 8 m suction: FSHWP20–FSHWP60D, FSHPTG210/310) and cast-iron high-pressure irrigation/firefighting pumps up to 105 m lift head (WP20I 80m, WP30I 105m, WP40I-2 75m/110 m³/h).
 - [Construction Machinery (12 models)](https://fujihengpower.com/products/construction-machinery/): Tamping rammers (RM80, 1,000 kg impact force), forward & bidirectional vibratory plate compactors (FSHC-60, FSHC-90, FSHC-90T, FSHC-100, FSHC-160, FSHC-330), power trowels, concrete cutters, and concrete vibrators.
@@ -41,6 +41,7 @@
 - [Rotary Power Tiller (5–13 HP) vs. 18HP Diesel Walking Tractor Guide](https://fujihengpower.com/guides/power-tiller-vs-walking-tractor/)
 - [Tamping Rammer vs. Plate Compactor (Soil & kN Guide)](https://fujihengpower.com/guides/tamping-rammer-vs-plate-compactor/)
 - [Commercial Gas vs. Diesel Pressure Washers (PSI, GPM & Bar Guide)](https://fujihengpower.com/guides/commercial-pressure-washer-psi-gpm-guide/)
+- [OEM Engine PTO Shaft & Mounting Guide (Keyed, Tapered, Threaded & Reduction)](https://fujihengpower.com/guides/oem-engine-pto-shaft-and-mounting-guide/)
 - [OEM Customization & Private Label](https://fujihengpower.com/customization/)
 - [Manufacturing, Automated Lines & Certifications](https://fujihengpower.com/certifications/)
 - [Direct Factory RFQ & Contact](https://fujihengpower.com/contact/)

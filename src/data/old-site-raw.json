@@ -3244,7 +3244,7 @@
                         "@type":  "Product",
                         "@id":  "https://fujihengpower.com/products/engines/zh1138#product",
                         "name":  "ZH1138",
-                        "description":  "Jiangdong ZH1138 is a 1,798 cc single-cylinder, horizontal, four-stroke direct-injection water-cooled diesel engine. It delivers 36 HP at 2200 rpm and supports evaporative, water-pump or radiator cooling configurations. With hand-crank or electric-start options, a 20 L fuel tank, 268 kg net weight and 195 g/HP·h fuel consumption, it is designed for tractors, high-capacity irrigation pumps, generator sets, agricultural machinery and heavy construction equipment. OEM and wholesale supply are available.",
+                        "description":  "Jiangdong ZH1138 is a 1,798 cc single-cylinder, horizontal, four-stroke direct-injection water-cooled diesel engine. It delivers 36 HP at 2200 rpm and supports evaporative, water-pump or radiator cooling configurations. With hand-crank or electric-start options, a 20 L fuel tank, 260 kg net weight and 195 g/HP·h fuel consumption, it is designed for tractors, high-capacity irrigation pumps, generator sets, agricultural machinery and heavy construction equipment. OEM and wholesale supply are available.",
                         "url":  "https://fujihengpower.com/products/engines/zh1138",
                         "dateModified":  "2026-10-26",
                         "sku":  "ZH1138",
@@ -3329,12 +3329,12 @@
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Gross weight",
-                                                       "value":  "260 kg"
+                                                       "value":  "268 kg"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
                                                        "name":  "Net weight",
-                                                       "value":  "268 kg"
+                                                       "value":  "260 kg"
                                                    },
                                                    {
                                                        "@type":  "PropertyValue",
