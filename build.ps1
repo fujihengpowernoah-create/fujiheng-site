@@ -2486,7 +2486,7 @@ $homeNewsRows
   if ($L.code -eq 'en') { Add-SitemapUrl '/generator-sizing-calculator/' }
 
   # 5B2. INTERACTIVE WATER PUMP SIZING & 20FT LOADING CALCULATOR (/water-pump-sizing-calculator/)
-  $wpCalcTitle = if ($L.code -eq 'es') { 'Calculadora de Motobombas 2–6" (Caudal, Altura y 20FT) | FUJIHENG' } elseif ($L.code -eq 'pt') { 'Calculadora de Motobombas 2–6" (Vazão, Altura e 20FT) | FUJIHENG' } else { '2–6 Inch Water Pump Sizing Calculator (GPM, Head & 20FT) | FUJIHENG' }
+  $wpCalcTitle = if ($L.code -eq 'es') { 'Calculadora de Motobombas 2–6" (Caudal, Altura y 20FT) | FUJIHENG' } elseif ($L.code -eq 'pt') { 'Calculadora de Motobombas 2–6" (Vazão, Altura e 20FT) | FUJIHENG' } else { '2–6 Inch Water Pump Sizing Calculator (GPM & Head) | FUJIHENG' }
   $wpCalcH1    = if ($L.code -eq 'es') { 'Calculadora de Selección de Motobombas (2–6", Caudal y Altura Total)' } elseif ($L.code -eq 'pt') { 'Calculadora de Seleção de Motobombas (2–6", Vazão e Altura Total)' } else { '2–6 Inch Water Pump Sizing & 20FT Loading Calculator' }
   $wpCalcDesc  = if ($L.code -eq 'es') { 'Calcule el diámetro (2–6") y modelo FUJIHENG ideal según caudal (m³/h o GPM), altura total (m/ft) y combustible gasolina o diésel.' } elseif ($L.code -eq 'pt') { 'Calcule a bitola (2–6") e o modelo FUJIHENG ideal pela vazão (m³/h ou GPM), altura total (m/ft) e combustível gasolina ou diesel.' } else { 'Match your required flow rate (m³/h & GPM), total head (m & ft), and fuel type to real 2–6 inch FUJIHENG gasoline & diesel water pumps with 20FT loading.' }
   $wpCalcBody = @"
