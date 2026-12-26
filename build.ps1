@@ -1238,6 +1238,12 @@ $homeNewsRows
           <a href="$p/products/agricultural-machinery/" class="text-link">Compare 9 Models ›</a> &nbsp;·&nbsp; <a href="$p/guides/power-tiller-vs-walking-tractor/" class="text-link">Sizing Guide ›</a>
         </div>
         <div class="log-box" style="background:#fff;text-align:left;padding:20px;">
+          <small>10–50 KN · RAMMERS &amp; CONCRETE</small>
+          <strong style="display:block;margin:4px 0 8px;">Compaction &amp; Concrete Works?</strong>
+          <p style="font-size:13px;color:#525252;line-height:1.55;margin:0 0 12px;">Compare 12 rammers, forward/reversible plate compactors, power trowels, cutters &amp; vibrators.</p>
+          <a href="$p/products/construction-machinery/" class="text-link">Compare 12 Models ›</a> &nbsp;·&nbsp; <a href="$p/guides/tamping-rammer-vs-plate-compactor/" class="text-link">Rammer vs. Plate ›</a>
+        </div>
+        <div class="log-box" style="background:#fff;text-align:left;padding:20px;">
           <small>60HZ · 50HZ · TRI-FUEL</small>
           <strong style="display:block;margin:4px 0 8px;">Importing by Region?</strong>
           <p style="font-size:13px;color:#525252;line-height:1.55;margin:0 0 12px;">Dedicated export specs for <a href="$p/markets/60hz-generators-latin-america/" class="text-link">Latin America 60Hz</a>, <a href="$p/markets/50hz-generators-europe-africa/" class="text-link">Europe/Africa 50Hz</a> &amp; <a href="$p/markets/tri-fuel-lpg-ng-generators-north-america/" class="text-link">North America LPG/NG</a>.</p>
@@ -1420,6 +1426,16 @@ $homeNewsRows
           if ($allTxt -match 'Chain') { $aTags.Add('chain') } else { $aTags.Add('gear') }
         }
         $pumpTagsAttr = " data-agr-tags=`"$($aTags -join ' ')`""
+      } elseif ($mainCat -eq 'construction-machinery') {
+        $cTags = [System.Collections.Generic.List[string]]::new()
+        $allTxt = "$sku $($_.title) $($_.description) $specLine"
+        if ($sku -match '^FSHC-' -or $allTxt -match 'Plate Compactor|Bidirectional Plate|Forward Plate') { $cTags.Add('compactor') }
+        elseif ($sku -match '^RM' -or $allTxt -match 'Rammer') { $cTags.Add('rammer') }
+        elseif ($sku -match '^FSHS' -or $allTxt -match 'Trowel') { $cTags.Add('trowel') }
+        elseif ($sku -match '^FSHCT' -or $allTxt -match 'Cutter') { $cTags.Add('cutter') }
+        elseif ($sku -match '^FSHV' -or $allTxt -match 'Vibrator') { $cTags.Add('vibrator') }
+        if ($allTxt -match 'Bidirectional|Reversible') { $cTags.Add('reversible') }
+        $pumpTagsAttr = " data-con-tags=`"$($cTags -join ' ')`""
       }
       @"
       <article class="cat-card" data-search="$(HtmlEsc "$sku $($_.title) $specLine")"$pumpTagsAttr>
@@ -1468,6 +1484,14 @@ $homeNewsRows
       $dslTLbl   = if ($L.code -eq 'es') { 'Diésel (5)' } elseif ($L.code -eq 'pt') { 'Diesel (5)' } else { 'Diesel (5)' }
       $gearLbl   = if ($L.code -eq 'es') { 'Transmisión Engranajes' } elseif ($L.code -eq 'pt') { 'Transmissão Engrenagem' } else { 'Gear Drive' }
       $subPills  = "<button type=`"button`" class=`"cat-pill agr-filter-pill active`" data-af=`"all`">$allAgrLbl</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"gasoline`">$gasTLbl</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"diesel`">$dslTLbl</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"walking-tractor`">$wtLbl</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"w100`">100–105 cm (39–41&quot;)</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"w135`">135 cm (53&quot;)</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"gear`">$gearLbl</button>"
+    } elseif ($mainCat -eq 'construction-machinery') {
+      $allConLbl  = if ($L.code -eq 'es') { 'Todos (12)' } elseif ($L.code -eq 'pt') { 'Todos (12)' } else { 'All (12)' }
+      $compLbl    = if ($L.code -eq 'es') { 'Planchas Compactadoras (6)' } elseif ($L.code -eq 'pt') { 'Placas Vibratórias (6)' } else { 'Plate Compactors (6)' }
+      $ramLbl     = if ($L.code -eq 'es') { 'Apisonadora RM80 (1)' } elseif ($L.code -eq 'pt') { 'Compactador RM80 (1)' } else { 'Tamping Rammer (1)' }
+      $trowLbl    = if ($L.code -eq 'es') { 'Allanadoras (2)' } elseif ($L.code -eq 'pt') { 'Acabadoras (2)' } else { 'Power Trowels (2)' }
+      $cutLbl     = if ($L.code -eq 'es') { 'Cortadoras (2)' } elseif ($L.code -eq 'pt') { 'Cortadoras (2)' } else { 'Concrete Cutters (2)' }
+      $vibLbl     = if ($L.code -eq 'es') { 'Vibradores (1)' } elseif ($L.code -eq 'pt') { 'Vibradores (1)' } else { 'Concrete Vibrators (1)' }
+      $subPills   = "<button type=`"button`" class=`"cat-pill con-filter-pill active`" data-cf=`"all`">$allConLbl</button><button type=`"button`" class=`"cat-pill con-filter-pill`" data-cf=`"compactor`">$compLbl</button><button type=`"button`" class=`"cat-pill con-filter-pill`" data-cf=`"rammer`">$ramLbl</button><button type=`"button`" class=`"cat-pill con-filter-pill`" data-cf=`"trowel`">$trowLbl</button><button type=`"button`" class=`"cat-pill con-filter-pill`" data-cf=`"cutter`">$cutLbl</button><button type=`"button`" class=`"cat-pill con-filter-pill`" data-cf=`"vibrator`">$vibLbl</button>"
     } else {
       $subPills = "<a href=`"$p/products/`" class=`"cat-pill`">← $($L.ui.allProducts)</a>"
     }
@@ -1947,6 +1971,141 @@ $homeNewsRows
   </section>
 "@
       $catFaqLd = ',{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between a WG rotary power tiller and the FSH-18L walking tractor?","acceptedAnswer":{"@type":"Answer","text":"WG series power tillers (75-125 kg, 5-13 HP) mount 24-40 rotary blades on the axle for nimble 100-135 cm tilling in orchards and vegetable farms. The FSH-18L (508 kg working weight, ZS1105 17-18 HP water-cooled diesel, 6F+2R gears) is a heavy single-axle walking tractor for deep 600 mm rear rototilling and pulling plows or trailers."}},{"@type":"Question","name":"Should I choose gear drive or chain-belt drive on a rotary power tiller?","acceptedAnswer":{"@type":"Answer","text":"Full gear-drive models (WG4.0-100FQ-ZC through WG7.5-135FC-ZC) offer higher torque durability for hard soils, while chain-belt drive (WG4.0-95FQ-D, 75 kg) provides lower weight and budget-friendly cultivation for softer plots."}},{"@type":"Question","name":"How many FUJIHENG power tillers fit in a 40HQ container?","acceptedAnswer":{"@type":"Answer","text":"Packed in iron frames inside export cartons, 40HQ loading is 280 units for WG4.0-95FQ-D and WG4.0-100FQ-ZC, 198 units for WG4.0-100FC-ZC, and 144 units for WG4.5-105 and WG6.5/WG7.5-135 models."}}]}'
+    } elseif ($mainCat -eq 'construction-machinery') {
+      if ($L.code -eq 'es') {
+        $catMetaTitle = 'Compactadoras, Apisonadoras y Equipos de Concreto | FUJIHENG'
+        $catMetaDesc  = 'Compare 12 equipos Fujiheng: planchas compactadoras (10–50 kN), apisonadora RM80, allanadoras, cortadoras de concreto y vibradores. Cotización de fábrica.'
+        $catDisplayH1 = 'Compactadoras, Apisonadoras y Equipos de Concreto'
+      } elseif ($L.code -eq 'pt') {
+        $catMetaTitle = 'Compactadores, Placas Vibratórias e Concreto | FUJIHENG'
+        $catMetaDesc  = 'Compare 12 máquinas Fujiheng: placas vibratórias (10–50 kN), compactador RM80, acabadoras de piso, cortadoras de concreto e vibradores. Orçamento FOB.'
+        $catDisplayH1 = 'Compactadores, Placas Vibratórias e Máquinas para Concreto'
+      } else {
+        $catMetaTitle = 'Plate Compactors, Tamping Rammers & Concrete Tools | FUJIHENG'
+        $catMetaDesc  = 'Compare 12 FUJIHENG plate compactors (10–50 kN / 2,250–11,240 lbf), RM80 tamping rammer, power trowels, concrete cutters & vibrators. Request FOB pricing.'
+        $catDisplayH1 = 'Plate Compactors, Tamping Rammers & Concrete Equipment'
+      }
+      $catHeroSub  = 'Compare 12 engine-driven jobsite machines for contractors and rental fleets: forward & reversible plate compactors (10–50 kN / 2,250–11,240 lbf), RM80 tamping rammer (88 kg / 194 lbs), 580–1,000 mm power trowels, 400–500 mm concrete road cutters, and 28–60 mm concrete vibrators—powered by GX160–GX420, Robin EY20/EH12, or 178F–192F diesel engines.'
+      $catHeroCtas = @"
+    <div class="hero-actions" style="margin-top:20px;">
+      <a href="#con-catalog" class="pill-btn pill-dark">Filter All 12 Models ↓</a>
+      <a href="#con-compare" class="pill-btn pill-outline-dark">Compare All 12 Specs</a>
+      <a href="$p/guides/tamping-rammer-vs-plate-compactor/" class="pill-btn pill-outline-dark">Rammer vs. Plate Guide ›</a>
+      <a href="#con-rfq" class="pill-btn pill-outline-dark">Request Rental/OEM Quote</a>
+    </div>
+"@
+      $catAfterMain = @"
+  <script>
+  (function(){
+    var pills = document.querySelectorAll('.con-filter-pill');
+    var cards = document.querySelectorAll('#con-catalog .cat-card');
+    var search = document.getElementById('catalogSearch');
+    var activeTag = 'all';
+    function applyConFilter(){
+      var q = search ? (search.value || '').trim().toLowerCase() : '';
+      cards.forEach(function(c){
+        var tags = (c.getAttribute('data-con-tags') || '').split(/\s+/);
+        var txt = (c.getAttribute('data-search') || '').toLowerCase();
+        var okTag = (activeTag === 'all') || (tags.indexOf(activeTag) !== -1);
+        var okQ = (!q) || (txt.indexOf(q) !== -1);
+        c.style.display = (okTag && okQ) ? '' : 'none';
+      });
+    }
+    pills.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        activeTag = btn.getAttribute('data-cf') || 'all';
+        pills.forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        applyConFilter();
+      });
+    });
+    if (search) search.addEventListener('input', applyConFilter);
+  })();
+  </script>
+  <section class="pdp-section" id="con-selection" style="max-width:1280px;margin:0 auto;padding:48px 24px 16px;">
+    <h2>Jobsite Selection Criteria (Metric &amp; Imperial Specs)</h2>
+    <p style="color:#525252;max-width:860px;margin-bottom:24px;">Match your equipment to soil cohesion, slab finishing, or road-cutting requirements—or read our <a href="$p/guides/tamping-rammer-vs-plate-compactor/" class="text-link">Tamping Rammer vs. Plate Compactor Guide</a>.</p>
+    <div class="logistics-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">
+      <div class="log-box"><small>Soil &amp; Workflow Fit</small><strong>5 Jobsite Categories</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">Cohesive trench ramming (RM80), granular/asphalt plates (6 models), slab trowels, cutters &amp; vibrators.</span></div>
+      <div class="log-box"><small>Impact Force (kN · lbf)</small><strong>10 – 50 kN</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">2,250 – 11,240 lbf across 60–305 kg (132–672 lbs) forward &amp; reversible compactors.</span></div>
+      <div class="log-box"><small>Multi-Engine Support</small><strong>Gas &amp; Diesel</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">GX160/GX200/GX390/GX420, Robin EY20/EH12, or 178F/186F/192F diesel—all-day remote runtime.</span></div>
+      <div class="log-box"><small>Asphalt &amp; Coupling Options</small><strong>Water Tank &amp; 5 Couplings</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">FSHC-90T asphalt water tank, 35 L cutter tanks, and Pin / Butterfly / Dynapac / Japan / Malaysia vibrator shafts.</span></div>
+      <div class="log-box"><small>20GP Rental Fleet Loading</small><strong>36 – 108 pcs / 20GP</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">108 forward plates, 55–60 heavy reversible plates, or 36 concrete cutters per 20GP container.</span></div>
+    </div>
+  </section>
+
+  <section class="pdp-section" id="con-compare" style="max-width:1280px;margin:0 auto;padding:36px 24px 16px;">
+    <h2>All 12 Construction &amp; Concrete Machines Specification Comparison</h2>
+    <p style="color:#525252;max-width:860px;margin-bottom:20px;">Compare impact force (kN &amp; lbf), plate/blade/head size (mm &amp; inches), operating weight (kg &amp; lbs), engine options, and 20GP container loading.</p>
+    <div style="overflow-x:auto;">
+      <table class="spec-sheet">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Equipment Type</th>
+            <th>Force / Size</th>
+            <th>Plate / Blade / Head</th>
+            <th>Engine Options</th>
+            <th>Weight (kg · lbs)</th>
+            <th>20GP Qty</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="$p/products/construction-machinery/rm80/" class="text-link"><strong>RM80</strong></a></td><td>Tamping Rammer</td><td>~10 kN (1,000 kg / 2,200 lbf) · 450–650 BPM</td><td>300 &times; 310 mm (11.8&quot; &times; 12.2&quot;)</td><td>GX160 / EY20 / EH12 / GXR120</td><td>88 kg (194 lbs)</td><td>On request</td></tr>
+          <tr><td><a href="$p/products/construction-machinery/fshc-60/" class="text-link"><strong>FSHC-60</strong></a></td><td>Forward Plate</td><td>10 kN (2,250 lbf) · 5,600 VPM</td><td>510 &times; 350 mm (20&quot; &times; 13.8&quot;)</td><td>GX160 / EY20</td><td>60 kg (132 lbs)</td><td>108 pcs</td></tr>
+          <tr><td><a href="$p/products/construction-machinery/fshc-90/" class="text-link"><strong>FSHC-90</strong></a></td><td>Forward Plate</td><td>13 kN (2,920 lbf) · 5,600 VPM</td><td>550 &times; 420 mm (21.6&quot; &times; 16.5&quot;)</td><td>GX160 / EY20</td><td>85 kg (187 lbs)</td><td>108 pcs</td></tr>
+          <tr><td><a href="$p/products/construction-machinery/fshc-90t/" class="text-link"><strong>FSHC-90T</strong></a></td><td>Forward Plate (Water Tank)</td><td>13 kN (2,920 lbf) · 5,600 VPM</td><td>550 &times; 420 mm (21.6&quot; &times; 16.5&quot;)</td><td>GX160 / EY20</td><td>85 kg (187 lbs)</td><td>108 pcs</td></tr>
+          <tr><td><a href="$p/products/construction-machinery/fshc-100/" class="text-link"><strong>FSHC-100</strong></a></td><td>Forward Plate</td><td>20 kN (4,500 lbf) · 5,600 VPM</td><td>610 &times; 460 mm (24&quot; &times; 18.1&quot;)</td><td>GX160 / EY20</td><td>97 kg (214 lbs)</td><td>108 pcs</td></tr>
+          <tr><td><a href="$p/products/construction-machinery/fshc-160/" class="text-link"><strong>FSHC-160</strong></a></td><td>Reversible Plate</td><td><strong>35 kN (7,870 lbf)</strong> · 3,840 VPM</td><td>690 &times; 480 mm (27.2&quot; &times; 18.9&quot;)</td><td>GX390 / 178F / 186F Diesel</td><td>160 kg (353 lbs)</td><td>60 pcs</td></tr>
+          <tr><td><a href="$p/products/construction-machinery/fshc-330/" class="text-link"><strong>FSHC-330</strong></a></td><td>Reversible Plate</td><td><strong>50 kN (11,240 lbf)</strong> · 3,600 VPM</td><td>900 &times; 680 mm (35.4&quot; &times; 26.8&quot;)</td><td>GX420 / 186F / 192F Diesel</td><td>305 kg (672 lbs)</td><td>55 pcs</td></tr>
+          <tr><td><a href="$p/products/construction-machinery/fshs60/" class="text-link"><strong>FSHS60</strong></a></td><td>Power Trowel (Edging)</td><td>60–100 rpm · 4 Blades</td><td>580 mm (23&quot;) Dia.</td><td>EY20 5HP / GX200 6.5HP</td><td>65 kg (143 lbs)</td><td>On request</td></tr>
+          <tr><td><a href="$p/products/construction-machinery/fshs100/" class="text-link"><strong>FSHS100</strong></a></td><td>Power Trowel (Slab)</td><td>50–130 rpm · 4 Blades</td><td>1,000 mm (39&quot;) Dia.</td><td>EY20 5HP / GX200 6.5HP</td><td>80 kg (176 lbs)</td><td>On request</td></tr>
+          <tr><td><a href="$p/products/construction-machinery/fshct400/" class="text-link"><strong>FSHCT400</strong></a></td><td>Concrete Road Cutter</td><td>17 cm (6.7&quot;) Max Cut · 35 L Tank</td><td>30–40 cm (12&quot;–16&quot;) Blade</td><td>FSH390 13HP Gas / FSH186F 10HP Diesel</td><td>130 kg (287 lbs)</td><td>36 pcs</td></tr>
+          <tr><td><a href="$p/products/construction-machinery/fshct500/" class="text-link"><strong>FSHCT500</strong></a></td><td>Concrete Road Cutter</td><td>18 cm (7.1&quot;) Max Cut · 35 L Tank</td><td>45–50 cm (16&quot;–18&quot;) Blade</td><td>FSH390 13HP Gas / FSH186F 10HP Diesel</td><td>145 kg (320 lbs)</td><td>36 pcs</td></tr>
+          <tr><td><a href="$p/products/construction-machinery/fshv-series/" class="text-link"><strong>FSHV-SERIES</strong></a></td><td>Concrete Vibrator</td><td>9,800–12,000 VPM · 6 m Shaft</td><td>28 / 32 / 38 / 45 / 50 / 60 mm</td><td>FSH20-A / FSH160</td><td>22 kg (48 lbs) Drive</td><td>High</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pdp-section" id="con-rfq" style="max-width:1280px;margin:0 auto;padding:36px 24px 16px;">
+    <div class="dl-bar" style="align-items:flex-start;flex-direction:column;gap:16px;">
+      <div>
+        <h2 style="font-size:22px;margin-bottom:8px;">Request Contractor &amp; Rental-Fleet Factory Pricing</h2>
+        <p style="font-size:14px;color:#525252;margin-bottom:10px;">Include four specifications for matched datasheets, mixed 20GP/40HQ loading plans, and FOB quotes within 24 hours:</p>
+        <ul style="margin:0 0 4px 18px;font-size:14px;color:#262626;line-height:1.7;">
+          <li><strong>Equipment Mix</strong>: Rammers, Forward/Reversible Compactors (kN class), Power Trowels, Cutters, or Vibrators</li>
+          <li><strong>Engine Specification</strong>: FUJIHENG OEM GX/EY20-class gasoline, air-cooled diesel (178F–192F), or engine-less chassis</li>
+          <li><strong>Jobsite Accessories</strong>: Asphalt water tank (FSHC-90T), wheel kit, spare trowel blades, or vibrator coupling type (Pin / Butterfly / Dynapac / Japan / Malaysia)</li>
+          <li><strong>Destination Port &amp; Container Qty</strong> (mixed-SKU 20GP / 40HQ &amp; OEM frame colors supported)</li>
+        </ul>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="pill-btn pill-dark add-quote" data-id="CONSTRUCTION-RFQ" data-name="Construction &amp; Concrete Equipment Factory Quote" data-spec="Provide Models, Engine Type, Accessories &amp; Port">Request Construction Quote</button>
+        <a href="$p/contact/" class="pill-btn pill-outline-dark">Contact Export Team</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pdp-section" id="con-faq" style="max-width:1280px;margin:0 auto;padding:32px 24px 64px;">
+    <h2>Construction Equipment FAQs</h2>
+    <div style="display:grid;gap:16px;margin-top:16px;">
+      <div class="log-box" style="text-align:left;padding:20px 22px;">
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">When should I use the RM80 tamping rammer vs. an FSHC plate compactor?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Use the <a href="$p/products/construction-machinery/rm80/" class="text-link">RM80 tamping rammer</a> (88 kg, ~10 kN / 2,200 lbf, 300&times;310 mm shoe) for cohesive clay soils, narrow utility trenches, and foundation backfills. Use <a href="$p/products/construction-machinery/fshc-60/" class="text-link">FSHC-60</a>–<a href="$p/products/construction-machinery/fshc-330/" class="text-link">FSHC-330</a> plate compactors (10–50 kN / 2,250–11,240 lbf) for granular sand, gravel sub-bases, pavers, and asphalt patching (<a href="$p/products/construction-machinery/fshc-90t/" class="text-link">FSHC-90T</a> with water tank).</p>
+      </div>
+      <div class="log-box" style="text-align:left;padding:20px 22px;">
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">Which vibrator poker couplings does FUJIHENG FSHV-SERIES support?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Our <a href="$p/products/construction-machinery/fshv-series/" class="text-link">FSHV-SERIES</a> drive units (22 kg, FSH20-A / FSH160 engine) ship with all five regional quick-coupling standards—Pin Type, Butterfly, Dynapac, Japan (hex), and Malaysia—paired with 28, 32, 38, 45, 50, or 60 mm poker heads on 6 m flexible shafts.</p>
+      </div>
+      <div class="log-box" style="text-align:left;padding:20px 22px;">
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">Can rental fleets order gasoline or diesel options across compactors and cutters?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Yes. Heavy reversible compactors (<a href="$p/products/construction-machinery/fshc-160/" class="text-link">FSHC-160</a> 35 kN &amp; <a href="$p/products/construction-machinery/fshc-330/" class="text-link">FSHC-330</a> 50 kN) and concrete cutters (<a href="$p/products/construction-machinery/fshct400/" class="text-link">FSHCT400</a> &amp; <a href="$p/products/construction-machinery/fshct500/" class="text-link">FSHCT500</a>) are available with both gasoline (GX390/GX420 class) and air-cooled diesel (178F/186F/192F) engines.</p>
+      </div>
+    </div>
+  </section>
+"@
+      $catFaqLd = ',{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When should I use the RM80 tamping rammer vs. an FSHC plate compactor?","acceptedAnswer":{"@type":"Answer","text":"Use the RM80 tamping rammer (88 kg, ~10 kN / 2,200 lbf) for cohesive clay soils, narrow utility trenches, and foundation backfills. Use FSHC-60 through FSHC-330 plate compactors (10-50 kN / 2,250-11,240 lbf) for granular sand, gravel sub-bases, pavers, and asphalt."}},{"@type":"Question","name":"Which vibrator poker couplings does FUJIHENG FSHV-SERIES support?","acceptedAnswer":{"@type":"Answer","text":"FSHV-SERIES concrete vibrators support Pin Type, Butterfly, Dynapac, Japan, and Malaysia couplings with 28 to 60 mm poker heads and 6 m flexible shafts."}},{"@type":"Question","name":"Can rental fleets order gasoline or diesel options across compactors and cutters?","acceptedAnswer":{"@type":"Answer","text":"Yes. Heavy reversible plate compactors (FSHC-160 35 kN, FSHC-330 50 kN) and concrete cutters (FSHCT400, FSHCT500) offer both gasoline (GX390/GX420 class) and air-cooled diesel (178F/186F/192F) engines."}}]}'
     }
 
     $catGuideStrip = if ($mainCat -eq 'water-pumps') {
@@ -1957,8 +2116,10 @@ $homeNewsRows
       "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;`"><strong>OEM Replacement Guides:</strong> <a href=`"$p/guides/ey20-engine-replacement/`" class=`"text-link`">Robin EY20 Shaft &amp; Mounting Guide ›</a> <a href=`"$p/guides/gx160-vs-186f/`" class=`"text-link`">GX160 (163cc / 5.5HP) vs. 186FA Diesel ›</a> <a href=`"$p/guides/how-to-choose-a-5-5-hp-engine/`" class=`"text-link`">163cc 5.5HP OEM Spec Checklist ›</a></div>"
     } elseif ($mainCat -eq 'agricultural-machinery') {
       "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>Selection Guide:</strong> <a href=`"$p/guides/power-tiller-vs-walking-tractor/`" class=`"text-link`">Rotary Power Tiller (5–13 HP) vs. 18HP Diesel Walking Tractor ›</a> <a href=`"$p/products/agricultural-machinery/fsh-18l/`" class=`"text-link`">Flagship FSH-18L 18HP Walking Tractor ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"AGR-LIST-RFQ`" data-name=`"Power Tillers &amp; Walking Tractor Quote`" data-spec=`"Specify HP, Fuel, Tilling Width &amp; 40HQ Qty`">Request Factory Quote</button></div>"
+    } elseif ($mainCat -eq 'construction-machinery') {
+      "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>Jobsite Guides:</strong> <a href=`"$p/guides/tamping-rammer-vs-plate-compactor/`" class=`"text-link`">Tamping Rammer vs. Plate Compactor (Soil &amp; kN Guide) ›</a> <a href=`"$p/products/construction-machinery/rm80/`" class=`"text-link`">RM80 Tamping Rammer ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"CON-LIST-RFQ`" data-name=`"Construction Compactors &amp; Concrete Quote`" data-spec=`"Specify kN Class, Engine &amp; 20GP Qty`">Request Factory Quote</button></div>"
     } else { '' }
-    $mainCatalogId = if ($mainCat -eq 'water-pumps') { 'pump-catalog' } elseif ($mainCat -eq 'generators') { 'gen-catalog' } elseif ($mainCat -eq 'agricultural-machinery') { 'agr-catalog' } else { 'category-catalog' }
+    $mainCatalogId = if ($mainCat -eq 'water-pumps') { 'pump-catalog' } elseif ($mainCat -eq 'generators') { 'gen-catalog' } elseif ($mainCat -eq 'agricultural-machinery') { 'agr-catalog' } elseif ($mainCat -eq 'construction-machinery') { 'con-catalog' } else { 'category-catalog' }
     $catSearchPh = if ($mainCat -eq 'generators') {
       if ($L.code -eq 'es') { 'Buscar modelo, GLP, LPG, NG, kW, silencioso, inverter...' } elseif ($L.code -eq 'pt') { 'Buscar modelo, GLP, LPG, NG, kW, silencioso, inverter...' } else { 'Search model, LPG, NG, tri-fuel, kW, silent, inverter...' }
     } else { $L.ui.searchPh }
@@ -2139,6 +2300,12 @@ $homeNewsRows
       title = 'Power Tiller vs. 18HP Diesel Walking Tractor Guide | FUJIHENG'
       h1 = 'Rotary Power Tiller (5–13 HP) vs. 18HP Diesel Walking Tractor: How to Choose'
       description = 'Compare mid-tine rotary power tillers (100–135 cm, 75–125 kg) against the 18HP ZS1105 walking tractor (600 mm rotavator, 6F+2R gears) by soil and farm size.'
+    },
+    [pscustomobject]@{
+      path = '/guides/tamping-rammer-vs-plate-compactor'
+      title = 'Tamping Rammer vs. Plate Compactor (Soil & kN Guide) | FUJIHENG'
+      h1 = 'Tamping Rammer vs. Plate Compactor: Soil Type, Impact Force & 20GP Guide'
+      description = 'Choose between an 88 kg tamping rammer (RM80) and 10–50 kN forward or reversible plate compactors by soil cohesion, trench width, and 20GP loading.'
     }
   )
   $allGuides = @($guides) + @($extraGuides)
@@ -2480,6 +2647,37 @@ $homeNewsRows
       <li><strong>Dual-Purpose Heavy Farming &amp; Hauling (18 HP Water-Cooled Diesel)</strong>: <a href="$p/products/agricultural-machinery/fsh-18l/" class="text-link">FSH-18L 18HP Walking Tractor</a> with ZS1105 engine and 600 mm rotavator.</li>
     </ul>
     <p>Compare all 9 models side-by-side on our <a href="$p/products/agricultural-machinery/" class="text-link">5–18 HP Power Tillers &amp; Diesel Walking Tractors</a> catalog page.</p>
+"@
+    } elseif ($g.path -eq '/guides/tamping-rammer-vs-plate-compactor') {
+      if ($L.code -eq 'es') {
+        $gTitle = 'Apisonadora (Bailarina) vs. Plancha Compactadora | FUJIHENG'
+        $gH1    = 'Apisonadora vs. Plancha Compactadora (10–50 kN): Guía por Tipo de Suelo'
+        $gDesc  = 'Elija entre apisonadora RM80 (88 kg, arcilla y zanjas) o planchas compactadoras de 10 a 50 kN (grava, arena y asfalto) con carga 20GP.'
+      } elseif ($L.code -eq 'pt') {
+        $gTitle = 'Compactador de Percussão vs. Placa Vibratória | FUJIHENG'
+        $gH1    = 'Compactador de Percussão vs. Placa Vibratória (10–50 kN): Guia de Solo'
+        $gDesc  = 'Escolha entre o compactador RM80 (88 kg, argila e valas) e placas vibratórias de 10 a 50 kN (brita, areia e asfalto) com carga 20GP.'
+      } else {
+        $gTitle = 'Tamping Rammer vs. Plate Compactor (Soil & kN Guide) | FUJIHENG'
+        $gH1    = 'Tamping Rammer vs. Plate Compactor: Soil Type, Impact Force & 20GP Guide'
+        $gDesc  = 'Choose between an 88 kg tamping rammer (RM80) and 10–50 kN forward or reversible plate compactors by soil cohesion, trench width, and 20GP loading.'
+      }
+      $gExtra = @"
+    <h2>Quick Answer: Match Compaction Machine to Soil Type</h2>
+    <p>Choosing the wrong compaction tool wastes fuel and fails density tests. The rule on every jobsite is simple: <strong>use a Tamping Rammer (Jumping Jack) for cohesive clay soils and narrow trenches</strong>, and <strong>use a Vibratory Plate Compactor for granular sand, crushed gravel sub-bases, pavers, and asphalt</strong>. Compare all 12 FUJIHENG jobsite models on our <a href="$p/products/construction-machinery/" class="text-link">Plate Compactors, Tamping Rammers &amp; Concrete Equipment</a> page.</p>
+    <table class="spec-sheet" style="margin:24px 0;">
+      <thead><tr><th>Compaction Class</th><th>Best Soil / Surface</th><th>Impact Force (kN · lbf)</th><th>Weight &amp; 20GP Qty</th><th>FUJIHENG Models</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Tamping Rammer (Jumping Jack)</strong></td><td>Cohesive clay, silt, narrow utility trenches &amp; pipe backfills</td><td>~10 kN (1,000 kg / 2,200 lbf) · 450–650 BPM</td><td>88 kg (194 lbs)</td><td><a href="$p/products/construction-machinery/rm80/" class="text-link">RM80</a> (GX160 / EY20 / EH12)</td></tr>
+        <tr><td><strong>Forward Plate Compactor (Light–Med)</strong></td><td>Granular sand, gravel, patio pavers, light asphalt patching</td><td>10 – 20 kN (2,250 – 4,500 lbf) · 5,600 VPM</td><td>60 – 97 kg · <strong>108 pcs / 20GP</strong></td><td><a href="$p/products/construction-machinery/fshc-60/" class="text-link">FSHC-60</a> · <a href="$p/products/construction-machinery/fshc-90/" class="text-link">FSHC-90</a> · <a href="$p/products/construction-machinery/fshc-90t/" class="text-link">FSHC-90T (Water Tank)</a> · <a href="$p/products/construction-machinery/fshc-100/" class="text-link">FSHC-100</a></td></tr>
+        <tr><td><strong>Reversible / Bidirectional Plate (Heavy)</strong></td><td>Deep road sub-bases, heavy foundations, large trenches without turning</td><td><strong>35 – 50 kN (7,870 – 11,240 lbf)</strong> · 3,600–3,840 VPM</td><td>160 – 305 kg · <strong>55 – 60 pcs / 20GP</strong></td><td><a href="$p/products/construction-machinery/fshc-160/" class="text-link">FSHC-160 (35 kN)</a> · <a href="$p/products/construction-machinery/fshc-330/" class="text-link">FSHC-330 (50 kN)</a></td></tr>
+      </tbody>
+    </table>
+    <h2>Complete Concrete Slab &amp; Roadworks Fleet</h2>
+    <ul>
+      <li><strong>Asphalt Patching</strong>: Specify <a href="$p/products/construction-machinery/fshc-90t/" class="text-link">FSHC-90T</a> with a gravity-fed water tank to keep hot asphalt from sticking to the base plate.</li>
+      <li><strong>Slab Finishing &amp; Sawing</strong>: Pair compaction fleets with our <a href="$p/products/construction-machinery/fshs60/" class="text-link">FSHS60</a> / <a href="$p/products/construction-machinery/fshs100/" class="text-link">FSHS100</a> power trowels, <a href="$p/products/construction-machinery/fshct400/" class="text-link">FSHCT400</a> / <a href="$p/products/construction-machinery/fshct500/" class="text-link">FSHCT500</a> road cutters (35 L water tank, 36 pcs/20GP), and <a href="$p/products/construction-machinery/fshv-series/" class="text-link">FSHV-SERIES</a> concrete vibrators.</li>
+    </ul>
 "@
     } else {
       $gTitle = 'Buying from a Chinese Engine Manufacturer: 7-Point Audit Checklist | FUJIHENG'
@@ -3638,6 +3836,7 @@ Write-DistFile 'llms.txt' @"
 - [Generator Noise (dB) & Runtime Chart (1.2 kVA – 18 kW)]($($cfg.domain)/guides/generator-fuel-consumption-and-noise-chart/)
 - [Silent vs. Open-Frame Diesel Generators & 20GP Loading]($($cfg.domain)/guides/silent-vs-open-frame-diesel-generators/)
 - [Rotary Power Tiller (5–13 HP) vs. 18HP Diesel Walking Tractor Guide]($($cfg.domain)/guides/power-tiller-vs-walking-tractor/)
+- [Tamping Rammer vs. Plate Compactor (Soil & kN Guide)]($($cfg.domain)/guides/tamping-rammer-vs-plate-compactor/)
 - [OEM Customization & Private Label]($($cfg.domain)/customization/)
 - [Manufacturing, Automated Lines & Certifications]($($cfg.domain)/certifications/)
 - [Direct Factory RFQ & Contact]($($cfg.domain)/contact/)

@@ -39,6 +39,7 @@
 - [Generator Noise (dB) & Runtime Chart (1.2 kVA – 18 kW)](https://fujihengpower.com/guides/generator-fuel-consumption-and-noise-chart/)
 - [Silent vs. Open-Frame Diesel Generators & 20GP Loading](https://fujihengpower.com/guides/silent-vs-open-frame-diesel-generators/)
 - [Rotary Power Tiller (5–13 HP) vs. 18HP Diesel Walking Tractor Guide](https://fujihengpower.com/guides/power-tiller-vs-walking-tractor/)
+- [Tamping Rammer vs. Plate Compactor (Soil & kN Guide)](https://fujihengpower.com/guides/tamping-rammer-vs-plate-compactor/)
 - [OEM Customization & Private Label](https://fujihengpower.com/customization/)
 - [Manufacturing, Automated Lines & Certifications](https://fujihengpower.com/certifications/)
 - [Direct Factory RFQ & Contact](https://fujihengpower.com/contact/)
