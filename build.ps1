@@ -1205,6 +1205,57 @@ $homeNewsRows
     </div>
   </section>
 
+  <!-- 30-SECOND EQUIPMENT QUICK-MATCH + BUYER FAQ -->
+  <section style="background:#f7f8fa;padding:56px 24px 48px;border-top:1px solid #e5e7eb;">
+    <div class="container-narrow">
+      <div class="honda-sec-head" style="margin-bottom:24px;">
+        <span class="honda-kicker">30-SECOND FACTORY QUICK-MATCH</span>
+        <h2>$(if($L.code -eq 'es'){'Encuentre su Maquinaria en 30 Segundos'}elseif($L.code -eq 'pt'){'Encontre sua Máquina em 30 Segundos'}else{'Find the Right Export Model in 30 Seconds'})</h2>
+      </div>
+      <div class="logistics-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:36px;">
+        <div class="log-box" style="background:#fff;text-align:left;padding:20px;">
+          <small>50 / 60 Hz · 4 FUELS</small>
+          <strong style="display:block;margin:4px 0 8px;">Need Generator Sizing?</strong>
+          <p style="font-size:13px;color:#525252;line-height:1.55;margin:0 0 12px;">Match kW/kVA, Gasoline / LPG / NG / Diesel, 50/60 Hz &amp; altitude in 30 seconds.</p>
+          <a href="$p/generator-sizing-calculator/" class="text-link">Open Sizing Calculator ›</a>
+        </div>
+        <div class="log-box" style="background:#fff;text-align:left;padding:20px;">
+          <small>2–6 INCH · UP TO 105 M</small>
+          <strong style="display:block;margin:4px 0 8px;">Irrigation or Drainage?</strong>
+          <p style="font-size:13px;color:#525252;line-height:1.55;margin:0 0 12px;">Compare 12 gasoline &amp; diesel water pumps (30–160 m&sup3;/h) and cast-iron high-head units.</p>
+          <a href="$p/products/water-pumps/" class="text-link">Compare 12 Water Pumps ›</a>
+        </div>
+        <div class="log-box" style="background:#fff;text-align:left;padding:20px;">
+          <small>GX160 · EY20 · 186FA</small>
+          <strong style="display:block;margin:4px 0 8px;">OEM Engine Replacement?</strong>
+          <p style="font-size:13px;color:#525252;line-height:1.55;margin:0 0 12px;">Direct mounting footprints (5.0–36 HP) with keyed, tapered, or threaded PTO shafts.</p>
+          <a href="$p/products/engines/" class="text-link">Browse 32 Engines ›</a>
+        </div>
+        <div class="log-box" style="background:#fff;text-align:left;padding:20px;">
+          <small>60HZ · 50HZ · TRI-FUEL</small>
+          <strong style="display:block;margin:4px 0 8px;">Importing by Region?</strong>
+          <p style="font-size:13px;color:#525252;line-height:1.55;margin:0 0 12px;">Dedicated export specs for <a href="$p/markets/60hz-generators-latin-america/" class="text-link">Latin America 60Hz</a>, <a href="$p/markets/50hz-generators-europe-africa/" class="text-link">Europe/Africa 50Hz</a> &amp; <a href="$p/markets/tri-fuel-lpg-ng-generators-north-america/" class="text-link">North America LPG/NG</a>.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:20px;font-weight:700;margin-bottom:14px;">$(if($L.code -eq 'es'){'Preguntas Frecuentes de Importadores'}elseif($L.code -eq 'pt'){'Perguntas Frequentes de Importadores'}else{'Straight Answers for Export Buyers'})</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">
+        <div class="log-box" style="background:#fff;text-align:left;padding:18px 20px;">
+          <strong style="display:block;font-size:14.5px;margin-bottom:5px;">Can we mix engines, generators, pumps &amp; tillers in one container?</strong>
+          <p style="font-size:13px;color:#525252;line-height:1.6;margin:0;">Yes. Mixed-SKU 20GP and 40HQ containers ship FOB Shanghai/Ningbo in 15–25 days with custom carton printing and 2% free wear parts.</p>
+        </div>
+        <div class="log-box" style="background:#fff;text-align:left;padding:18px 20px;">
+          <strong style="display:block;font-size:14.5px;margin-bottom:5px;">Do generators support LPG, Natural Gas (NG), and 50/60 Hz?</strong>
+          <p style="font-size:13px;color:#525252;line-height:1.6;margin:0;">Yes. Inverter and AVR sets offer Tri-Fuel (Gasoline/LPG/NG) kits; all 31 generators build for 60Hz Americas or 50Hz Europe/Africa voltages.</p>
+        </div>
+        <div class="log-box" style="background:#fff;text-align:left;padding:18px 20px;">
+          <strong style="display:block;font-size:14.5px;margin-bottom:5px;">How does FUJIHENG verify quality before shipment?</strong>
+          <p style="font-size:13px;color:#525252;line-height:1.6;margin:0;">ISO 9001 &amp; SGS verified Yancheng factory with 100% PLC dynamic load-bank testing (0%–110% overload) and 5-year spare parts supply.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CLEAN BOTTOM FACTORY CTA STRIP -->
   <section style="background:var(--white);padding:16px 24px 72px;">
     <div class="container-narrow">
@@ -1235,7 +1286,7 @@ $homeNewsRows
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type":"Question","name":"What power machinery does Yancheng Fujiheng Power Machinery (FSH) manufacture?","acceptedAnswer":{"@type":"Answer","text":"Yancheng Fujiheng Power Machinery Co., Ltd. (est. 2011 in Yancheng, China) manufactures $($products.Count) export models across six lines: gasoline and diesel engines (5.0-36 HP), generator and welder sets (1.2-1,000 kW), engine-driven water pumps (up to 105 m head), construction compactors and rammers, agricultural power tillers, and commercial pressure washers."}},
+    {"@type":"Question","name":"What power machinery does Yancheng Fujiheng Power Machinery (FSH) manufacture?","acceptedAnswer":{"@type":"Answer","text":"Yancheng Fujiheng Power Machinery Co., Ltd. (est. 2011 in Yancheng, China) manufactures $($products.Count) export models across six lines: gasoline and diesel engines (5.0-36 HP), Gasoline/LPG/NG tri-fuel and diesel generator sets (0.8-20 kVA, 1.8-18 kW, plus 20-1,000 kW industrial), 2-6 inch water pumps (up to 105 m head), construction compactors and rammers, agricultural power tillers and 18HP walking tractors, and commercial pressure washers."}},
     {"@type":"Question","name":"Are Fujiheng engines compatible with Honda GX160, GX200, GX390, Yanmar 186FA, and Robin EY20 frames?","acceptedAnswer":{"@type":"Answer","text":"Yes. FSH160, FSH200, FSH390, FSH186FA, and FSH20-A match standard OEM mounting footprints with straight, tapered, or threaded PTO shaft options and CAD dimensional drawings on request."}},
     {"@type":"Question","name":"Can generators be factory-configured for 60Hz Americas and 50Hz European grids?","acceptedAnswer":{"@type":"Answer","text":"Yes. Alternators, breakers, and sockets are factory-configured for 110/220V and 127/220V 60Hz (Latin America and North America) and 230/400V 50Hz (Europe), with high-altitude carburetor kits available."}},
     {"@type":"Question","name":"What are the MOQ, container loading options, and lead times from Yancheng?","acceptedAnswer":{"@type":"Answer","text":"Mixed-SKU 20GP and 40HQ containers are supported (up to 750 FSH160 engines per 20GP or 72 FSH6500DS silent diesel generators per 40HQ), with 15–25 day standard lead time FOB Shanghai or Ningbo."}},
@@ -1691,7 +1742,7 @@ $homeNewsRows
     $catGuideStrip = if ($mainCat -eq 'water-pumps') {
       "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;`"><strong>Selection Guides:</strong> <a href=`"$p/guides/how-to-choose-a-water-pump-size/`" class=`"text-link`">How to Choose a Water Pump Size (2–6 Inch) ›</a> <a href=`"$p/guides/water-pump-total-head-vs-flow-rate/`" class=`"text-link`">Total Head vs. Flow Rate Guide ›</a></div>"
     } elseif ($mainCat -eq 'generators') {
-      "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>Exporter Sizing Guides:</strong> <a href=`"$p/guides/how-to-choose-a-diesel-generator/`" class=`"text-link`">60Hz &amp; 50Hz Standby Diesel Generator Guide ›</a> <a href=`"$p/high-power-generators/`" class=`"text-link`">20–1,000 kW Industrial Gensets ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"GEN-LIST-RFQ`" data-name=`"Gasoline, LPG, NG &amp; Diesel Generator Quote`" data-spec=`"50/60 Hz · Specify Fuel (Gas/LPG/NG/Diesel), kW &amp; Voltage`">Request Datasheets &amp; Quote</button></div>"
+      "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>Tools &amp; Guides:</strong> <a href=`"$p/generator-sizing-calculator/`" class=`"text-link`">50/60 Hz Sizing Calculator ›</a> <a href=`"$p/guides/lpg-vs-natural-gas-vs-gasoline-generators/`" class=`"text-link`">LPG vs. NG vs. Gasoline ›</a> <a href=`"$p/guides/silent-vs-open-frame-diesel-generators/`" class=`"text-link`">Silent vs. Open Diesel ›</a> <a href=`"$p/high-power-generators/`" class=`"text-link`">20–1,000 kW Industrial ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"GEN-LIST-RFQ`" data-name=`"Gasoline, LPG, NG &amp; Diesel Generator Quote`" data-spec=`"50/60 Hz · Specify Fuel (Gas/LPG/NG/Diesel), kW &amp; Voltage`">Request Datasheets &amp; Quote</button></div>"
     } elseif ($mainCat -eq 'engines') {
       "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;`"><strong>OEM Replacement Guides:</strong> <a href=`"$p/guides/ey20-engine-replacement/`" class=`"text-link`">Robin EY20 Shaft &amp; Mounting Guide ›</a> <a href=`"$p/guides/gx160-vs-186f/`" class=`"text-link`">GX160 (163cc / 5.5HP) vs. 186FA Diesel ›</a> <a href=`"$p/guides/how-to-choose-a-5-5-hp-engine/`" class=`"text-link`">163cc 5.5HP OEM Spec Checklist ›</a></div>"
     } else { '' }
@@ -1845,8 +1896,36 @@ $homeNewsRows
     if ($L.code -eq 'en') { Add-SitemapUrl $prod.path }
   }
 
-  # 5. GUIDES INDEX + 7 ENGINEERING GUIDES
-  $guideCards = ($guides | ForEach-Object {
+  # 5. GUIDES INDEX + 11 ENGINEERING GUIDES (7 BASE + 4 HIGH-INTENT B2B GUIDES)
+  $extraGuides = @(
+    [pscustomobject]@{
+      path = '/guides/lpg-vs-natural-gas-vs-gasoline-generators'
+      title = 'LPG vs. Natural Gas (NG) vs. Gasoline Generators | FUJIHENG'
+      h1 = 'LPG (Propane) vs. Natural Gas (NG) vs. Gasoline Generators: Tri-Fuel Guide'
+      description = 'Compare LPG, Natural Gas (NG), and Gasoline output, storage, fuel cost, and 50/60 Hz Tri-Fuel generator configurations across 1.2–20 kVA models.'
+    },
+    [pscustomobject]@{
+      path = '/guides/high-altitude-generator-engine-sizing'
+      title = 'High-Altitude Generator & Engine Sizing Guide | FUJIHENG'
+      h1 = 'High-Altitude Generator & Engine Derating Guide (1,000–4,000 m)'
+      description = 'Calculate altitude power loss (~3% per 300 m) for gasoline and diesel generators in Mexico City, Bogotá, Quito, and highland export markets.'
+    },
+    [pscustomobject]@{
+      path = '/guides/generator-fuel-consumption-and-noise-chart'
+      title = 'Generator Noise (dB) & Fuel Runtime Chart (1.2–18 kW) | FUJIHENG'
+      h1 = 'Generator Noise Levels (dB), Tank Capacity & Runtime Reference Chart'
+      description = 'Compare real 7m noise ratings (58–80 dB), fuel tanks, and continuous runtime across inverter, open-frame, and silent diesel generators.'
+    },
+    [pscustomobject]@{
+      path = '/guides/silent-vs-open-frame-diesel-generators'
+      title = 'Silent vs. Open-Frame Diesel Generators: 20GP Guide | FUJIHENG'
+      h1 = 'Silent vs. Open-Frame Diesel Generators: Noise, Weight & 20GP Loading'
+      description = 'Compare 72 dB silent canopy diesel sets against 77–80 dB open-frame sets: power output (1.8–18 kW), net weight, 20GP container qty, and B2B buyer fit.'
+    }
+  )
+  $allGuides = @($guides) + @($extraGuides)
+
+  $guideCards = ($allGuides | ForEach-Object {
     @"
       <article class="editorial-card">
         <div>
@@ -1859,19 +1938,23 @@ $homeNewsRows
 "@
   }) -join "`n"
 
-  $guidesIdxLd = New-InnerSchema $L 'CollectionPage' '/guides/' 'Engineering Buying Guides | FUJIHENG' 'Practical OEM selection guides for gasoline/diesel engines, silent generators, and water pumps.' @(@{n=$L.nav.home;u='/'},@{n=$L.nav.guides;u='/guides/'}) '/assets/images/mfg-dyno.jpg'
-  Write-DistFile "$p/guides/index.html" (Render-Layout $L '/guides/' 'Engineering Buying Guides | FUJIHENG' 'Practical OEM selection guides for gasoline/diesel engines, silent generators, and water pumps.' @"
+  $guidesIdxLd = New-InnerSchema $L 'CollectionPage' '/guides/' 'Engineering Buying Guides | FUJIHENG' 'Practical OEM selection guides for gasoline/diesel engines, tri-fuel LPG/NG & silent generators, and 2–6 inch water pumps.' @(@{n=$L.nav.home;u='/'},@{n=$L.nav.guides;u='/guides/'}) '/assets/images/mfg-dyno.jpg'
+  Write-DistFile "$p/guides/index.html" (Render-Layout $L '/guides/' 'Engineering Buying Guides | FUJIHENG' 'Practical OEM selection guides for gasoline/diesel engines, tri-fuel LPG/NG & silent generators, and 2–6 inch water pumps.' @"
   <section class="page-hero">
     <div class="breadcrumb"><a href="$($p)/">$($L.nav.home)</a> / $($L.nav.guides)</div>
-    <h1>Engineering & Buying Guides</h1>
-    <p>Technical checklists written for equipment OEMs, regional importers, and distributors across Latin America, North America, and Europe.</p>
+    <h1>Engineering &amp; Buying Guides</h1>
+    <p>Technical checklists, fuel &amp; noise charts, altitude derating tables, and OEM sizing guides for importers and distributors across Latin America, North America, Europe, and Africa.</p>
+    <div class="hero-actions" style="margin-top:20px;">
+      <a href="$p/generator-sizing-calculator/" class="pill-btn pill-dark">Try 50/60 Hz Generator Sizing Calculator ›</a>
+      <a href="$p/products/water-pumps/" class="pill-btn pill-outline-dark">2–6 Inch Water Pumps</a>
+    </div>
   </section>
   <section class="editorial-section"><div class="container-narrow"><h2 class="sr-only">OEM Buying &amp; Engineering Guides</h2><div class="editorial-grid">$guideCards</div></div></section>
 "@ $guidesIdxLd '' '/assets/images/mfg-dyno.jpg')
   $totalFiles++
   if ($L.code -eq 'en') { Add-SitemapUrl '/guides/' }
 
-  foreach ($g in $guides) {
+  foreach ($g in $allGuides) {
     $gTitle = $g.title
     $gH1    = $g.h1
     $gDesc  = $g.description
@@ -2014,6 +2097,136 @@ $homeNewsRows
     </ul>
     <p>Also read: <a href="$p/guides/how-to-choose-a-water-pump-size/" class="text-link">2, 3, 4 &amp; 6 Inch Water Pump Sizing Chart</a>.</p>
 "@
+    } elseif ($g.path -eq '/guides/lpg-vs-natural-gas-vs-gasoline-generators') {
+      if ($L.code -eq 'es') {
+        $gTitle = 'Generadores GLP (LPG) vs. Gas Natural (NG) y Gasolina | FUJIHENG'
+        $gH1    = 'GLP (Propano) vs. Gas Natural (NG) vs. Gasolina: Guía Tri-Combustible'
+        $gDesc  = 'Compare potencia, almacenamiento y costo entre GLP (LPG), Gas Natural (NG) y gasolina en generadores tri-combustible 50/60 Hz de 1.2 a 20 kVA.'
+      } elseif ($L.code -eq 'pt') {
+        $gTitle = 'Geradores GLP (LPG) vs. Gás Natural (NG) e Gasolina | FUJIHENG'
+        $gH1    = 'GLP (Propano) vs. Gás Natural (NG) vs. Gasolina: Guia Tri-Combustível'
+        $gDesc  = 'Compare potência, armazenagem e custo entre GLP (LPG), Gás Natural (NG) e gasolina em geradores tri-combustível 50/60 Hz de 1.2 a 20 kVA.'
+      } else {
+        $gTitle = 'LPG vs. Natural Gas (NG) vs. Gasoline Generators | FUJIHENG'
+        $gH1    = 'LPG (Propane) vs. Natural Gas (NG) vs. Gasoline Generators: Tri-Fuel Guide'
+        $gDesc  = 'Compare LPG, Natural Gas (NG), and Gasoline output, storage, fuel cost, and 50/60 Hz Tri-Fuel generator configurations across 1.2–20 kVA models.'
+      }
+      $gExtra = @"
+    <h2>Quick Answer: Which Fuel Should Importers Specify on Tri-Fuel Generators?</h2>
+    <p>A <strong>Tri-Fuel generator</strong> runs on <strong>Gasoline, LPG (bottled propane), or Natural Gas (piped NG)</strong> through a factory-fitted multi-fuel carburetor and regulator. For export distributors across North America, Latin America, and residential backup markets, stocking Tri-Fuel units solves all three customer fuel preferences with a single SKU. Browse all <a href="$p/products/generators/gasoline/" class="text-link">Gasoline &amp; Tri-Fuel (LPG / NG) Generators</a> or calculate your required kVA with our <a href="$p/generator-sizing-calculator/" class="text-link">50/60 Hz Generator Sizing Calculator</a>.</p>
+    <table class="spec-sheet" style="margin:24px 0;">
+      <thead><tr><th>Fuel Type</th><th>Relative Rated Output</th><th>Storage &amp; Shelf Life</th><th>Best Regional &amp; Buyer Fit</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Gasoline (Petrol)</strong></td><td>100% (Full nameplate kVA)</td><td>3–6 months (requires stabilizer)</td><td>Jobsites, mobile tools, max peak starting surge</td></tr>
+        <tr><td><strong>LPG (Propane Cylinders)</strong></td><td>~90–95% of gasoline output</td><td>Indefinite in sealed cylinders; clean burn</td><td>Storm backup across Americas &amp; LatAm, RV/off-grid, rural homes</td></tr>
+        <tr><td><strong>Natural Gas (Piped NG)</strong></td><td>~80–85% of gasoline output</td><td>Unlimited via municipal pipeline (no refilling)</td><td>Urban residential &amp; small-business standby backup</td></tr>
+      </tbody>
+    </table>
+    <h2>FUJIHENG Tri-Fuel (Gasoline / LPG / NG) Models (50 / 60 Hz)</h2>
+    <ul>
+      <li><strong>Quiet Tri-Fuel Inverter Series (58–66 dB @ 7 m, 1.2–9.5 kVA)</strong>: <a href="$p/products/generators/fsh1500i/" class="text-link">FSH1500i</a> (1.5 kVA), <a href="$p/products/generators/fsh2000i/" class="text-link">FSH2000i</a> (2.5 kVA), <a href="$p/products/generators/fsh3000i/" class="text-link">FSH3000i</a> (3.5 kVA), <a href="$p/products/generators/fsh5500ie/" class="text-link">FSH5500iE</a> (6.0 kVA), and <a href="$p/products/generators/fsh9000ie/" class="text-link">FSH9000iE</a> (9.5 kVA)—pure sine wave for electronics and residential standby.</li>
+      <li><strong>Tri-Fuel AVR Open-Frame Series (0.8–20 kVA)</strong>: Single-cylinder <a href="$p/products/generators/fsh2500/" class="text-link">FSH2500</a>, <a href="$p/products/generators/fsh3500/" class="text-link">FSH3500</a>, <a href="$p/products/generators/fsh6500/" class="text-link">FSH6500</a>, <a href="$p/products/generators/fsh8500/" class="text-link">FSH8500</a>, <a href="$p/products/generators/fsh10000/" class="text-link">FSH10000</a> and V-Twin <a href="$p/products/generators/fsh12000/" class="text-link">FSH12000</a>–<a href="$p/products/generators/fsh20000/" class="text-link">FSH20000</a>.</li>
+      <li><strong>Need Continuous Heavy Commercial Duty?</strong> Compare our <a href="$p/products/generators/diesel/" class="text-link">Open &amp; Silent Diesel Generators (1.8–18 kW)</a> or see <a href="$p/markets/tri-fuel-lpg-ng-generators-north-america/" class="text-link">Tri-Fuel Generators for North America</a>.</li>
+    </ul>
+"@
+    } elseif ($g.path -eq '/guides/high-altitude-generator-engine-sizing') {
+      if ($L.code -eq 'es') {
+        $gTitle = 'Guía de Generadores en Altura (1,000–4,000 m) | FUJIHENG'
+        $gH1    = 'Cálculo de Pérdida de Potencia por Altitud en Generadores y Motores'
+        $gDesc  = 'Calcule la pérdida de potencia por altitud (~3% cada 300 m) para generadores diésel y gasolina en Ciudad de México, Bogotá, Quito y zonas andinas.'
+      } elseif ($L.code -eq 'pt') {
+        $gTitle = 'Guia de Geradores em Altitude (1.000–4.000 m) | FUJIHENG'
+        $gH1    = 'Cálculo de Perda de Potência por Altitude em Geradores e Motores'
+        $gDesc  = 'Calcule a redução de potência por altitude (~3% a cada 300 m) para geradores a gasolina e diesel e escolha a potência correta.'
+      } else {
+        $gTitle = 'High-Altitude Generator & Engine Sizing Guide | FUJIHENG'
+        $gH1    = 'High-Altitude Generator & Engine Derating Guide (1,000–4,000 m)'
+        $gDesc  = 'Calculate altitude power loss (~3% per 300 m) for gasoline and diesel generators in Mexico City, Bogotá, Quito, and highland export markets.'
+      }
+      $gExtra = @"
+    <h2>Quick Answer: How Much Power Do Generators Lose at High Altitude?</h2>
+    <p>Naturally aspirated gasoline and diesel engines lose approximately <strong>3% to 3.5% of rated output for every 300 m (1,000 ft) above sea level</strong> due to lower oxygen density. At <strong>2,250 m (Mexico City)</strong> a generator delivers roughly <strong>76–78%</strong> of sea-level rating; at <strong>2,640 m (Bogotá)</strong> or <strong>2,850 m (Quito)</strong> output drops to <strong>70–74%</strong>. Always upsize your model or run our <a href="$p/generator-sizing-calculator/" class="text-link">Interactive Altitude-Corrected Sizing Calculator</a> before ordering.</p>
+    <table class="spec-sheet" style="margin:24px 0;">
+      <thead><tr><th>Elevation</th><th>Representative Markets</th><th>Approx. Derating</th><th>Real Output on a 6.5 kW Set</th><th>Recommended Step-Up Models</th></tr></thead>
+      <tbody>
+        <tr><td><strong>0 – 500 m</strong></td><td>Coastal LatAm, US Gulf, Europe</td><td>0% – 3%</td><td>6.3 – 6.5 kW</td><td><a href="$p/products/generators/fsh8500ds/" class="text-link">FSH8500DS</a> / <a href="$p/products/generators/fsh6500/" class="text-link">FSH6500</a></td></tr>
+        <tr><td><strong>1,500 m (5,000 ft)</strong></td><td>Medellín, Guadalajara, Denver</td><td>~15%</td><td>~5.5 kW</td><td><a href="$p/products/generators/fsh10000ds/" class="text-link">FSH10000DS</a> / <a href="$p/products/generators/fsh8500/" class="text-link">FSH8500</a></td></tr>
+        <tr><td><strong>2,250 – 2,650 m</strong></td><td>Mexico City, Bogotá, Toluca</td><td>~22% – 27%</td><td>~4.7 – 5.0 kW</td><td><a href="$p/products/generators/fsh11000ds/" class="text-link">FSH11000DS</a> / <a href="$p/products/generators/fsh12000s/" class="text-link">FSH12000S (V-Twin)</a></td></tr>
+        <tr><td><strong>2,850 – 3,650 m</strong></td><td>Quito, Cusco, La Paz</td><td>~29% – 36%</td><td>~4.1 – 4.6 kW</td><td><a href="$p/products/generators/fsh15000s/" class="text-link">FSH15000S</a> / <a href="$p/products/generators/fsh20000s/" class="text-link">FSH20000S</a> or <a href="$p/high-power-generators/" class="text-link">Turbocharged 20+ kW</a></td></tr>
+      </tbody>
+    </table>
+    <h2>3 Factory Adjustments to Specify on Highland Orders</h2>
+    <ol>
+      <li><strong>Upsize Rated kW/kVA by 25%–35%</strong> so continuous load stays below 80% of altitude-corrected output.</li>
+      <li><strong>High-Altitude Carburetor Jetting (Gasoline / LPG)</strong>: Request leaner main jets for engines operating above 1,500 m to prevent carbon fouling and hard starting.</li>
+      <li><strong>Turbocharged Diesel Above 2,500 m for Commercial Loads</strong>: Above 20 kW, our <a href="$p/high-power-generators/" class="text-link">Water-Cooled Turbocharged Diesel Gensets (20–1,000 kW)</a> retain significantly more power at high elevation. See also <a href="$p/markets/60hz-generators-latin-america/" class="text-link">60Hz Generators for Latin America</a>.</li>
+    </ol>
+"@
+    } elseif ($g.path -eq '/guides/generator-fuel-consumption-and-noise-chart') {
+      if ($L.code -eq 'es') {
+        $gTitle = 'Nivel de Ruido (dB) y Autonomía en Generadores 1.2–18 kW | FUJIHENG'
+        $gH1    = 'Tabla de Ruido (dB), Tanque y Autonomía de Generadores (1.2 kVA – 18 kW)'
+        $gDesc  = 'Compare niveles de ruido reales a 7 m (58–80 dB), capacidad de tanque y autonomía en generadores inverter, abiertos y diésel silenciosos.'
+      } elseif ($L.code -eq 'pt') {
+        $gTitle = 'Tabela de Ruído (dB) e Autonomia de Geradores 1.2–18 kW | FUJIHENG'
+        $gH1    = 'Tabela de Ruído (dB), Tanque e Autonomia de Geradores (1.2 kVA – 18 kW)'
+        $gDesc  = 'Compare níveis reais de ruído a 7 m (58–80 dB), capacidade de tanque e autonomia entre geradores inverter, abertos e diesel silenciosos.'
+      } else {
+        $gTitle = 'Generator Noise (dB) & Fuel Runtime Chart (1.2–18 kW) | FUJIHENG'
+        $gH1    = 'Generator Noise Levels (dB), Tank Capacity & Runtime Reference Chart'
+        $gDesc  = 'Compare real 7m noise ratings (58–80 dB), fuel tanks, and continuous runtime across inverter, open-frame, and silent diesel generators.'
+      }
+      $gExtra = @"
+    <h2>Verified Noise Levels (7 m) &amp; Fuel Tank Comparison</h2>
+    <p>Every 3 dB increase roughly doubles perceived acoustic energy. Comparing verified 7-meter noise ratings and tank capacities across FUJIHENG's <a href="$p/products/generators/" class="text-link">31 Generator Models</a> helps distributors match residential, commercial, and construction buyers accurately:</p>
+    <table class="spec-sheet" style="margin:24px 0;">
+      <thead><tr><th>Model &amp; Type</th><th>Rated / Max Output</th><th>Noise @ 7 m</th><th>Fuel Tank</th><th>Typical Continuous Runtime</th></tr></thead>
+      <tbody>
+        <tr><td><a href="$p/products/generators/fsh1500i/" class="text-link"><strong>FSH1500i</strong></a> (Tri-Fuel Inverter)</td><td>1.2 / 1.5 kVA</td><td><strong>58 dB(A)</strong></td><td>2.5 L</td><td>~4–6 h (eco throttle)</td></tr>
+        <tr><td><a href="$p/products/generators/fsh3000i/" class="text-link"><strong>FSH3000i</strong></a> (Tri-Fuel Inverter)</td><td>3.0 / 3.5 kVA</td><td><strong>63 dB(A)</strong></td><td>4.0 L</td><td>~5–7 h (eco throttle)</td></tr>
+        <tr><td><a href="$p/products/generators/fsh5500ie/" class="text-link"><strong>FSH5500iE</strong></a> (Tri-Fuel Inverter)</td><td>5.5 / 6.0 kVA</td><td><strong>64 dB(A)</strong></td><td>15 L</td><td>~8–10 h</td></tr>
+        <tr><td><a href="$p/products/generators/fsh9000ie/" class="text-link"><strong>FSH9000iE</strong></a> (Tri-Fuel Inverter)</td><td>9.0 / 9.5 kVA</td><td><strong>66 dB(A)</strong></td><td>26 L</td><td>~9–11 h</td></tr>
+        <tr><td><a href="$p/products/generators/fsh6500/" class="text-link"><strong>FSH6500</strong></a> (Gasoline / Tri-Fuel AVR)</td><td>5.0–5.5 / 6.5 kVA</td><td>Open Frame</td><td>25 L</td><td>~9–11 h</td></tr>
+        <tr><td><a href="$p/products/generators/fsh2000d-e/" class="text-link"><strong>FSH2000D/E</strong></a> (Open Diesel)</td><td>1.8–2.0 / 2.2 kW</td><td>77 dB(A)</td><td>12.5 L</td><td><strong>12–14 h</strong> (catalog spec)</td></tr>
+        <tr><td><a href="$p/products/generators/fsh6500d-e/" class="text-link"><strong>FSH6500D/E</strong></a> (Open Diesel)</td><td>4.6–5.0 / 5.5 kW</td><td>77 dB(A)</td><td>12.5 L</td><td>~7–9 h</td></tr>
+        <tr><td><a href="$p/products/generators/fsh6500ds/" class="text-link"><strong>FSH6500DS</strong></a> (Silent Diesel)</td><td>4.6–5.0 / 5.5 kW</td><td><strong>72 dB(A)</strong></td><td>15–16 L</td><td>~8–10 h</td></tr>
+        <tr><td><a href="$p/products/generators/fsh11000ds/" class="text-link"><strong>FSH11000DS</strong></a> (Silent Diesel)</td><td>9.0–9.5 / 10.5 kW</td><td><strong>72 dB(A)</strong></td><td>25 L</td><td>~9–11 h</td></tr>
+        <tr><td><a href="$p/products/generators/fsh20000s/" class="text-link"><strong>FSH20000S</strong></a> (V-Twin Silent Diesel)</td><td>16–17 / 18.0 kW</td><td>Silent Canopy</td><td>27 L</td><td>~7–8 h (commercial standby)</td></tr>
+      </tbody>
+    </table>
+    <p>Need help narrowing down by noise, fuel, and kW? Use our <a href="$p/generator-sizing-calculator/" class="text-link">Interactive 50/60 Hz Generator Sizing Calculator</a> or read <a href="$p/guides/silent-vs-open-frame-diesel-generators/" class="text-link">Silent vs. Open-Frame Diesel Generators</a>.</p>
+"@
+    } elseif ($g.path -eq '/guides/silent-vs-open-frame-diesel-generators') {
+      if ($L.code -eq 'es') {
+        $gTitle = 'Generadores Diésel Silenciosos vs. Abiertos (20GP) | FUJIHENG'
+        $gH1    = 'Generadores Diésel Silenciosos vs. Marco Abierto: Ruido, Peso y Carga 20GP'
+        $gDesc  = 'Compare generadores diésel cabinados 72 dB y abiertos 77–80 dB (1.8–18 kW): peso neto, unidades por contenedor 20GP y aplicaciones comerciales.'
+      } elseif ($L.code -eq 'pt') {
+        $gTitle = 'Geradores Diesel Silenciosos vs. Abertos (20GP) | FUJIHENG'
+        $gH1    = 'Geradores Diesel Silenciosos vs. Abertos: Ruído, Peso e Carga 20GP'
+        $gDesc  = 'Compare geradores diesel cabinados 72 dB e abertos 77–80 dB (1.8–18 kW): peso líquido, quantidade por contêiner 20GP e uso comercial.'
+      } else {
+        $gTitle = 'Silent vs. Open-Frame Diesel Generators: 20GP Guide | FUJIHENG'
+        $gH1    = 'Silent vs. Open-Frame Diesel Generators: Noise, Weight & 20GP Loading'
+        $gDesc  = 'Compare 72 dB silent canopy diesel sets against 77–80 dB open-frame sets: power output (1.8–18 kW), net weight, 20GP container qty, and B2B buyer fit.'
+      }
+      $gExtra = @"
+    <h2>Side-by-Side Comparison for Importers &amp; Distributors</h2>
+    <p>Both open-frame and silent canopy air-cooled diesel generators share the same core 170F–1100F / 2V88–2V95 direct-injection engines and 50/60 Hz copper-wound alternators. Your choice comes down to noise requirements, weather protection, and freight economics per 20GP container. Explore all 16 models on our <a href="$p/products/generators/diesel/" class="text-link">Diesel Generators Catalog</a>.</p>
+    <table class="spec-sheet" style="margin:24px 0;">
+      <thead><tr><th>Parameter</th><th>Open-Frame Diesel (FSH2000D/E – FSH10000D/E)</th><th>Silent Canopy Diesel (FSH6500DS – FSH20000S)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Power Range</strong></td><td>1.8 – 7.5 kW rated (up to 8.0 kW max)</td><td>4.6 – 17.0 kW rated (up to 18.0 kW max, V-Twin)</td></tr>
+        <tr><td><strong>Noise Level @ 7 m</strong></td><td>77 – 80 dB(A)</td><td><strong>72 dB(A)</strong> (acoustic foam canopy + enclosed muffler)</td></tr>
+        <tr><td><strong>Net Weight (5 kW Class)</strong></td><td>95 kg (<a href="$p/products/generators/fsh6500d-e/" class="text-link">FSH6500D/E</a>)</td><td>165 kg (<a href="$p/products/generators/fsh6500ds/" class="text-link">FSH6500DS</a>)</td></tr>
+        <tr><td><strong>20GP Container Loading</strong></td><td><strong>96 – 132 units / 20GP</strong> (lower ocean freight per unit)</td><td><strong>66 – 72 units / 20GP</strong> (higher retail margin per unit)</td></tr>
+        <tr><td><strong>Weather &amp; Site Durability</strong></td><td>Easy service access; best under shelter or on open jobsites</td><td>Rain-resistant steel canopy with wheels; ready for homes, shops &amp; telecom</td></tr>
+        <tr><td><strong>Flagship Models</strong></td><td><a href="$p/products/generators/fsh3500d-e/" class="text-link">FSH3500D/E</a> · <a href="$p/products/generators/fsh6500d-e/" class="text-link">FSH6500D/E</a> · <a href="$p/products/generators/fsh8500d-e/" class="text-link">FSH8500D/E</a> · <a href="$p/products/generators/fsh10000d-e/" class="text-link">FSH10000D/E</a></td><td><a href="$p/products/generators/fsh6500ds/" class="text-link">FSH6500DS</a> · <a href="$p/products/generators/fsh8500ds/" class="text-link">FSH8500DS</a> · <a href="$p/products/generators/fsh11000ds/" class="text-link">FSH11000DS</a> · <a href="$p/products/generators/fsh12000s/" class="text-link">FSH12000S</a> · <a href="$p/products/generators/fsh20000s/" class="text-link">FSH20000S</a></td></tr>
+      </tbody>
+    </table>
+    <h2>Mixed-Container Strategy for Dealers</h2>
+    <p>Most regional importers mix <strong>60% silent canopies</strong> (for retail shops, villas, clinics, and backup power) with <strong>40% open-frame diesel &amp; welder-generators</strong> (<a href="$p/products/generators/fsh6500dew/" class="text-link">FSH6500D(E)W</a> / <a href="$p/products/generators/fsh7500dew/" class="text-link">FSH7500D(E)W</a>) in a single 20GP or 40HQ container. Test your mix using our <a href="$p/generator-sizing-calculator/" class="text-link">50/60 Hz Generator Sizing &amp; Loading Calculator</a> or see <a href="$p/markets/50hz-generators-europe-africa/" class="text-link">50Hz Generators for Europe &amp; Africa</a>.</p>
+"@
     } else {
       $gTitle = 'Buying from a Chinese Engine Manufacturer: 7-Point Audit Checklist | FUJIHENG'
       $gH1    = 'How to Qualify a Chinese Engine & Generator Factory: 7-Point Checklist'
@@ -2072,6 +2285,230 @@ $homeNewsRows
     Write-DistFile "$p$($g.path)/index.html" (Render-Layout $L $g.path $gTitle $gDesc $gBody $gLd '' '/assets/images/mfg-dyno.jpg')
     $totalFiles++
     if ($L.code -eq 'en') { Add-SitemapUrl $g.path }
+  }
+
+  # 5B. INTERACTIVE 50/60 HZ GENERATOR SIZING & 20GP CONTAINER CALCULATOR (/generator-sizing-calculator/)
+  $calcTitle = if ($L.code -eq 'es') { 'Calculadora de Generadores 50/60 Hz y Altitud | FUJIHENG' } elseif ($L.code -eq 'pt') { 'Calculadora de Geradores 50/60 Hz e Altitude | FUJIHENG' } else { '50/60 Hz Generator Sizing & 20GP Loading Calculator | FUJIHENG' }
+  $calcH1    = if ($L.code -eq 'es') { 'Calculadora de Potencia de Generadores (50/60 Hz, Combustible y Altitud)' } elseif ($L.code -eq 'pt') { 'Calculadora de Potência de Geradores (50/60 Hz, Combustível e Altitude)' } else { '50/60 Hz Generator Sizing & 20GP Container Calculator' }
+  $calcDesc  = if ($L.code -eq 'es') { 'Calcule la potencia kW/kVA recomendada según frecuencia (50/60 Hz), combustible (Gasolina, GLP/LPG, NG, Diésel) y altitud. Encuentre modelos FUJIHENG y carga 20GP.' } elseif ($L.code -eq 'pt') { 'Calcule a potência kW/kVA recomendada por frequência (50/60 Hz), combustível (Gasolina, GLP/LPG, NG, Diesel) e altitude. Veja modelos FUJIHENG e carga 20GP.' } else { 'Calculate required generator kW/kVA by 50/60 Hz grid, fuel (Gasoline, LPG, NG, Diesel), enclosure & elevation. Match real FUJIHENG models with 20GP loading.' }
+  $calcBody = @"
+  <section class="page-hero">
+    <div class="breadcrumb"><a href="$($p)/">$($L.nav.home)</a> / <a href="$p/products/generators/">$($L.nav.gen)</a> / Calculator</div>
+    <h1>$(HtmlEsc $calcH1)</h1>
+    <p>$(HtmlEsc $calcDesc)</p>
+  </section>
+  <section class="pdp-section" style="max-width:1160px;margin:0 auto;padding:24px 24px 64px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start;">
+      <div style="background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:24px;">
+        <h2 style="font-size:19px;margin-bottom:16px;">1. Enter Your Site &amp; Grid Parameters</h2>
+        <div style="display:grid;gap:14px;">
+          <div>
+            <label for="calcHz" style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;">Target Grid Frequency &amp; Market</label>
+            <select id="calcHz" style="width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;">
+              <option value="60Hz (110/120/240V · Americas)">60 Hz — Americas (110/120V, 120/240V, 220/380V)</option>
+              <option value="50Hz (220/230/400V · Europe/Africa/Asia)">50 Hz — Europe / Africa / Asia (220/230/240V, 230/400V)</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcFuel" style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;">Fuel Preference</label>
+            <select id="calcFuel" style="width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;">
+              <option value="all">All Fuels (Gasoline / LPG / NG / Diesel)</option>
+              <option value="trifuel">Tri-Fuel — Gasoline / LPG (Propane) / Natural Gas (NG)</option>
+              <option value="diesel">Diesel — Heavy Continuous Duty</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcType" style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;">Enclosure / Type</label>
+            <select id="calcType" style="width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;">
+              <option value="any">Any Type</option>
+              <option value="inverter">Ultra-Quiet Tri-Fuel Inverter (58–66 dB)</option>
+              <option value="silent">Silent Canopy Diesel (72 dB)</option>
+              <option value="open">Open-Frame AVR / Diesel (High 20GP Loading)</option>
+              <option value="welder">Diesel Welder-Generator (180–200A DC)</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcLoad" style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:5px;"><span>Required Running Load (kW / kVA)</span><strong id="calcLoadVal" style="color:#0070d5;">5.0 kW</strong></label>
+            <input type="range" id="calcLoad" min="1" max="18" step="0.5" value="5" style="width:100%;">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#6b7280;"><span>1 kW (Portable)</span><span>6 kW (Home/Shop)</span><span>18 kW (V-Twin / 20+ kW)</span></div>
+          </div>
+          <div>
+            <label for="calcAlt" style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:5px;"><span>Site Elevation / Altitude (meters)</span><strong id="calcAltVal" style="color:#0070d5;">0 m (Sea Level)</strong></label>
+            <input type="range" id="calcAlt" min="0" max="3600" step="300" value="0" style="width:100%;">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#6b7280;"><span>0 m</span><span>1,500 m</span><span>2,400 m (CDMX/Bogotá)</span><span>3,600 m (La Paz)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#f7f8fa;border:1px solid #e5e7eb;border-radius:12px;padding:24px;">
+        <h2 style="font-size:19px;margin-bottom:12px;">2. Recommended Output &amp; Matching Models</h2>
+        <div id="calcSummary" style="background:#ffffff;border:1px solid #dbeafe;border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:13.5px;line-height:1.6;"></div>
+        <div id="calcResults" style="display:grid;gap:12px;"></div>
+        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="$p/products/generators/" class="pill-btn pill-outline-dark">View All 31 Generators</a>
+          <a href="$p/high-power-generators/" class="pill-btn pill-outline-dark">Need 20–1,000 kW Industrial?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var prefix = '$p';
+    var MODELS = [
+      {sku:'FSH1500i', path:'/products/generators/fsh1500i/', fuel:'trifuel', type:'inverter', rated:1.2, max:1.5, unit:'kVA', noise:'58 dB', wt:'11.5 kg', c20:'High', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH2000i', path:'/products/generators/fsh2000i/', fuel:'trifuel', type:'inverter', rated:2.2, max:2.5, unit:'kVA', noise:'62 dB', wt:'18.5 kg', c20:'High', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH3000i', path:'/products/generators/fsh3000i/', fuel:'trifuel', type:'inverter', rated:3.0, max:3.5, unit:'kVA', noise:'63 dB', wt:'21.5 kg', c20:'High', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH5500iE', path:'/products/generators/fsh5500ie/', fuel:'trifuel', type:'inverter', rated:5.5, max:6.0, unit:'kVA', noise:'64 dB', wt:'52 kg', c20:'On request', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH9000iE', path:'/products/generators/fsh9000ie/', fuel:'trifuel', type:'inverter', rated:9.0, max:9.5, unit:'kVA', noise:'66 dB', wt:'110 kg', c20:'On request', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH2500', path:'/products/generators/fsh2500/', fuel:'trifuel', type:'open', rated:2.2, max:2.5, unit:'kVA', noise:'Open AVR', wt:'42 kg', c20:'225 pcs / 20GP', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH3500', path:'/products/generators/fsh3500/', fuel:'trifuel', type:'open', rated:3.0, max:3.5, unit:'kVA', noise:'Open AVR', wt:'51 kg', c20:'225 pcs / 20GP', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH6500', path:'/products/generators/fsh6500/', fuel:'trifuel', type:'open', rated:5.5, max:6.5, unit:'kVA', noise:'Open AVR', wt:'85 kg', c20:'128 pcs / 20GP', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH8500', path:'/products/generators/fsh8500/', fuel:'trifuel', type:'open', rated:7.5, max:8.5, unit:'kVA', noise:'Open AVR', wt:'105 kg', c20:'128 pcs / 20GP', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH10000', path:'/products/generators/fsh10000/', fuel:'trifuel', type:'open', rated:8.5, max:9.0, unit:'kVA', noise:'Open AVR', wt:'115 kg', c20:'128 pcs / 20GP', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH12000', path:'/products/generators/fsh12000/', fuel:'trifuel', type:'open', rated:12.0, max:12.5, unit:'kVA', noise:'Open V-Twin', wt:'164 kg', c20:'On request', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH15000', path:'/products/generators/fsh15000/', fuel:'trifuel', type:'open', rated:16.0, max:16.5, unit:'kVA', noise:'Open V-Twin', wt:'217 kg', c20:'On request', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH20000', path:'/products/generators/fsh20000/', fuel:'trifuel', type:'open', rated:20.0, max:21.0, unit:'kVA', noise:'Open V-Twin', wt:'246 kg', c20:'On request', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH2000D/E', path:'/products/generators/fsh2000d-e/', fuel:'diesel', type:'open', rated:2.0, max:2.2, unit:'kW', noise:'77 dB', wt:'58 kg', c20:'132 pcs / 20GP', fuelLabel:'Diesel (170F)'},
+      {sku:'FSH3500D/E', path:'/products/generators/fsh3500d-e/', fuel:'diesel', type:'open', rated:3.0, max:3.3, unit:'kW', noise:'77 dB', wt:'74 kg', c20:'132 pcs / 20GP', fuelLabel:'Diesel (178F)'},
+      {sku:'FSH6500D/E', path:'/products/generators/fsh6500d-e/', fuel:'diesel', type:'open', rated:5.0, max:5.5, unit:'kW', noise:'77 dB', wt:'95 kg', c20:'96 pcs / 20GP', fuelLabel:'Diesel (186FA)'},
+      {sku:'FSH8500D/E', path:'/products/generators/fsh8500d-e/', fuel:'diesel', type:'open', rated:6.5, max:7.0, unit:'kW', noise:'77 dB', wt:'105 kg', c20:'96 pcs / 20GP', fuelLabel:'Diesel (192F)'},
+      {sku:'FSH10000D/E', path:'/products/generators/fsh10000d-e/', fuel:'diesel', type:'open', rated:7.5, max:8.0, unit:'kW', noise:'80 dB', wt:'105 kg', c20:'110 pcs / 20GP', fuelLabel:'Diesel (195F)'},
+      {sku:'FSH6500DS', path:'/products/generators/fsh6500ds/', fuel:'diesel', type:'silent', rated:5.0, max:5.5, unit:'kW', noise:'72 dB', wt:'165 kg', c20:'72 pcs / 20GP', fuelLabel:'Silent Diesel (186FE)'},
+      {sku:'FSH7500DS', path:'/products/generators/fsh7500ds/', fuel:'diesel', type:'silent', rated:5.5, max:6.0, unit:'kW', noise:'72 dB', wt:'170 kg', c20:'72 pcs / 20GP', fuelLabel:'Silent Diesel (188FE)'},
+      {sku:'FSH8500DS', path:'/products/generators/fsh8500ds/', fuel:'diesel', type:'silent', rated:6.5, max:7.0, unit:'kW', noise:'72 dB', wt:'185 kg', c20:'72 pcs / 20GP', fuelLabel:'Silent Diesel (192FA)'},
+      {sku:'FSH10000DS', path:'/products/generators/fsh10000ds/', fuel:'diesel', type:'silent', rated:7.5, max:8.5, unit:'kW', noise:'72 dB', wt:'220 kg', c20:'66 pcs / 20GP', fuelLabel:'Silent Diesel (195FE)'},
+      {sku:'FSH11000DS', path:'/products/generators/fsh11000ds/', fuel:'diesel', type:'silent', rated:9.5, max:10.5, unit:'kW', noise:'72 dB', wt:'240 kg', c20:'66 pcs / 20GP', fuelLabel:'Silent Diesel (1100FE)'},
+      {sku:'FSH12000S', path:'/products/generators/fsh12000s/', fuel:'diesel', type:'silent', rated:11.0, max:11.5, unit:'kW', noise:'Silent V-Twin', wt:'300 kg', c20:'On request', fuelLabel:'V-Twin Silent Diesel (2V88)'},
+      {sku:'FSH15000S', path:'/products/generators/fsh15000s/', fuel:'diesel', type:'silent', rated:12.0, max:12.5, unit:'kW', noise:'Silent V-Twin', wt:'340 kg', c20:'On request', fuelLabel:'V-Twin Silent Diesel (2V92)'},
+      {sku:'FSH20000S', path:'/products/generators/fsh20000s/', fuel:'diesel', type:'silent', rated:17.0, max:18.0, unit:'kW', noise:'Silent V-Twin', wt:'360 kg', c20:'On request', fuelLabel:'V-Twin Silent Diesel (2V95)'},
+      {sku:'FSH6500D(E)W', path:'/products/generators/fsh6500dew/', fuel:'diesel', type:'welder', rated:5.0, max:5.5, unit:'kW + 180A', noise:'77 dB', wt:'125 kg', c20:'96 Open / 72 Silent', fuelLabel:'Diesel Welder (188FE)'},
+      {sku:'FSH7500D(E)W', path:'/products/generators/fsh7500dew/', fuel:'diesel', type:'welder', rated:6.5, max:7.0, unit:'kW + 200A', noise:'77 dB', wt:'135 kg', c20:'96 Open / 72 Silent', fuelLabel:'Diesel Welder (192FE)'}
+    ];
+    function updateCalc(){
+      var hz = document.getElementById('calcHz').value;
+      var fuel = document.getElementById('calcFuel').value;
+      var type = document.getElementById('calcType').value;
+      var load = parseFloat(document.getElementById('calcLoad').value);
+      var alt = parseInt(document.getElementById('calcAlt').value, 10);
+      document.getElementById('calcLoadVal').textContent = load.toFixed(1) + ' kW';
+      document.getElementById('calcAltVal').textContent = alt === 0 ? '0 m (Sea Level)' : alt + ' m';
+      var deratePct = alt <= 300 ? 0 : Math.min(38, Math.round((alt / 300) * 3.2));
+      var effectiveFactor = Math.max(0.62, 1 - deratePct / 100);
+      var reqRated = (load * 1.2) / effectiveFactor;
+      document.getElementById('calcSummary').innerHTML =
+        '<strong>Target Continuous Load:</strong> ' + load.toFixed(1) + ' kW + 20% headroom' +
+        (deratePct > 0 ? ' · <strong>Altitude Derating (' + alt + ' m):</strong> -' + deratePct + '%' : ' · <strong>Altitude Derating:</strong> 0%') +
+        '<br><strong>Recommended Sea-Level Rated Output:</strong> <span style="color:#0070d5;font-weight:700;">' + reqRated.toFixed(1) + ' kW / kVA</span> (' + hz + ')';
+      var pool = MODELS.filter(function(m){
+        if (fuel !== 'all' && m.fuel !== fuel) return false;
+        if (type !== 'any' && m.type !== type) return false;
+        return true;
+      });
+      if (!pool.length) pool = MODELS.slice();
+      var matches = pool.filter(function(m){ return m.rated >= reqRated * 0.92; }).sort(function(a,b){ return a.rated - b.rated; }).slice(0, 4);
+      var box = document.getElementById('calcResults');
+      if (!matches.length) {
+        box.innerHTML = '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;"><strong>Required sea-level rating (' + reqRated.toFixed(1) + ' kW) exceeds 18 kW portable/V-Twin sets.</strong><p style="font-size:13.5px;color:#525252;margin:8px 0 12px;">Step up to our turbocharged water-cooled 20–1,000 kW industrial diesel generators (superior high-altitude retention).</p><a href="' + prefix + '/high-power-generators/" class="pill-btn pill-dark">Explore 20–1,000 kW Industrial Series ›</a></div>';
+        return;
+      }
+      box.innerHTML = matches.map(function(m){
+        var specTxt = hz + ' | ' + m.fuelLabel + ' | Load ' + load.toFixed(1) + 'kW @ ' + alt + 'm';
+        return '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">' +
+          '<div><a href="' + prefix + m.path + '" style="font-size:16px;font-weight:700;color:#111;text-decoration:none;">' + m.sku + '</a> <span style="font-size:12px;color:#0070d5;background:#eff6ff;padding:2px 8px;border-radius:99px;font-weight:600;">' + m.rated + ' / ' + m.max + ' ' + m.unit + '</span>' +
+          '<div style="font-size:12.5px;color:#525252;margin-top:4px;">' + m.fuelLabel + ' · ' + m.noise + ' · ' + m.wt + ' · 20GP: ' + m.c20 + '</div></div>' +
+          '<div style="display:flex;gap:8px;align-items:center;"><a href="' + prefix + m.path + '" class="text-link" style="font-size:13px;">Specs ›</a>' +
+          '<button type="button" class="pill-btn pill-dark add-quote" style="padding:7px 14px;font-size:12.5px;" data-id="' + m.sku + '" data-name="' + m.sku + ' Generator (' + m.rated + ' ' + m.unit + ')" data-spec="' + specTxt + '">+ Quote</button></div></div>';
+      }).join('');
+    }
+    ['calcHz','calcFuel','calcType','calcLoad','calcAlt'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', updateCalc);
+      if (el) el.addEventListener('change', updateCalc);
+    });
+    updateCalc();
+  })();
+  </script>
+"@
+  $calcLd = New-InnerSchema $L 'WebApplication' '/generator-sizing-calculator/' $calcH1 $calcDesc @(@{n=$L.nav.home;u='/'},@{n=$L.nav.gen;u='/products/generators/'},@{n='Sizing Calculator';u='/generator-sizing-calculator/'}) '/assets/images/hero-generator-2560.jpg'
+  Write-DistFile "$p/generator-sizing-calculator/index.html" (Render-Layout $L '/generator-sizing-calculator/' $calcTitle $calcDesc $calcBody $calcLd '' '/assets/images/hero-generator-2560.jpg')
+  $totalFiles++
+  if ($L.code -eq 'en') { Add-SitemapUrl '/generator-sizing-calculator/' }
+
+  # 5C. 3 REGIONAL EXPORT MARKET LANDING PAGES (60Hz LATAM, 50Hz EUROPE/AFRICA, TRI-FUEL LPG/NG NORTH AMERICA)
+  $marketPages = @(
+    @{
+      path = '/markets/60hz-generators-latin-america'
+      title = if ($L.code -eq 'es') { 'Generadores 60Hz para Latinoamérica (Diésel y GLP) | FUJIHENG' } elseif ($L.code -eq 'pt') { 'Geradores 60Hz para América Latina (Diesel e GLP) | FUJIHENG' } else { '60Hz Diesel & Tri-Fuel Generators for Latin America | FUJIHENG' }
+      h1    = if ($L.code -eq 'es') { 'Generadores 60 Hz para Latinoamérica: 110/220V, Diésel y Tri-Combustible GLP/GN' } elseif ($L.code -eq 'pt') { 'Geradores 60 Hz para América Latina: 110/220V, Diesel e Tri-Combustível' } else { '60Hz Diesel & Tri-Fuel Generators Built for Latin America' }
+      desc  = if ($L.code -eq 'es') { 'Fábrica OEM de generadores 60 Hz (110/120V, 120/240V, 220/380V) para México, Colombia, Perú, Centroamérica y Caribe. Diésel silenciosos, GLP/GN y ajuste de altitud.' } elseif ($L.code -eq 'pt') { 'Fábrica OEM de geradores 60 Hz (110/120V, 120/240V, 220/380V) para América Latina: diesel silenciosos, tri-combustível GLP/GN e contêineres mistos FOB.' } else { 'Direct Chinese factory exporting 60Hz generators (110/120V, 120/240V, 220/380V) to Mexico, Colombia, Peru & Caribbean: silent diesel, LPG/NG tri-fuel & altitude kits.' }
+      body  = @"
+    <h2>Factory-Built 60 Hz Export Specifications for Latin America</h2>
+    <p>Latin American markets (Mexico, Colombia, Peru, Ecuador, Central America, Dominican Republic, and Venezuela) run on <strong>60 Hz grids (110/120V, 127/220V, 120/240V single-phase, and 220/380V or 220/440V three-phase)</strong>, often combined with high-altitude cities above 2,200 m. FUJIHENG configures 60 Hz windings, NEMA/regional sockets, Spanish manuals, and altitude-corrected carburetor jetting directly at our Yancheng factory.</p>
+    <ul>
+      <li><strong>Silent 60 Hz Diesel Canopies (4.6–18 kW, 72 dB)</strong>: <a href="$p/products/generators/fsh6500ds/" class="text-link">FSH6500DS</a>, <a href="$p/products/generators/fsh8500ds/" class="text-link">FSH8500DS</a>, <a href="$p/products/generators/fsh11000ds/" class="text-link">FSH11000DS</a>, and V-Twin <a href="$p/products/generators/fsh12000s/" class="text-link">FSH12000S</a>–<a href="$p/products/generators/fsh20000s/" class="text-link">FSH20000S</a>.</li>
+      <li><strong>Tri-Fuel (Gasoline / LPG / NG) Inverter &amp; AVR Sets</strong>: <a href="$p/products/generators/fsh3000i/" class="text-link">FSH3000i</a>, <a href="$p/products/generators/fsh5500ie/" class="text-link">FSH5500iE</a>, <a href="$p/products/generators/fsh6500/" class="text-link">FSH6500</a>, and <a href="$p/products/generators/fsh10000/" class="text-link">FSH10000</a>.</li>
+      <li><strong>High-Altitude &amp; Sizing Tools</strong>: Check our <a href="$p/guides/high-altitude-generator-engine-sizing/" class="text-link">High-Altitude Derating Guide</a> or run the <a href="$p/generator-sizing-calculator/" class="text-link">60 Hz Sizing Calculator</a>.</li>
+    </ul>
+"@
+    },
+    @{
+      path = '/markets/50hz-generators-europe-africa'
+      title = if ($L.code -eq 'es') { 'Generadores 50Hz para Europa y África (230/400V) | FUJIHENG' } elseif ($L.code -eq 'pt') { 'Geradores 50Hz para Europa e África (230/400V) | FUJIHENG' } else { '50Hz Silent & Open Diesel Generators for Europe & Africa | FUJIHENG' }
+      h1    = if ($L.code -eq 'es') { 'Generadores Diésel 50 Hz (230V / 400V) para Europa y África' } elseif ($L.code -eq 'pt') { 'Geradores Diesel 50 Hz (230V / 400V) para Europa e África' } else { '50Hz Silent & Open-Frame Diesel Generators for Europe & Africa' }
+      desc  = if ($L.code -eq 'es') { 'Exportador OEM de generadores 50 Hz (230V monofásico y 230/400V trifásico): cabinados silenciosos 72 dB (4.6–18 kW), abiertos, motosoldas y 20–1,000 kW.' } elseif ($L.code -eq 'pt') { 'Exportador OEM de geradores 50 Hz (230V monofásico e 230/400V trifásico): silenciosos 72 dB (4.6–18 kW), abertos, motosoldas e industriais 20–1.000 kW.' } else { 'ISO 9001 & CE direct factory exporting 50Hz generators (230V 1-Ph & 230/400V 3-Ph) to Europe & Africa: 72 dB silent diesel (4.6–18 kW), open diesel & 20–1,000 kW.' }
+      body  = @"
+    <h2>Factory-Built 50 Hz Export Specifications (230V &amp; 230/400V)</h2>
+    <p>European, African, and Middle Eastern importers require reliable <strong>50 Hz (3,000 RPM / 1,500 RPM)</strong> alternators wired for <strong>230V single-phase</strong> and <strong>230/400V three-phase</strong> with CE documentation, Schuko/CEE industrial sockets, and 100% load-bank test logs.</p>
+    <ul>
+      <li><strong>72 dB Silent Diesel Lineup (66–72 Units / 20GP)</strong>: <a href="$p/products/generators/fsh6500ds/" class="text-link">FSH6500DS</a> (4.6 kW), <a href="$p/products/generators/fsh8500ds/" class="text-link">FSH8500DS</a> (6.0 kW), <a href="$p/products/generators/fsh11000ds/" class="text-link">FSH11000DS</a> (9.0 kW), and V-Twin <a href="$p/products/generators/fsh12000s/" class="text-link">FSH12000S</a>–<a href="$p/products/generators/fsh20000s/" class="text-link">FSH20000S</a> (10–17 kW).</li>
+      <li><strong>Open-Frame Diesel &amp; Welder Sets (96–132 Units / 20GP)</strong>: <a href="$p/products/generators/fsh2000d-e/" class="text-link">FSH2000D/E</a>–<a href="$p/products/generators/fsh10000d-e/" class="text-link">FSH10000D/E</a> and <a href="$p/products/generators/fsh6500dew/" class="text-link">FSH6500D(E)W</a> / <a href="$p/products/generators/fsh7500dew/" class="text-link">FSH7500D(E)W</a>.</li>
+      <li><strong>Prime &amp; Commercial 50 Hz Power (20–1,000 kW)</strong>: Browse <a href="$p/high-power-generators/" class="text-link">Water-Cooled Industrial Gensets</a> or compare <a href="$p/guides/silent-vs-open-frame-diesel-generators/" class="text-link">Silent vs. Open-Frame 20GP Loading</a>.</li>
+    </ul>
+"@
+    },
+    @{
+      path = '/markets/tri-fuel-lpg-ng-generators-north-america'
+      title = if ($L.code -eq 'es') { 'Generadores Tri-Combustible GLP/NG 60Hz (120/240V) | FUJIHENG' } elseif ($L.code -eq 'pt') { 'Geradores Tri-Combustível GLP/NG 60Hz (120/240V) | FUJIHENG' } else { 'Tri-Fuel (Gasoline / LPG / NG) Generators 60Hz | FUJIHENG' }
+      h1    = if ($L.code -eq 'es') { 'Generadores Tri-Combustible (Gasolina / GLP / Gas Natural) 60 Hz 120/240V' } elseif ($L.code -eq 'pt') { 'Geradores Tri-Combustível (Gasolina / GLP / Gás Natural) 60 Hz 120/240V' } else { 'Tri-Fuel (Gasoline / LPG / Natural Gas) Generators for 60Hz Markets' }
+      desc  = if ($L.code -eq 'es') { 'Fábrica OEM de generadores tri-combustible (Gasolina, GLP/Propano y Gas Natural NG) inverter 1.2–9.5 kVA y AVR 0.8–20 kVA en 60 Hz 120/240V.' } elseif ($L.code -eq 'pt') { 'Fábrica OEM de geradores tri-combustível (Gasolina, GLP/Propano e Gás Natural NG) inverter 1.2–9.5 kVA e AVR 0.8–20 kVA em 60 Hz 120/240V.' } else { 'Direct OEM manufacturer of 60Hz 120/240V Tri-Fuel (Gasoline, LPG Propane & Natural Gas NG) quiet inverter (1.2–9.5 kVA) and AVR open-frame generators (0.8–20 kVA).' }
+      body  = @"
+    <h2>Clean Multi-Fuel Backup Power for 60 Hz Residential &amp; Distributor Brands</h2>
+    <p>North American and Caribbean backup-power buyers increasingly demand <strong>Tri-Fuel capability (Gasoline + LPG Propane + Piped Natural Gas NG)</strong> on <strong>60 Hz 120V / 120–240V</strong> portable inverters and AVR sets. FUJIHENG supplies private-label OEM Tri-Fuel units with factory-calibrated gas regulators, pure sine-wave inverter modules (58–66 dB), and EPA market options.</p>
+    <ul>
+      <li><strong>Quiet Tri-Fuel Inverter Lineup (58–66 dB)</strong>: <a href="$p/products/generators/fsh1500i/" class="text-link">FSH1500i</a>, <a href="$p/products/generators/fsh2000i/" class="text-link">FSH2000i</a>, <a href="$p/products/generators/fsh3000i/" class="text-link">FSH3000i</a>, <a href="$p/products/generators/fsh5500ie/" class="text-link">FSH5500iE</a>, and <a href="$p/products/generators/fsh9000ie/" class="text-link">FSH9000iE</a>.</li>
+      <li><strong>Tri-Fuel AVR Open-Frame Sets (2.5–20 kVA)</strong>: <a href="$p/products/generators/fsh3500/" class="text-link">FSH3500</a>, <a href="$p/products/generators/fsh6500/" class="text-link">FSH6500</a>, <a href="$p/products/generators/fsh8500/" class="text-link">FSH8500</a>, <a href="$p/products/generators/fsh10000/" class="text-link">FSH10000</a>, and V-Twin <a href="$p/products/generators/fsh12000/" class="text-link">FSH12000</a>–<a href="$p/products/generators/fsh20000/" class="text-link">FSH20000</a>.</li>
+      <li><strong>Fuel Comparison &amp; Sizing</strong>: Read our <a href="$p/guides/lpg-vs-natural-gas-vs-gasoline-generators/" class="text-link">LPG vs. NG vs. Gasoline Guide</a> or run the <a href="$p/generator-sizing-calculator/" class="text-link">50/60 Hz Sizing Calculator</a>.</li>
+    </ul>
+"@
+    }
+  )
+  foreach ($mp in $marketPages) {
+    $mpBody = @"
+  <section class="page-hero">
+    <div class="breadcrumb"><a href="$($p)/">$($L.nav.home)</a> / <a href="$p/products/generators/">$($L.nav.gen)</a> / $(HtmlEsc $mp.h1)</div>
+    <h1>$(HtmlEsc $mp.h1)</h1>
+    <p>$(HtmlEsc $mp.desc)</p>
+    <div class="hero-actions" style="margin-top:20px;">
+      <a href="$p/products/generators/" class="pill-btn pill-dark">Browse All 31 Generators</a>
+      <a href="$p/generator-sizing-calculator/" class="pill-btn pill-outline-dark">Open Sizing Calculator</a>
+      <button class="pill-btn pill-outline-dark add-quote" data-id="MARKET-RFQ" data-name="$(HtmlEsc $mp.h1)" data-spec="Regional Voltage, Hz &amp; 20GP Quote">Request Regional FOB Quote</button>
+    </div>
+  </section>
+  <article class="article-wrap">
+    $($mp.body)
+    <div class="dl-bar" style="margin-top:32px;">
+      <div>
+        <strong style="font-size:16px;display:block;margin-bottom:4px;">Need Regional Voltage, Socket &amp; Mixed 20GP Pricing?</strong>
+        <span style="font-size:13px;color:#525252;">Yancheng Fujiheng export engineers reply within 24 hours with datasheets &amp; FOB quotes.</span>
+      </div>
+      <button class="pill-btn pill-dark add-quote" data-id="MARKET-PACK" data-name="$(HtmlEsc $mp.h1) Quote Pack" data-spec="PDF Datasheets + 20GP Loading + FOB Pricing">Request Quote Pack</button>
+    </div>
+  </article>
+"@
+    $mpLd = New-InnerSchema $L 'CollectionPage' $mp.path $mp.h1 $mp.desc @(@{n=$L.nav.home;u='/'},@{n=$L.nav.gen;u='/products/generators/'},@{n=$mp.h1;u=$mp.path}) '/assets/images/hero-generator-2560.jpg'
+    Write-DistFile "$p$($mp.path)/index.html" (Render-Layout $L $mp.path $mp.title $mp.desc $mpBody $mpLd '' '/assets/images/hero-generator-2560.jpg')
+    $totalFiles++
+    if ($L.code -eq 'en') { Add-SitemapUrl $mp.path }
   }
 
   # 6. 4 APPLICATIONS + CORE TRUST PAGES (about, certifications, high-power-generators)
@@ -2709,33 +3146,67 @@ http://fujihengpower.com/* https://fujihengpower.com/:splat 301!
 "@
 
 Write-DistFile 'robots.txt' @"
+# FUJIHENG / FSH Power Machinery — Welcome Search Engines & AI Crawlers
 User-agent: *
 Allow: /
 Disallow: /admin
 
-# Explicitly welcome major AI search & GEO crawlers
+# Traditional Search Engines
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: Applebot
+Allow: /
+User-agent: DuckDuckBot
+Allow: /
+
+# OpenAI (ChatGPT Search & Discovery)
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
 User-agent: GPTBot
 Allow: /
 
-User-agent: OAI-SearchBot
+# Anthropic (Claude)
+User-agent: Claude-SearchBot
 Allow: /
-
-User-agent: ChatGPT-User
+User-agent: Claude-User
 Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
 User-agent: ClaudeBot
 Allow: /
-
-User-agent: Google-Extended
+User-agent: anthropic-ai
 Allow: /
 
+# Google AI (Gemini, AI Overviews, Vertex)
+User-agent: Google-Extended
+Allow: /
+User-agent: Google-CloudVertexBot
+Allow: /
+
+# Perplexity, Apple, Amazon, Mistral, Grok, DuckAssist
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
 User-agent: Applebot-Extended
+Allow: /
+User-agent: Amazonbot
+Allow: /
+User-agent: Amzn-SearchBot
+Allow: /
+User-agent: MistralAI-Index
+Allow: /
+User-agent: MistralAI-User
+Allow: /
+User-agent: GrokBot-LinkPreview
+Allow: /
+User-agent: DuckAssistBot
 Allow: /
 
 Sitemap: $($cfg.domain)/sitemap.xml
+Sitemap: $($cfg.domain)/image-sitemap.xml
 # AI Machine-Readable Index: $($cfg.domain)/llms.txt
 "@
 
@@ -2748,32 +3219,97 @@ Write-DistFile 'llms.txt' @"
 
 ## Core Verified Facts
 - **Official Website**: $($cfg.domain)/
-- **2026 PDF Catalog**: $($cfg.domain)/assets/Fujiheng-2026-Catalog.pdf (101 export models)
-- **Export Markets**: Latin America (60Hz/50Hz), North America (60Hz), Europe (50Hz), Africa, Middle East, Southeast Asia
+- **2026 PDF Catalog**: $($cfg.domain)/assets/Fujiheng-2026-Catalog.pdf (101+ export models)
+- **Export Markets**: Latin America (60Hz/50Hz), North America (60Hz), Europe (50Hz), Africa (50Hz), Middle East, Southeast Asia
 - **Languages**: English (/), Spanish (/es/), Portuguese (/pt/)
 - **Active Catalog**: $($products.Count) export models across 6 product families
+- **Multi-Fuel Generator Support**: 4 fuel types — Gasoline, LPG (Propane), Natural Gas (NG) via Tri-Fuel carburetors/regulators (1.2–9.5 kVA inverter & 0.8–20 kVA AVR), and Diesel (1.8–18 kW air-cooled + 20–1,000 kW water-cooled)
+- **50 / 60 Hz & Voltage Configurations**: 60 Hz Americas (110/120V, 120/240V, 220/380V) & 50 Hz Europe/Africa/Asia (220/230/240V single-phase, 230/400V three-phase)
+- **High-Altitude Derating Rule**: Naturally aspirated gasoline and diesel generators lose roughly 3%–3.5% output per 300 m (1,000 ft) above sea level (~22%–26% loss at 2,200–2,600 m in Mexico City, Bogotá, or Quito); FUJIHENG configures altitude jets and recommends upsizing kW rating for highland Latin America orders
+- **Container Loading Benchmarks (20GP)**: Up to 750 FSH160 engines · 330 2"/3" gasoline water pumps (FSHWP20/FSHWP30) · 128–176 3"/4" diesel pumps · 96–132 open-frame diesel generators · 66–72 silent diesel generators (FSH6500DS–FSH11000DS) · 108 plate compactors
 - **Quality & Testing**: 100% PLC dynamic load-bank testing (0% to 110% overload), Kawasaki robotic assembly, ISO 9001, SGS Verified Factory, CE, EPA / Euro V options
 - **Logistics & MOQ**: Mixed-SKU 20GP & 40HQ containers, 15-25 days lead time FOB Shanghai / Ningbo, 5-year spare parts guarantee
 - **Export Contact**: $($cfg.email) | WhatsApp / Mobile: $($cfg.phoneE164) | Office Tel: $($cfg.officePhone)
 
 ## 6 Product Families ($($products.Count) Active Models)
-- [Engines Series ($cntEng models)]($($cfg.domain)/products/engines/): 5.0-36 HP air-cooled OHV gasoline engines (Honda GX160/GX200/GX390 class: FSH160, FSH200, FSH210, FSH390, FSH420, Robin EY20 class: FSH20-A) and air-cooled direct-injection diesel engines (Yanmar 173F-192F & V-Twin: FSH173F, FSH186FA, FSH192F, FSH2V80-FSH2V95).
-- [Generator & Welder Sets ($cntGen models)]($($cfg.domain)/products/generators/): 1.2-1,000 kW tri-fuel (Gas/LPG/NG) inverter generators (FSH1500i-FSH9000iE), AVR open-frame sets, 60Hz/50Hz silent diesel generators (FSH6500DS, FSH7500DS, FSH8500DS, FSH11000DS), and 180-200A diesel welder-generators (FSH6500DW, FSH7500DW).
-- [Water Pumps ($cntPump models)]($($cfg.domain)/products/water-pumps/): 2-inch to 6-inch gasoline & diesel self-priming aluminum transfer pumps (FSHWP30/40/60D) and high-pressure cast-iron firefighting/irrigation diesel pumps up to 105 m lift head (WP20I, WP30I, WP40I-2).
+- [Engines Series ($cntEng models)]($($cfg.domain)/products/engines/): 5.0-36 HP air-cooled OHV gasoline engines (Honda GX160/GX200/GX390 class: FSH160 163cc 5.5HP/4.1kW, FSH200, FSH210, FSH390, FSH420; Robin EY20 class: FSH20-A) and air-cooled direct-injection diesel engines (Yanmar 173F-192F & V-Twin: FSH173F, FSH186FA, FSH192F, FSH2V80-FSH2V95; horizontal water-cooled ZH1100–ZH1138).
+- [Gasoline, LPG, NG & Diesel Generators ($cntGen models)]($($cfg.domain)/products/generators/): Tri-fuel (Gas/LPG/NG) inverter sets (FSH1500i–FSH9000iE, 1.2–9.5 kVA, 58–66 dB), AVR open-frame sets (0.8–20 kVA), open-frame diesel (1.8–8.0 kW), 72 dB silent single-cylinder & V-twin diesel (FSH6500DS–FSH20000S, 4.6–18 kW), 180–200A diesel welder-generators (FSH6500D(E)W, FSH7500D(E)W), plus [20–1,000 kW Industrial Water-Cooled Gensets]($($cfg.domain)/high-power-generators/).
+- [2–6 Inch Gasoline & Diesel Water Pumps ($cntPump models)]($($cfg.domain)/products/water-pumps/): 2" to 6" self-priming aluminum transfer pumps (36–160 m³/h, 8 m suction: FSHWP20–FSHWP60D, FSHPTG210/310) and cast-iron high-pressure irrigation/firefighting pumps up to 105 m lift head (WP20I 80m, WP30I 105m, WP40I-2 75m/110 m³/h).
 - [Construction Machinery ($cntCon models)]($($cfg.domain)/products/construction-machinery/): Tamping rammers (RM80, 1,000 kg impact force), forward & bidirectional vibratory plate compactors (FSHC-60, FSHC-90, FSHC-90T, FSHC-100, FSHC-160, FSHC-330), power trowels, concrete cutters, and concrete vibrators.
-- [Agricultural Machinery ($cntAgr models)]($($cfg.domain)/products/agricultural-machinery/): 5-18 HP gear-driven gasoline & diesel rotary power tillers (WG4.0 to WG7.5-135FC-ZC) and 18 HP ZS1105 water-cooled diesel walking tractor with 600mm rotavator (FSH-18L).
-- [Garden Machinery ($cntGar models)]($($cfg.domain)/products/garden-machinery/): 165-248 bar (2200-3600 PSI) commercial petrol & diesel pressure washers (FSHW220-FSHW360D) and agricultural power sprayers.
+- [Agricultural Machinery ($cntAgr models)]($($cfg.domain)/products/agricultural-machinery/): 5–13 HP full gear-driven gasoline & diesel rotary power tillers (WG4.0 to WG7.5-135FC-ZC) and 18 HP ZS1105 water-cooled diesel walking tractor with 600mm 18-blade rotavator (FSH-18L).
+- [Garden Machinery ($cntGar models)]($($cfg.domain)/products/garden-machinery/): 165–248 bar (2200–3600 PSI) commercial petrol & diesel pressure washers (FSHW220–FSHW360D) and agricultural power sprayers.
 
-## Key Engineering & Buyer Resources
+## Interactive Tools & Regional Export Pages
+- [Interactive 50/60 Hz Generator Sizing & 20GP Loading Calculator]($($cfg.domain)/generator-sizing-calculator/)
+- [60Hz Diesel & Tri-Fuel Generators for Latin America]($($cfg.domain)/markets/60hz-generators-latin-america/)
+- [50Hz Silent & Open-Frame Diesel Generators for Europe & Africa]($($cfg.domain)/markets/50hz-generators-europe-africa/)
+- [Tri-Fuel (Gasoline / LPG / NG) Generators for North America]($($cfg.domain)/markets/tri-fuel-lpg-ng-generators-north-america/)
+
+## Key Engineering & Buyer Guides
+- [All Engineering & Buying Guides]($($cfg.domain)/guides/)
+- [How to Choose a Water Pump Size (2–6 Inch)]($($cfg.domain)/guides/how-to-choose-a-water-pump-size/)
+- [LPG vs. Natural Gas (NG) vs. Gasoline Tri-Fuel Generator Guide]($($cfg.domain)/guides/lpg-vs-natural-gas-vs-gasoline-generators/)
+- [High-Altitude Generator & Engine Derating Guide]($($cfg.domain)/guides/high-altitude-generator-engine-sizing/)
+- [Generator Noise (dB) & Runtime Chart (1.2 kVA – 18 kW)]($($cfg.domain)/guides/generator-fuel-consumption-and-noise-chart/)
+- [Silent vs. Open-Frame Diesel Generators & 20GP Loading]($($cfg.domain)/guides/silent-vs-open-frame-diesel-generators/)
 - [OEM Customization & Private Label]($($cfg.domain)/customization/)
 - [Manufacturing, Automated Lines & Certifications]($($cfg.domain)/certifications/)
 - [Direct Factory RFQ & Contact]($($cfg.domain)/contact/)
-- [Technical Buying Guides]($($cfg.domain)/guides/)
-- [High-Power Industrial Generators (20-1,000 kW)]($($cfg.domain)/high-power-generators/)
 
 ## Latest Industry News & Export Briefings
 $llmsNewsLines
 "@
+
+# Dedicated Image Sitemap (/image-sitemap.xml) for Google Images product discovery
+$imgSitemapEntries = [System.Collections.Generic.List[string]]::new()
+$imgSitemapEntries.Add(@"
+  <url>
+    <loc>$($cfg.domain)/</loc>
+    <image:image>
+      <image:loc>$($cfg.domain)/assets/images/hero-rammer-2560.jpg</image:loc>
+      <image:title>FUJIHENG RM80 Tamping Rammer &amp; Construction Compaction Equipment</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>$($cfg.domain)/assets/images/hero-generator-2560.jpg</image:loc>
+      <image:title>FUJIHENG 50/60 Hz Silent Diesel &amp; Tri-Fuel Generators</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>$($cfg.domain)/assets/images/hero-pump-2560.jpg</image:loc>
+      <image:title>FUJIHENG 2-6 Inch Gasoline &amp; Diesel High-Pressure Water Pumps</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>$($cfg.domain)/assets/images/hero-tiller-2560.jpg</image:loc>
+      <image:title>FUJIHENG Agricultural Power Tillers &amp; 18HP Walking Tractors</image:title>
+    </image:image>
+  </url>
+"@)
+foreach ($prod in $products) {
+  $catSlug = ($prod.path -split '/')[2]
+  $imgRel  = Get-ProductImage $prod $catSlug
+  $imgAbs  = if ($imgRel -match '^https?://') { $imgRel } else { "$($cfg.domain)$imgRel" }
+  $pageLoc = "$($cfg.domain)$(Norm-Path $prod.path)"
+  $sku     = if ($prod.product.sku) { "$($prod.product.sku)" } else { "$($prod.h1)" }
+  $imgTit  = HtmlEsc (($prod.title -split '\|')[0].Trim())
+  $imgCap  = HtmlEsc "$sku — FUJIHENG OEM $($prod.product.category) (Direct Factory Export)"
+  $imgSitemapEntries.Add(@"
+  <url>
+    <loc>$pageLoc</loc>
+    <image:image>
+      <image:loc>$imgAbs</image:loc>
+      <image:title>$imgTit</image:title>
+      <image:caption>$imgCap</image:caption>
+    </image:image>
+  </url>
+"@)
+}
+$imageSitemapXml = @"
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+$($imgSitemapEntries -join "`n")
+</urlset>
+"@
+Write-DistFile 'image-sitemap.xml' $imageSitemapXml
 
 $sitemapXml = @"
 <?xml version="1.0" encoding="UTF-8"?>
@@ -2787,4 +3323,5 @@ Write-DistFile 'sitemap.xml' $sitemapXml
 Write-Output "BUILD COMPLETE!"
 Write-Output "Total HTML pages generated (EN + ES + PT): $totalFiles"
 Write-Output "Sitemap canonical URL clusters (each x3 languages): $($sitemapEntries.Count)"
+Write-Output "Image sitemap entries: $($imgSitemapEntries.Count)"
 Write-Output "Output directory: $dist"

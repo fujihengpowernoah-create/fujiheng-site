@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <title>Calculadora de Generadores 50/60 Hz y Altitud | FUJIHENG</title>
+  <meta name="description" content="Calcule la potencia kW/kVA recomendada seg&#250;n frecuencia (50/60 Hz), combustible (Gasolina, GLP/LPG, NG, Di&#233;sel) y altitud.">
+  <link rel="canonical" href="https://fujihengpower.com/es/generator-sizing-calculator/">
+  <link rel="alternate" hreflang="en" href="https://fujihengpower.com/generator-sizing-calculator/">
+  <link rel="alternate" hreflang="es" href="https://fujihengpower.com/es/generator-sizing-calculator/">
+  <link rel="alternate" hreflang="pt" href="https://fujihengpower.com/pt/generator-sizing-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://fujihengpower.com/generator-sizing-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yancheng Fujiheng Power Machinery Co., Ltd.">
+  <meta property="og:title" content="Calculadora de Generadores 50/60 Hz y Altitud | FUJIHENG">
+  <meta property="og:description" content="Calcule la potencia kW/kVA recomendada seg&#250;n frecuencia (50/60 Hz), combustible (Gasolina, GLP/LPG, NG, Di&#233;sel) y altitud.">
+  <meta property="og:url" content="https://fujihengpower.com/es/generator-sizing-calculator/">
+  <meta property="og:image" content="https://fujihengpower.com/assets/images/hero-generator-2560.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de Generadores 50/60 Hz y Altitud | FUJIHENG">
+  <meta name="twitter:description" content="Calcule la potencia kW/kVA recomendada seg&#250;n frecuencia (50/60 Hz), combustible (Gasolina, GLP/LPG, NG, Di&#233;sel) y altitud.">
+  <meta name="twitter:image" content="https://fujihengpower.com/assets/images/hero-generator-2560.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261225a">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://fujihengpower.com/#organization",
+      "name": "Yancheng Fujiheng Power Machinery Co., Ltd.",
+      "alternateName": ["FUJIHENG", "FSH", "盐城富士恒动力机械有限公司"],
+      "slogan": "EXPERT AT POWER",
+      "foundingDate": "2011",
+      "url": "https://fujihengpower.com/",
+      "logo": "https://fujihengpower.com/assets/images/fsh-logo.jpg",
+      "email": "Noahsun@fujihengpower.com",
+      "telephone": "0086-18662020695",
+      "description": "ISO 9001 and SGS verified Chinese OEM manufacturer and exporter of 102 models across air-cooled and water-cooled engines (5.0-36 HP), gasoline and diesel generator sets (1.2-1,000 kW), water pumps (up to 105m head), construction machinery, agricultural power tillers, and commercial pressure washers for Latin America, North America, and Europe.",
+      "areaServed": ["Latin America", "North America", "Europe", "Global"],
+      "knowsAbout": [
+        "Air-Cooled OHV Gasoline Engines (GX160, GX200, GX390, EY20 Class)",
+        "Air-Cooled & Water-Cooled Diesel Engines (173F, 178F, 186FA, 192F, ZS Series)",
+        "60Hz Americas and 50Hz Europe Silent Diesel Generator Sets (1.2–1,000 kW)",
+        "Engine-Driven Agricultural & High-Pressure Cast-Iron Water Pumps",
+        "Tamping Rammers, Vibratory Plate Compactors, Concrete Cutters & Power Trowels",
+        "Gear-Driven Gasoline & Diesel Agricultural Power Tillers",
+        "Commercial Petrol High-Pressure Washers & Power Sprayers"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Teyong Industrial Park, Sheyang County",
+        "addressLocality": "Yancheng",
+        "addressRegion": "Jiangsu",
+        "addressCountry": "CN"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "0086-18662020695",
+        "email": "Noahsun@fujihengpower.com",
+        "contactType": "sales",
+        "availableLanguage": ["English", "Spanish", "Portuguese", "Chinese"]
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/fujihengpower",
+        "https://www.youtube.com/@fujihengpower",
+        "https://www.facebook.com/fujihengpower",
+        "https://www.instagram.com/fujihengpower"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fujihengpower.com/#website",
+      "url": "https://fujihengpower.com/",
+      "name": "FUJIHENG Power Machinery",
+      "publisher": { "@id": "https://fujihengpower.com/#organization" }
+    }
+  ]
+}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://fujihengpower.com/es/"},{"@type":"ListItem","position":2,"name":"Generadores","item":"https://fujihengpower.com/es/products/generators/"},{"@type":"ListItem","position":3,"name":"Sizing Calculator","item":"https://fujihengpower.com/es/generator-sizing-calculator/"}]},{"@type":"WebApplication","name":"Calculadora de Potencia de Generadores (50/60 Hz, Combustible y Altitud)","description":"Calcule la potencia kW/kVA recomendada según frecuencia (50/60 Hz), combustible (Gasolina, GLP/LPG, NG, Diésel) y altitud. Encuentre modelos FUJIHENG y carga 20GP.","url":"https://fujihengpower.com/es/generator-sizing-calculator/"}]}</script>
+  <script>
+    (function () {
+      var id = 'G-H6MDWS88HX';
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+      });
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'granted'
+      });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', id);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="nav-wrap">
+      <a href="/es/" class="brand-logo" aria-label="FSH FUJIHENG Home">
+        <img src="/assets/images/fsh-logo.jpg" alt="FSH FUJIHENG Official Logo">
+        <span>FUJIHENG</span>
+      </a>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="/es/">Inicio</a></li>
+          <li>
+            <a href="/es/products/">Productos ▾</a>
+            <ul class="nav-dropdown">
+              <li><a href="/es/products/engines/">Motores</a></li>
+              <li><a href="/es/products/engines/gasoline/" class="sub-item">Motores a gasolina</a></li>
+              <li><a href="/es/products/engines/diesel/" class="sub-item">Motores diésel</a></li>
+              <li class="drop-sep"></li>
+              <li><a href="/es/products/generators/">Generadores</a></li>
+              <li><a href="/es/products/generators/gasoline/" class="sub-item">Generadores a gasolina</a></li>
+              <li><a href="/es/products/generators/diesel/" class="sub-item">Generadores diésel</a></li>
+              <li class="drop-sep"></li>
+              <li><a href="/es/products/water-pumps/">Bombas de agua</a></li>
+              <li><a href="/es/products/construction-machinery/">Maquinaria de construcción</a></li>
+              <li><a href="/es/products/garden-machinery/">Maquinaria de jardín</a></li>
+              <li><a href="/es/products/agricultural-machinery/">Maquinaria agrícola</a></li>
+            </ul>
+          </li>
+          <li><a href="/es/customization/">Personalización</a></li>
+          <li><a href="/es/certifications/">Fabricación y calidad</a></li>
+          <li><a href="/es/#industries">Aplicaciones</a></li>
+          <li>
+            <a href="/es/about/">Sobre Fujiheng ▾</a>
+            <ul class="nav-dropdown">
+              <li><a href="/es/about/">Sobre Fujiheng</a></li>
+              <li><a href="/es/certifications/">Certificaciones y calidad</a></li>
+              <li><a href="/es/guides/">Guías Técnicas</a></li>
+              <li><a href="/es/news/">Noticias</a></li>
+            </ul>
+          </li>
+          <li><a href="/es/contact/">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="nav-right">
+        <button class="icon-btn" id="openSearchBtn" aria-label="Search Products" title="Search 101 Models">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+        <div class="lang-group" aria-label="Language">
+          <a href="/generator-sizing-calculator/" class="lang-btn ">EN</a>
+          <span class="lang-sep">/</span>
+          <a href="/es/generator-sizing-calculator/" class="lang-btn active">ES</a>
+          <span class="lang-sep">/</span>
+          <a href="/pt/generator-sizing-calculator/" class="lang-btn ">PT</a>
+        </div>
+        <button class="icon-btn" id="openQuoteBtn" aria-label="Quote List">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="bag-badge" id="bagCount">0</span>
+        </button>
+        <a href="#" class="nav-cta" id="navQuoteBtn">Cotizar</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="global-search-bar" id="globalSearchBar" aria-hidden="true">
+      <div class="global-search-inner">
+        <div class="global-search-input-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="globalSearchInput" placeholder="Buscar modelo, HP, kW, GX160, 186FA..." autocomplete="off">
+          <button type="button" class="global-search-close" id="closeSearchBtn" aria-label="Close Search">×</button>
+        </div>
+        <div class="global-search-results" id="globalSearchResults"></div>
+      </div>
+    </div>
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+      <a href="/es/">Inicio</a>
+      <a href="/es/products/">Productos</a>
+      <div class="mobile-sub-links">
+        <a href="/es/products/engines/">Motores</a>
+        <a href="/es/products/generators/">Generadores</a>
+        <a href="/es/products/water-pumps/">Bombas de agua</a>
+        <a href="/es/products/construction-machinery/">Maquinaria de construcción</a>
+        <a href="/es/products/agricultural-machinery/">Maquinaria agrícola</a>
+        <a href="/es/products/garden-machinery/">Maquinaria de jardín</a>
+      </div>
+      <a href="/es/customization/">Personalización</a>
+      <a href="/es/certifications/">Fabricación y calidad</a>
+      <a href="/es/about/">Sobre Fujiheng</a>
+      <a href="/es/news/">Noticias</a>
+      <a href="/es/contact/">Contacto</a>
+      <a href="#" class="mobile-drawer-cta" id="mobileNavQuoteBtn">Cotizar</a>
+    </div>
+  </header>
+
+    <section class="page-hero">
+    <div class="breadcrumb"><a href="/es/">Inicio</a> / <a href="/es/products/generators/">Generadores</a> / Calculator</div>
+    <h1>Calculadora de Potencia de Generadores (50/60 Hz, Combustible y Altitud)</h1>
+    <p>Calcule la potencia kW/kVA recomendada seg&#250;n frecuencia (50/60 Hz), combustible (Gasolina, GLP/LPG, NG, Di&#233;sel) y altitud. Encuentre modelos FUJIHENG y carga 20GP.</p>
+  </section>
+  <section class="pdp-section" style="max-width:1160px;margin:0 auto;padding:24px 24px 64px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start;">
+      <div style="background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:24px;">
+        <h2 style="font-size:19px;margin-bottom:16px;">1. Enter Your Site &amp; Grid Parameters</h2>
+        <div style="display:grid;gap:14px;">
+          <div>
+            <label for="calcHz" style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;">Target Grid Frequency &amp; Market</label>
+            <select id="calcHz" style="width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;">
+              <option value="60Hz (110/120/240V · Americas)">60 Hz — Americas (110/120V, 120/240V, 220/380V)</option>
+              <option value="50Hz (220/230/400V · Europe/Africa/Asia)">50 Hz — Europe / Africa / Asia (220/230/240V, 230/400V)</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcFuel" style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;">Fuel Preference</label>
+            <select id="calcFuel" style="width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;">
+              <option value="all">All Fuels (Gasoline / LPG / NG / Diesel)</option>
+              <option value="trifuel">Tri-Fuel — Gasoline / LPG (Propane) / Natural Gas (NG)</option>
+              <option value="diesel">Diesel — Heavy Continuous Duty</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcType" style="display:block;font-size:13px;font-weight:600;margin-bottom:5px;">Enclosure / Type</label>
+            <select id="calcType" style="width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;">
+              <option value="any">Any Type</option>
+              <option value="inverter">Ultra-Quiet Tri-Fuel Inverter (58–66 dB)</option>
+              <option value="silent">Silent Canopy Diesel (72 dB)</option>
+              <option value="open">Open-Frame AVR / Diesel (High 20GP Loading)</option>
+              <option value="welder">Diesel Welder-Generator (180–200A DC)</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcLoad" style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:5px;"><span>Required Running Load (kW / kVA)</span><strong id="calcLoadVal" style="color:#0070d5;">5.0 kW</strong></label>
+            <input type="range" id="calcLoad" min="1" max="18" step="0.5" value="5" style="width:100%;">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#6b7280;"><span>1 kW (Portable)</span><span>6 kW (Home/Shop)</span><span>18 kW (V-Twin / 20+ kW)</span></div>
+          </div>
+          <div>
+            <label for="calcAlt" style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:5px;"><span>Site Elevation / Altitude (meters)</span><strong id="calcAltVal" style="color:#0070d5;">0 m (Sea Level)</strong></label>
+            <input type="range" id="calcAlt" min="0" max="3600" step="300" value="0" style="width:100%;">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#6b7280;"><span>0 m</span><span>1,500 m</span><span>2,400 m (CDMX/Bogotá)</span><span>3,600 m (La Paz)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#f7f8fa;border:1px solid #e5e7eb;border-radius:12px;padding:24px;">
+        <h2 style="font-size:19px;margin-bottom:12px;">2. Recommended Output &amp; Matching Models</h2>
+        <div id="calcSummary" style="background:#ffffff;border:1px solid #dbeafe;border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:13.5px;line-height:1.6;"></div>
+        <div id="calcResults" style="display:grid;gap:12px;"></div>
+        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="/es/products/generators/" class="pill-btn pill-outline-dark">View All 31 Generators</a>
+          <a href="/es/high-power-generators/" class="pill-btn pill-outline-dark">Need 20–1,000 kW Industrial?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var prefix = '/es';
+    var MODELS = [
+      {sku:'FSH1500i', path:'/products/generators/fsh1500i/', fuel:'trifuel', type:'inverter', rated:1.2, max:1.5, unit:'kVA', noise:'58 dB', wt:'11.5 kg', c20:'High', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH2000i', path:'/products/generators/fsh2000i/', fuel:'trifuel', type:'inverter', rated:2.2, max:2.5, unit:'kVA', noise:'62 dB', wt:'18.5 kg', c20:'High', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH3000i', path:'/products/generators/fsh3000i/', fuel:'trifuel', type:'inverter', rated:3.0, max:3.5, unit:'kVA', noise:'63 dB', wt:'21.5 kg', c20:'High', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH5500iE', path:'/products/generators/fsh5500ie/', fuel:'trifuel', type:'inverter', rated:5.5, max:6.0, unit:'kVA', noise:'64 dB', wt:'52 kg', c20:'On request', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH9000iE', path:'/products/generators/fsh9000ie/', fuel:'trifuel', type:'inverter', rated:9.0, max:9.5, unit:'kVA', noise:'66 dB', wt:'110 kg', c20:'On request', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH2500', path:'/products/generators/fsh2500/', fuel:'trifuel', type:'open', rated:2.2, max:2.5, unit:'kVA', noise:'Open AVR', wt:'42 kg', c20:'225 pcs / 20GP', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH3500', path:'/products/generators/fsh3500/', fuel:'trifuel', type:'open', rated:3.0, max:3.5, unit:'kVA', noise:'Open AVR', wt:'51 kg', c20:'225 pcs / 20GP', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH6500', path:'/products/generators/fsh6500/', fuel:'trifuel', type:'open', rated:5.5, max:6.5, unit:'kVA', noise:'Open AVR', wt:'85 kg', c20:'128 pcs / 20GP', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH8500', path:'/products/generators/fsh8500/', fuel:'trifuel', type:'open', rated:7.5, max:8.5, unit:'kVA', noise:'Open AVR', wt:'105 kg', c20:'128 pcs / 20GP', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH10000', path:'/products/generators/fsh10000/', fuel:'trifuel', type:'open', rated:8.5, max:9.0, unit:'kVA', noise:'Open AVR', wt:'115 kg', c20:'128 pcs / 20GP', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH12000', path:'/products/generators/fsh12000/', fuel:'trifuel', type:'open', rated:12.0, max:12.5, unit:'kVA', noise:'Open V-Twin', wt:'164 kg', c20:'On request', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH15000', path:'/products/generators/fsh15000/', fuel:'trifuel', type:'open', rated:16.0, max:16.5, unit:'kVA', noise:'Open V-Twin', wt:'217 kg', c20:'On request', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH20000', path:'/products/generators/fsh20000/', fuel:'trifuel', type:'open', rated:20.0, max:21.0, unit:'kVA', noise:'Open V-Twin', wt:'246 kg', c20:'On request', fuelLabel:'Gasoline / LPG / NG'},
+      {sku:'FSH2000D/E', path:'/products/generators/fsh2000d-e/', fuel:'diesel', type:'open', rated:2.0, max:2.2, unit:'kW', noise:'77 dB', wt:'58 kg', c20:'132 pcs / 20GP', fuelLabel:'Diesel (170F)'},
+      {sku:'FSH3500D/E', path:'/products/generators/fsh3500d-e/', fuel:'diesel', type:'open', rated:3.0, max:3.3, unit:'kW', noise:'77 dB', wt:'74 kg', c20:'132 pcs / 20GP', fuelLabel:'Diesel (178F)'},
+      {sku:'FSH6500D/E', path:'/products/generators/fsh6500d-e/', fuel:'diesel', type:'open', rated:5.0, max:5.5, unit:'kW', noise:'77 dB', wt:'95 kg', c20:'96 pcs / 20GP', fuelLabel:'Diesel (186FA)'},
+      {sku:'FSH8500D/E', path:'/products/generators/fsh8500d-e/', fuel:'diesel', type:'open', rated:6.5, max:7.0, unit:'kW', noise:'77 dB', wt:'105 kg', c20:'96 pcs / 20GP', fuelLabel:'Diesel (192F)'},
+      {sku:'FSH10000D/E', path:'/products/generators/fsh10000d-e/', fuel:'diesel', type:'open', rated:7.5, max:8.0, unit:'kW', noise:'80 dB', wt:'105 kg', c20:'110 pcs / 20GP', fuelLabel:'Diesel (195F)'},
+      {sku:'FSH6500DS', path:'/products/generators/fsh6500ds/', fuel:'diesel', type:'silent', rated:5.0, max:5.5, unit:'kW', noise:'72 dB', wt:'165 kg', c20:'72 pcs / 20GP', fuelLabel:'Silent Diesel (186FE)'},
+      {sku:'FSH7500DS', path:'/products/generators/fsh7500ds/', fuel:'diesel', type:'silent', rated:5.5, max:6.0, unit:'kW', noise:'72 dB', wt:'170 kg', c20:'72 pcs / 20GP', fuelLabel:'Silent Diesel (188FE)'},
+      {sku:'FSH8500DS', path:'/products/generators/fsh8500ds/', fuel:'diesel', type:'silent', rated:6.5, max:7.0, unit:'kW', noise:'72 dB', wt:'185 kg', c20:'72 pcs / 20GP', fuelLabel:'Silent Diesel (192FA)'},
+      {sku:'FSH10000DS', path:'/products/generators/fsh10000ds/', fuel:'diesel', type:'silent', rated:7.5, max:8.5, unit:'kW', noise:'72 dB', wt:'220 kg', c20:'66 pcs / 20GP', fuelLabel:'Silent Diesel (195FE)'},
+      {sku:'FSH11000DS', path:'/products/generators/fsh11000ds/', fuel:'diesel', type:'silent', rated:9.5, max:10.5, unit:'kW', noise:'72 dB', wt:'240 kg', c20:'66 pcs / 20GP', fuelLabel:'Silent Diesel (1100FE)'},
+      {sku:'FSH12000S', path:'/products/generators/fsh12000s/', fuel:'diesel', type:'silent', rated:11.0, max:11.5, unit:'kW', noise:'Silent V-Twin', wt:'300 kg', c20:'On request', fuelLabel:'V-Twin Silent Diesel (2V88)'},
+      {sku:'FSH15000S', path:'/products/generators/fsh15000s/', fuel:'diesel', type:'silent', rated:12.0, max:12.5, unit:'kW', noise:'Silent V-Twin', wt:'340 kg', c20:'On request', fuelLabel:'V-Twin Silent Diesel (2V92)'},
+      {sku:'FSH20000S', path:'/products/generators/fsh20000s/', fuel:'diesel', type:'silent', rated:17.0, max:18.0, unit:'kW', noise:'Silent V-Twin', wt:'360 kg', c20:'On request', fuelLabel:'V-Twin Silent Diesel (2V95)'},
+      {sku:'FSH6500D(E)W', path:'/products/generators/fsh6500dew/', fuel:'diesel', type:'welder', rated:5.0, max:5.5, unit:'kW + 180A', noise:'77 dB', wt:'125 kg', c20:'96 Open / 72 Silent', fuelLabel:'Diesel Welder (188FE)'},
+      {sku:'FSH7500D(E)W', path:'/products/generators/fsh7500dew/', fuel:'diesel', type:'welder', rated:6.5, max:7.0, unit:'kW + 200A', noise:'77 dB', wt:'135 kg', c20:'96 Open / 72 Silent', fuelLabel:'Diesel Welder (192FE)'}
+    ];
+    function updateCalc(){
+      var hz = document.getElementById('calcHz').value;
+      var fuel = document.getElementById('calcFuel').value;
+      var type = document.getElementById('calcType').value;
+      var load = parseFloat(document.getElementById('calcLoad').value);
+      var alt = parseInt(document.getElementById('calcAlt').value, 10);
+      document.getElementById('calcLoadVal').textContent = load.toFixed(1) + ' kW';
+      document.getElementById('calcAltVal').textContent = alt === 0 ? '0 m (Sea Level)' : alt + ' m';
+      var deratePct = alt <= 300 ? 0 : Math.min(38, Math.round((alt / 300) * 3.2));
+      var effectiveFactor = Math.max(0.62, 1 - deratePct / 100);
+      var reqRated = (load * 1.2) / effectiveFactor;
+      document.getElementById('calcSummary').innerHTML =
+        '<strong>Target Continuous Load:</strong> ' + load.toFixed(1) + ' kW + 20% headroom' +
+        (deratePct > 0 ? ' · <strong>Altitude Derating (' + alt + ' m):</strong> -' + deratePct + '%' : ' · <strong>Altitude Derating:</strong> 0%') +
+        '<br><strong>Recommended Sea-Level Rated Output:</strong> <span style="color:#0070d5;font-weight:700;">' + reqRated.toFixed(1) + ' kW / kVA</span> (' + hz + ')';
+      var pool = MODELS.filter(function(m){
+        if (fuel !== 'all' && m.fuel !== fuel) return false;
+        if (type !== 'any' && m.type !== type) return false;
+        return true;
+      });
+      if (!pool.length) pool = MODELS.slice();
+      var matches = pool.filter(function(m){ return m.rated >= reqRated * 0.92; }).sort(function(a,b){ return a.rated - b.rated; }).slice(0, 4);
+      var box = document.getElementById('calcResults');
+      if (!matches.length) {
+        box.innerHTML = '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;"><strong>Required sea-level rating (' + reqRated.toFixed(1) + ' kW) exceeds 18 kW portable/V-Twin sets.</strong><p style="font-size:13.5px;color:#525252;margin:8px 0 12px;">Step up to our turbocharged water-cooled 20–1,000 kW industrial diesel generators (superior high-altitude retention).</p><a href="' + prefix + '/high-power-generators/" class="pill-btn pill-dark">Explore 20–1,000 kW Industrial Series ›</a></div>';
+        return;
+      }
+      box.innerHTML = matches.map(function(m){
+        var specTxt = hz + ' | ' + m.fuelLabel + ' | Load ' + load.toFixed(1) + 'kW @ ' + alt + 'm';
+        return '<div style="background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">' +
+          '<div><a href="' + prefix + m.path + '" style="font-size:16px;font-weight:700;color:#111;text-decoration:none;">' + m.sku + '</a> <span style="font-size:12px;color:#0070d5;background:#eff6ff;padding:2px 8px;border-radius:99px;font-weight:600;">' + m.rated + ' / ' + m.max + ' ' + m.unit + '</span>' +
+          '<div style="font-size:12.5px;color:#525252;margin-top:4px;">' + m.fuelLabel + ' · ' + m.noise + ' · ' + m.wt + ' · 20GP: ' + m.c20 + '</div></div>' +
+          '<div style="display:flex;gap:8px;align-items:center;"><a href="' + prefix + m.path + '" class="text-link" style="font-size:13px;">Specs ›</a>' +
+          '<button type="button" class="pill-btn pill-dark add-quote" style="padding:7px 14px;font-size:12.5px;" data-id="' + m.sku + '" data-name="' + m.sku + ' Generator (' + m.rated + ' ' + m.unit + ')" data-spec="' + specTxt + '">+ Quote</button></div></div>';
+      }).join('');
+    }
+    ['calcHz','calcFuel','calcType','calcLoad','calcAlt'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('input', updateCalc);
+      if (el) el.addEventListener('change', updateCalc);
+    });
+    updateCalc();
+  })();
+  </script>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Familias de Productos</h5>
+          <ul>
+            <li><a href="/es/products/engines/">Motores (32)</a></li>
+            <li><a href="/es/products/generators/">Generadores (31)</a></li>
+            <li><a href="/es/products/water-pumps/">Bombas de agua (12)</a></li>
+            <li><a href="/es/products/construction-machinery/">Maquinaria de construcción (12)</a></li>
+            <li><a href="/es/products/agricultural-machinery/">Maquinaria agrícola (9)</a></li>
+            <li><a href="/es/products/garden-machinery/">Maquinaria de jardín (6)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Ingeniería</h5>
+          <ul>
+            <li><a href="/es/customization/">Personalización</a></li>
+            <li><a href="/es/certifications/">Fabricación y calidad</a></li>
+            <li><a href="/es/guides/">Guías Técnicas (7)</a></li>
+            <li><a href="/es/applications/standby-and-site-power/">Soluciones de Respaldo</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Empresa</h5>
+          <ul>
+            <li><a href="/es/about/">Sobre Fujiheng</a></li>
+            <li><a href="/es/certifications/">Certificaciones y calidad</a></li>
+            <li><a href="/es/news/">Noticias</a></li>
+            <li><a href="/es/high-power-generators/">Alta Potencia 20–1,000 kW</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contacto Exportación</h5>
+          <ul class="footer-contact-list">
+            <li>
+              <a href="mailto:Noahsun@fujihengpower.com" class="contact-line">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+                <span>Noahsun@fujihengpower.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:0086-18662020695" class="contact-line">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>0086-18662020695</span>
+              </a>
+            </li>
+            <li style="font-size:12px;color:#737373;">Yancheng, Jiangsu, China</li>
+          </ul>
+          <div class="social-circle-row" aria-label="Social Media">
+            <button type="button" class="social-circle-btn" title="WeChat: 0086-18662020695" onclick="if(navigator.clipboard){navigator.clipboard.writeText('0086-18662020695');}if(window.showToast){showToast('WeChat: 0086-18662020695 (Copied)');}else{alert('WeChat: 0086-18662020695');}" aria-label="WeChat">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 4C5.36 4 2 6.8 2 10.25c0 1.94 1.07 3.67 2.74 4.82L4 17.5l2.63-1.32c.9.25 1.86.38 2.87.38.28 0 .56-.02.83-.05A5.3 5.3 0 0 1 10 14.75c0-3.18 2.91-5.75 6.5-5.75.34 0 .68.03 1 .08C16.82 6.13 13.5 4 9.5 4zm-2.4 4.9a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm4.8 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/><path d="M16.5 10c-3.04 0-5.5 2.13-5.5 4.75s2.46 4.75 5.5 4.75c.72 0 1.4-.12 2.04-.33L20.5 20.2l-.55-1.85A4.6 4.6 0 0 0 22 14.75C22 12.13 19.54 10 16.5 10zm-1.8 3.9a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7zm3.6 0a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7z"/></svg>
+            </button>
+            <a href="https://www.facebook.com/fujihengpower" target="_blank" rel="noopener" class="social-circle-btn" aria-label="Facebook">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/fujihengpower" target="_blank" rel="noopener" class="social-circle-btn" aria-label="Instagram">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@fujihengpower" target="_blank" rel="noopener" class="social-circle-btn" aria-label="TikTok">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.8a8.18 8.18 0 0 0 4.78 1.53V6.88a4.85 4.85 0 0 1-1.02-.19z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Catálogo PDF 2026</h5>
+          <p>Recibe nuestro catálogo completo de 1.8–1,000 kW y tablas de contenedores.</p>
+          <a href="/assets/Fujiheng-2026-Catalog.pdf" download="Fujiheng-2026-Catalog.pdf" class="text-link" style="display:inline-block;margin:2px 0 12px;font-size:13px;font-weight:600;color:var(--fsh-blue-deep);">↓ Descargar PDF (13.8 MB) ›</a>
+          <form class="sub-form" id="subForm">
+            <input type="email" placeholder="Correo corporativo" required>
+            <button type="submit">Enviar</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Yancheng Fujiheng Power Machinery Co., Ltd. All Rights Reserved.</span>
+        <div class="footer-socials">
+          <a href="/es/privacy-policy/">Privacy Policy</a>
+          <a href="/es/terms/">Terms of Use</a>
+          <a href="https://www.linkedin.com/company/fujihengpower" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.youtube.com/@fujihengpower" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.facebook.com/fujihengpower" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.instagram.com/fujihengpower" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="rfq-drawer" id="rfqDrawer" aria-label="Quotation Request">
+    <div class="drawer-head">
+      <h3>Lista de Cotización</h3>
+      <button class="drawer-close" id="closeDrawerBtn" aria-label="Close">×</button>
+    </div>
+    <div class="drawer-body">
+      <div id="cartList"></div>
+      <form class="drawer-form" id="drawerForm">
+        <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off">
+        <input type="text" name="name" placeholder="Su Nombre *" required>
+        <input type="text" name="company" placeholder="Empresa / Distribuidor *" required>
+        <input type="email" name="email" placeholder="Correo Corporativo *" required>
+        <select name="market">
+          <option>Latin America (60Hz / 50Hz)</option>
+          <option>North America (US / Canada · 60Hz)</option>
+          <option>Europe (EU / UK · 50Hz)</option>
+          <option>Other Export Market</option>
+        </select>
+        <textarea name="message" rows="3" placeholder="Cantidad (ej. 1×20GP), voltaje/frecuencia o notas de marca OEM..."></textarea>
+        <button type="submit" class="pill-btn pill-dark" style="width:100%;">Enviar Solicitud de Fábrica</button>
+        <a id="drawerWaLink" href="https://wa.me/8618662020695" target="_blank" rel="noopener" style="text-align:center;font-size:13px;color:#0070d5;margin-top:4px;">O chatea por WhatsApp ›</a>
+      </form>
+    </div>
+  </aside>
+  <div class="toast" id="toast"></div>
+  <script src="/assets/app.js?v=20261225b"></script>
+</body>
+</html>
