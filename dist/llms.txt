@@ -22,7 +22,7 @@
 - [2–6 Inch Gasoline & Diesel Water Pumps (12 models)](https://fujihengpower.com/products/water-pumps/): 2" to 6" self-priming aluminum transfer pumps (36–160 m³/h, 8 m suction: FSHWP20–FSHWP60D, FSHPTG210/310) and cast-iron high-pressure irrigation/firefighting pumps up to 105 m lift head (WP20I 80m, WP30I 105m, WP40I-2 75m/110 m³/h).
 - [Construction Machinery (12 models)](https://fujihengpower.com/products/construction-machinery/): Tamping rammers (RM80, 1,000 kg impact force), forward & bidirectional vibratory plate compactors (FSHC-60, FSHC-90, FSHC-90T, FSHC-100, FSHC-160, FSHC-330), power trowels, concrete cutters, and concrete vibrators.
 - [Agricultural Machinery (9 models)](https://fujihengpower.com/products/agricultural-machinery/): 5–13 HP full gear-driven gasoline & diesel rotary power tillers (WG4.0 to WG7.5-135FC-ZC) and 18 HP ZS1105 water-cooled diesel walking tractor with 600mm 18-blade rotavator (FSH-18L).
-- [Garden Machinery (6 models)](https://fujihengpower.com/products/garden-machinery/): 165–248 bar (2200–3600 PSI) commercial petrol & diesel pressure washers (FSHW220–FSHW360D) and agricultural power sprayers.
+- [Garden Machinery (6 models)](https://fujihengpower.com/products/garden-machinery/): 165–248 bar (2,200–3,600 PSI, 2.25–4.81 GPM, up to ~17,300 Cleaning Units) commercial gas & diesel pressure washers (FSHW220, FSHW270, FSHW360B, FSHW360D) and 13–40 L/min orchard agricultural power sprayers (FSHS22A, FSHS30A-D).
 
 ## Interactive Tools & Regional Export Pages
 - [Interactive 50/60 Hz Generator Sizing & 20GP Loading Calculator](https://fujihengpower.com/generator-sizing-calculator/)
@@ -40,6 +40,7 @@
 - [Silent vs. Open-Frame Diesel Generators & 20GP Loading](https://fujihengpower.com/guides/silent-vs-open-frame-diesel-generators/)
 - [Rotary Power Tiller (5–13 HP) vs. 18HP Diesel Walking Tractor Guide](https://fujihengpower.com/guides/power-tiller-vs-walking-tractor/)
 - [Tamping Rammer vs. Plate Compactor (Soil & kN Guide)](https://fujihengpower.com/guides/tamping-rammer-vs-plate-compactor/)
+- [Commercial Gas vs. Diesel Pressure Washers (PSI, GPM & Bar Guide)](https://fujihengpower.com/guides/commercial-pressure-washer-psi-gpm-guide/)
 - [OEM Customization & Private Label](https://fujihengpower.com/customization/)
 - [Manufacturing, Automated Lines & Certifications](https://fujihengpower.com/certifications/)
 - [Direct Factory RFQ & Contact](https://fujihengpower.com/contact/)

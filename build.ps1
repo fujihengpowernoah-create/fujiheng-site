@@ -1436,6 +1436,17 @@ $homeNewsRows
         elseif ($sku -match '^FSHV' -or $allTxt -match 'Vibrator') { $cTags.Add('vibrator') }
         if ($allTxt -match 'Bidirectional|Reversible') { $cTags.Add('reversible') }
         $pumpTagsAttr = " data-con-tags=`"$($cTags -join ' ')`""
+      } elseif ($mainCat -eq 'garden-machinery') {
+        $gTags = [System.Collections.Generic.List[string]]::new()
+        $allTxt = "$sku $($_.title) $($_.description) $specLine"
+        if ($sku -match '^FSHS' -or $allTxt -match 'Sprayer') {
+          $gTags.Add('sprayer')
+        } else {
+          $gTags.Add('washer')
+        }
+        if ($allTxt -match 'FSH200|FSH20-A|FSH390|FSH160|Petrol|Gasoline') { $gTags.Add('gasoline') }
+        if ($sku -match '360D$' -or $allTxt -match '186FE|173F|Diesel') { $gTags.Add('diesel') }
+        $pumpTagsAttr = " data-gar-tags=`"$($gTags -join ' ')`""
       }
       @"
       <article class="cat-card" data-search="$(HtmlEsc "$sku $($_.title) $specLine")"$pumpTagsAttr>
@@ -1492,6 +1503,13 @@ $homeNewsRows
       $cutLbl     = if ($L.code -eq 'es') { 'Cortadoras (2)' } elseif ($L.code -eq 'pt') { 'Cortadoras (2)' } else { 'Concrete Cutters (2)' }
       $vibLbl     = if ($L.code -eq 'es') { 'Vibradores (1)' } elseif ($L.code -eq 'pt') { 'Vibradores (1)' } else { 'Concrete Vibrators (1)' }
       $subPills   = "<button type=`"button`" class=`"cat-pill con-filter-pill active`" data-cf=`"all`">$allConLbl</button><button type=`"button`" class=`"cat-pill con-filter-pill`" data-cf=`"compactor`">$compLbl</button><button type=`"button`" class=`"cat-pill con-filter-pill`" data-cf=`"rammer`">$ramLbl</button><button type=`"button`" class=`"cat-pill con-filter-pill`" data-cf=`"trowel`">$trowLbl</button><button type=`"button`" class=`"cat-pill con-filter-pill`" data-cf=`"cutter`">$cutLbl</button><button type=`"button`" class=`"cat-pill con-filter-pill`" data-cf=`"vibrator`">$vibLbl</button>"
+    } elseif ($mainCat -eq 'garden-machinery') {
+      $allGarLbl  = if ($L.code -eq 'es') { 'Todos (6)' } elseif ($L.code -eq 'pt') { 'Todos (6)' } else { 'All (6)' }
+      $washLbl    = if ($L.code -eq 'es') { 'Hidrolavadoras (4)' } elseif ($L.code -eq 'pt') { 'Lavadoras de Alta Pressão (4)' } else { 'Pressure Washers (4)' }
+      $sprayLbl   = if ($L.code -eq 'es') { 'Fumigadoras Agrícolas (2)' } elseif ($L.code -eq 'pt') { 'Pulverizadores Agrícolas (2)' } else { 'Power Sprayers (2)' }
+      $garGasLbl  = if ($L.code -eq 'es') { 'Gasolina (5)' } elseif ($L.code -eq 'pt') { 'Gasolina (5)' } else { 'Gasoline (5)' }
+      $garDslLbl  = if ($L.code -eq 'es') { 'Diésel (4)' } elseif ($L.code -eq 'pt') { 'Diesel (4)' } else { 'Diesel (4)' }
+      $subPills   = "<button type=`"button`" class=`"cat-pill gar-filter-pill active`" data-gf=`"all`">$allGarLbl</button><button type=`"button`" class=`"cat-pill gar-filter-pill`" data-gf=`"washer`">$washLbl</button><button type=`"button`" class=`"cat-pill gar-filter-pill`" data-gf=`"sprayer`">$sprayLbl</button><button type=`"button`" class=`"cat-pill gar-filter-pill`" data-gf=`"gasoline`">$garGasLbl</button><button type=`"button`" class=`"cat-pill gar-filter-pill`" data-gf=`"diesel`">$garDslLbl</button>"
     } else {
       $subPills = "<a href=`"$p/products/`" class=`"cat-pill`">← $($L.ui.allProducts)</a>"
     }
@@ -2106,6 +2124,135 @@ $homeNewsRows
   </section>
 "@
       $catFaqLd = ',{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When should I use the RM80 tamping rammer vs. an FSHC plate compactor?","acceptedAnswer":{"@type":"Answer","text":"Use the RM80 tamping rammer (88 kg, ~10 kN / 2,200 lbf) for cohesive clay soils, narrow utility trenches, and foundation backfills. Use FSHC-60 through FSHC-330 plate compactors (10-50 kN / 2,250-11,240 lbf) for granular sand, gravel sub-bases, pavers, and asphalt."}},{"@type":"Question","name":"Which vibrator poker couplings does FUJIHENG FSHV-SERIES support?","acceptedAnswer":{"@type":"Answer","text":"FSHV-SERIES concrete vibrators support Pin Type, Butterfly, Dynapac, Japan, and Malaysia couplings with 28 to 60 mm poker heads and 6 m flexible shafts."}},{"@type":"Question","name":"Can rental fleets order gasoline or diesel options across compactors and cutters?","acceptedAnswer":{"@type":"Answer","text":"Yes. Heavy reversible plate compactors (FSHC-160 35 kN, FSHC-330 50 kN) and concrete cutters (FSHCT400, FSHCT500) offer both gasoline (GX390/GX420 class) and air-cooled diesel (178F/186F/192F) engines."}}]}'
+    } elseif ($mainCat -eq 'garden-machinery') {
+      if ($L.code -eq 'es') {
+        $catMetaTitle = 'Hidrolavadoras 2200–3600 PSI y Fumigadoras | FUJIHENG'
+        $catMetaDesc  = 'Compare 6 equipos Fujiheng: hidrolavadoras gasolina y diésel de 165–248 bar (2200–3600 PSI, 2.25–4.81 GPM) y fumigadoras agrícolas de 13–40 L/min.'
+        $catDisplayH1 = 'Hidrolavadoras Comerciales (2200–3600 PSI) y Fumigadoras Agrícolas'
+      } elseif ($L.code -eq 'pt') {
+        $catMetaTitle = 'Lavadoras 2200–3600 PSI e Pulverizadores | FUJIHENG'
+        $catMetaDesc  = 'Compare 6 equipamentos Fujiheng: lavadoras gasolina e diesel de 165–248 bar (2200–3600 PSI, 2.25–4.81 GPM) e pulverizadores agrícolas de 13–40 L/min.'
+        $catDisplayH1 = 'Lavadoras de Alta Pressão (2200–3600 PSI) e Pulverizadores Agrícolas'
+      } else {
+        $catMetaTitle = '2200–3600 PSI Gas/Diesel Pressure Washers & Sprayers | FUJIHENG'
+        $catMetaDesc  = 'Compare 6 commercial gas & diesel pressure washers (165–248 bar / 2,200–3,600 PSI, 2.25–4.81 GPM) and 13–40 L/min orchard sprayers. Request FOB quote.'
+        $catDisplayH1 = 'Commercial Gas & Diesel Pressure Washers & Power Sprayers'
+      }
+      $catHeroSub  = 'Compare 6 engine-driven commercial cleaning & agricultural spraying units: 4 high-pressure washers from 165 to 248 bar (2,200–3,600 PSI) and 510 to 1,092 L/h (2.25–4.81 GPM, up to ~17,300 Cleaning Units) with 6.5–13 HP gasoline or 10 HP diesel engines, plus 2 high-flow orchard power sprayers (13–40 L/min, 10–40 bar).'
+      $catHeroCtas = @"
+    <div class="hero-actions" style="margin-top:20px;">
+      <a href="#gar-catalog" class="pill-btn pill-dark">Filter All 6 Models ↓</a>
+      <a href="#gar-compare" class="pill-btn pill-outline-dark">Compare PSI, GPM &amp; Bar</a>
+      <a href="$p/guides/commercial-pressure-washer-psi-gpm-guide/" class="pill-btn pill-outline-dark">PSI &amp; GPM Sizing Guide ›</a>
+      <a href="#gar-rfq" class="pill-btn pill-outline-dark">Request Factory Quote</a>
+    </div>
+"@
+      $catAfterMain = @"
+  <script>
+  (function(){
+    var pills = document.querySelectorAll('.gar-filter-pill');
+    var cards = document.querySelectorAll('#gar-catalog .cat-card');
+    var search = document.getElementById('catalogSearch');
+    var activeTag = 'all';
+    function applyGarFilter(){
+      var q = search ? (search.value || '').trim().toLowerCase() : '';
+      cards.forEach(function(c){
+        var tags = (c.getAttribute('data-gar-tags') || '').split(/\s+/);
+        var txt = (c.getAttribute('data-search') || '').toLowerCase();
+        var okTag = (activeTag === 'all') || (tags.indexOf(activeTag) !== -1);
+        var okQ = (!q) || (txt.indexOf(q) !== -1);
+        c.style.display = (okTag && okQ) ? '' : 'none';
+      });
+    }
+    pills.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        activeTag = btn.getAttribute('data-gf') || 'all';
+        pills.forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        applyGarFilter();
+      });
+    });
+    if (search) search.addEventListener('input', applyGarFilter);
+  })();
+  </script>
+  <section class="pdp-section" id="gar-selection" style="max-width:1280px;margin:0 auto;padding:48px 24px 16px;">
+    <h2>Commercial Selection Criteria (PSI, GPM, Bar &amp; L/min)</h2>
+    <p style="color:#525252;max-width:860px;margin-bottom:24px;">Match pressure, water flow, and engine fuel to fleet washing, concrete cleaning, or orchard spraying—or read our <a href="$p/guides/commercial-pressure-washer-psi-gpm-guide/" class="text-link">Commercial Pressure Washer PSI, GPM &amp; Diesel Guide</a>.</p>
+    <div class="logistics-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">
+      <div class="log-box"><small>Pressure Range</small><strong>165 – 248 bar (2,200–3,600 PSI)</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">2,200 PSI light commercial, 2,700 PSI mid-duty, and 3,600 PSI heavy jobsite &amp; fleet degreasing.</span></div>
+      <div class="log-box"><small>Flow &amp; Cleaning Units</small><strong>2.25 – 4.81 GPM (~17,300 CU)</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">510–1,092 L/h (8.5–18.2 L/min). High GPM rinses grease and mud up to 3.5&times; faster than 2.2 GPM units.</span></div>
+      <div class="log-box"><small>Gasoline &amp; Diesel Power</small><strong>5.0 – 13 HP Engines</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">Honda GX / Robin EY20-class petrol (FSH160–FSH390) and Yanmar-class diesel (FSH173F / FSH186FE).</span></div>
+      <div class="log-box"><small>Start &amp; Mobility</small><strong>Manual / Electric Start</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">All 4 pressure washers support recoil or 12V key-start on compact steel frames (30–97 kg).</span></div>
+      <div class="log-box"><small>Orchard &amp; Crop Spraying</small><strong>13 – 40 L/min (3.4–10.6 GPM)</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">FSHS22A (10–40 bar) &amp; FSHS30A-D (20–35 bar) power sprayers built for fruit trees &amp; plantations.</span></div>
+    </div>
+  </section>
+
+  <section class="pdp-section" id="gar-compare" style="max-width:1280px;margin:0 auto;padding:36px 24px 16px;">
+    <h2>All 6 Pressure Washers &amp; Power Sprayers Comparison</h2>
+    <p style="color:#525252;max-width:860px;margin-bottom:20px;">Compare verified bar / PSI, water flow in L/h, L/min &amp; US GPM, Cleaning Units (PSI &times; GPM), engine options, start type, and net weight.</p>
+    <div style="overflow-x:auto;">
+      <table class="spec-sheet">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Type</th>
+            <th>Pressure (bar · PSI)</th>
+            <th>Water Flow (L/h · L/min · GPM)</th>
+            <th>Cleaning Units</th>
+            <th>Engine &amp; Fuel</th>
+            <th>Start &amp; Weight</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="$p/products/garden-machinery/fshw220/" class="text-link"><strong>FSHW220</strong></a></td><td>Pressure Washer</td><td>165 bar (2,200 PSI)</td><td>510 L/h · 8.5 L/min (2.25 GPM)</td><td>~4,950 CU</td><td>FSH200 / FSH20-A (6.5 HP Gas)</td><td>Manual / Electric · 30 kg (66 lbs)</td></tr>
+          <tr><td><a href="$p/products/garden-machinery/fshw270/" class="text-link"><strong>FSHW270</strong></a></td><td>Pressure Washer</td><td>186 bar (2,700 PSI)</td><td>756 L/h · 12.6 L/min (3.33 GPM)</td><td>~8,990 CU</td><td>FSH200 / FSH20-A / FSH173F (6.5 HP Gas/Diesel)</td><td>Manual / Electric · 48 kg (106 lbs)</td></tr>
+          <tr><td><a href="$p/products/garden-machinery/fshw360b/" class="text-link"><strong>FSHW360B</strong></a></td><td>Commercial Washer</td><td><strong>248 bar (3,600 PSI)</strong></td><td><strong>1,092 L/h · 18.2 L/min (4.81 GPM)</strong></td><td><strong>~17,300 CU</strong></td><td>FSH390 (13 HP Gas)</td><td>Manual / Electric · 82 kg (181 lbs)</td></tr>
+          <tr><td><a href="$p/products/garden-machinery/fshw360d/" class="text-link"><strong>FSHW360D</strong></a></td><td>Diesel Washer</td><td><strong>248 bar (3,600 PSI)</strong></td><td><strong>1,092 L/h · 18.2 L/min (4.81 GPM)</strong></td><td><strong>~17,300 CU</strong></td><td><strong>FSH186FE (10 HP Diesel)</strong></td><td>Manual / Electric · 97 kg (214 lbs)</td></tr>
+          <tr><td><a href="$p/products/garden-machinery/fshs22a/" class="text-link"><strong>FSHS22A</strong></a></td><td>Power Sprayer</td><td>10–40 bar (145–580 PSI)</td><td>13–22 L/min (3.4–5.8 GPM)</td><td>800–1,200 rpm</td><td>FSH20-A / FSH160 / FSH173F (5.0–5.5 HP Gas/Diesel)</td><td>Trolley Frame · 28 kg (62 lbs)</td></tr>
+          <tr><td><a href="$p/products/garden-machinery/fshs30a-d/" class="text-link"><strong>FSHS30A-D</strong></a></td><td>High-Flow Sprayer</td><td>20–35 bar (290–508 PSI)</td><td><strong>30–40 L/min (7.9–10.6 GPM)</strong></td><td>High-Flow Farm</td><td>FSH20-A / FSH160 / FSH173F (5.0–5.5 HP Gas/Diesel)</td><td>Heavy Frame · 40 kg (88 lbs)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pdp-section" id="gar-rfq" style="max-width:1280px;margin:0 auto;padding:36px 24px 16px;">
+    <div class="dl-bar" style="align-items:flex-start;flex-direction:column;gap:16px;">
+      <div>
+        <h2 style="font-size:22px;margin-bottom:8px;">Request Pressure Washer &amp; Power Sprayer Factory Pricing</h2>
+        <p style="font-size:14px;color:#525252;margin-bottom:10px;">Send four parameters for datasheets, mixed-SKU 20GP/40HQ loading plans, and FOB Shanghai/Ningbo quotes within 24 hours:</p>
+        <ul style="margin:0 0 4px 18px;font-size:14px;color:#262626;line-height:1.7;">
+          <li><strong>Target Pressure &amp; Flow</strong>: 2,200 / 2,700 / 3,600 PSI (165–248 bar) washer, or 13–22 / 30–40 L/min orchard power sprayer</li>
+          <li><strong>Fuel &amp; Engine Class</strong>: Gasoline (FSH160 / FSH200 / FSH20-A / FSH390) or Diesel (FSH173F / FSH186FE)</li>
+          <li><strong>Starting System &amp; Accessories</strong>: Recoil manual start or 12V electric start, hose length, spray lance / quick-connect nozzles</li>
+          <li><strong>Destination Port &amp; Order Qty</strong> (mixed containers with engines, generators, water pumps &amp; tillers supported)</li>
+        </ul>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="pill-btn pill-dark add-quote" data-id="GARDEN-RFQ" data-name="Pressure Washers &amp; Power Sprayers Factory Quote" data-spec="Specify PSI/Bar, Flow (GPM or L/min), Gas/Diesel, Start &amp; Port">Request Factory Quote</button>
+        <a href="$p/contact/" class="pill-btn pill-outline-dark">Contact Export Team</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pdp-section" id="gar-faq" style="max-width:1280px;margin:0 auto;padding:32px 24px 64px;">
+    <h2>Pressure Washer &amp; Power Sprayer FAQs</h2>
+    <div style="display:grid;gap:16px;margin-top:16px;">
+      <div class="log-box" style="text-align:left;padding:20px 22px;">
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">Why do commercial buyers compare GPM and Cleaning Units (PSI &times; GPM), not just PSI?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">PSI breaks loose dirt and oil, while GPM carries debris away. For example, our <a href="$p/products/garden-machinery/fshw220/" class="text-link">FSHW220</a> delivers 2,200 PSI at 2.25 GPM (~4,950 CU), whereas <a href="$p/products/garden-machinery/fshw360b/" class="text-link">FSHW360B</a> and <a href="$p/products/garden-machinery/fshw360d/" class="text-link">FSHW360D</a> deliver 3,600 PSI at 4.81 GPM (~17,300 CU)—cleaning concrete, plant equipment, and heavy trucks roughly 3.5&times; faster.</p>
+      </div>
+      <div class="log-box" style="text-align:left;padding:20px 22px;">
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">What is the difference between FSHW360B (13 HP Gasoline) and FSHW360D (10 HP Diesel)?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Both deliver the exact same 248 bar (3,600 PSI) and 1,092 L/h (4.81 GPM) hydraulic output with manual or electric start. <a href="$p/products/garden-machinery/fshw360b/" class="text-link">FSHW360B</a> (82 kg, FSH390 13 HP gas) offers lower upfront cost and lighter transport, while <a href="$p/products/garden-machinery/fshw360d/" class="text-link">FSHW360D</a> (97 kg, FSH186FE 10 HP diesel) is built for continuous multi-shift diesel jobsites, mines, and farms where diesel fuel is already on site.</p>
+      </div>
+      <div class="log-box" style="text-align:left;padding:20px 22px;">
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">When should I choose FSHS22A or FSHS30A-D power sprayers instead of a pressure washer?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">High-pressure washers (165–248 bar) are engineered for hard-surface cleaning and would damage crops. For orchard pest control, vineyard misting, and livestock disinfection, choose <a href="$p/products/garden-machinery/fshs22a/" class="text-link">FSHS22A</a> (10–40 bar, 13–22 L/min) or <a href="$p/products/garden-machinery/fshs30a-d/" class="text-link">FSHS30A-D</a> (20–35 bar, 30–40 L/min), both configurable with 5.0–5.5 HP gasoline or FSH173F diesel engines.</p>
+      </div>
+    </div>
+  </section>
+"@
+      $catFaqLd = ',{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do commercial buyers compare GPM and Cleaning Units (PSI x GPM), not just PSI?","acceptedAnswer":{"@type":"Answer","text":"PSI breaks loose dirt and grease while GPM flushes debris away. FSHW220 delivers 2,200 PSI at 2.25 GPM (~4,950 CU), while FSHW360B and FSHW360D deliver 3,600 PSI at 4.81 GPM (~17,300 CU) for roughly 3.5x faster heavy commercial cleaning."}},{"@type":"Question","name":"What is the difference between FSHW360B (13 HP Gasoline) and FSHW360D (10 HP Diesel)?","acceptedAnswer":{"@type":"Answer","text":"Both deliver 248 bar (3,600 PSI) and 1,092 L/h (4.81 GPM) with manual or electric start. FSHW360B (82 kg, FSH390 gas) is lighter with lower initial cost, while FSHW360D (97 kg, FSH186FE diesel) suits continuous multi-shift diesel jobsites and agricultural fleets."}},{"@type":"Question","name":"When should I choose FSHS22A or FSHS30A-D power sprayers instead of a pressure washer?","acceptedAnswer":{"@type":"Answer","text":"Use 165-248 bar pressure washers for concrete, vehicles, and machinery. For orchards, plantations, and crop protection, choose FSHS22A (10-40 bar, 13-22 L/min) or FSHS30A-D (20-35 bar, 30-40 L/min) agricultural power sprayers with gasoline or FSH173F diesel engines."}}]}'
     }
 
     $catGuideStrip = if ($mainCat -eq 'water-pumps') {
@@ -2118,10 +2265,14 @@ $homeNewsRows
       "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>Selection Guide:</strong> <a href=`"$p/guides/power-tiller-vs-walking-tractor/`" class=`"text-link`">Rotary Power Tiller (5–13 HP) vs. 18HP Diesel Walking Tractor ›</a> <a href=`"$p/products/agricultural-machinery/fsh-18l/`" class=`"text-link`">Flagship FSH-18L 18HP Walking Tractor ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"AGR-LIST-RFQ`" data-name=`"Power Tillers &amp; Walking Tractor Quote`" data-spec=`"Specify HP, Fuel, Tilling Width &amp; 40HQ Qty`">Request Factory Quote</button></div>"
     } elseif ($mainCat -eq 'construction-machinery') {
       "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>Jobsite Guides:</strong> <a href=`"$p/guides/tamping-rammer-vs-plate-compactor/`" class=`"text-link`">Tamping Rammer vs. Plate Compactor (Soil &amp; kN Guide) ›</a> <a href=`"$p/products/construction-machinery/rm80/`" class=`"text-link`">RM80 Tamping Rammer ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"CON-LIST-RFQ`" data-name=`"Construction Compactors &amp; Concrete Quote`" data-spec=`"Specify kN Class, Engine &amp; 20GP Qty`">Request Factory Quote</button></div>"
+    } elseif ($mainCat -eq 'garden-machinery') {
+      "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>Selection Guide:</strong> <a href=`"$p/guides/commercial-pressure-washer-psi-gpm-guide/`" class=`"text-link`">Commercial Gas vs. Diesel Pressure Washers (PSI, GPM &amp; Bar) ›</a> <a href=`"$p/products/garden-machinery/fshw360d/`" class=`"text-link`">FSHW360D 3600 PSI Diesel ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"GAR-LIST-RFQ`" data-name=`"Pressure Washers &amp; Power Sprayers Quote`" data-spec=`"Specify PSI/Bar, GPM or L/min, Fuel &amp; Port`">Request Factory Quote</button></div>"
     } else { '' }
-    $mainCatalogId = if ($mainCat -eq 'water-pumps') { 'pump-catalog' } elseif ($mainCat -eq 'generators') { 'gen-catalog' } elseif ($mainCat -eq 'agricultural-machinery') { 'agr-catalog' } elseif ($mainCat -eq 'construction-machinery') { 'con-catalog' } else { 'category-catalog' }
+    $mainCatalogId = if ($mainCat -eq 'water-pumps') { 'pump-catalog' } elseif ($mainCat -eq 'generators') { 'gen-catalog' } elseif ($mainCat -eq 'agricultural-machinery') { 'agr-catalog' } elseif ($mainCat -eq 'construction-machinery') { 'con-catalog' } elseif ($mainCat -eq 'garden-machinery') { 'gar-catalog' } else { 'category-catalog' }
     $catSearchPh = if ($mainCat -eq 'generators') {
       if ($L.code -eq 'es') { 'Buscar modelo, GLP, LPG, NG, kW, silencioso, inverter...' } elseif ($L.code -eq 'pt') { 'Buscar modelo, GLP, LPG, NG, kW, silencioso, inverter...' } else { 'Search model, LPG, NG, tri-fuel, kW, silent, inverter...' }
+    } elseif ($mainCat -eq 'garden-machinery') {
+      if ($L.code -eq 'es') { 'Buscar PSI, bar, GPM, diésel, FSHW360D, fumigadora...' } elseif ($L.code -eq 'pt') { 'Buscar PSI, bar, GPM, diesel, FSHW360D, pulverizador...' } else { 'Search PSI, bar, GPM, diesel, FSHW360D, sprayer...' }
     } else { $L.ui.searchPh }
     $catBody = @"
   <section class="page-hero">
@@ -2306,6 +2457,12 @@ $homeNewsRows
       title = 'Tamping Rammer vs. Plate Compactor (Soil & kN Guide) | FUJIHENG'
       h1 = 'Tamping Rammer vs. Plate Compactor: Soil Type, Impact Force & 20GP Guide'
       description = 'Choose between an 88 kg tamping rammer (RM80) and 10–50 kN forward or reversible plate compactors by soil cohesion, trench width, and 20GP loading.'
+    },
+    [pscustomobject]@{
+      path = '/guides/commercial-pressure-washer-psi-gpm-guide'
+      title = 'Commercial Pressure Washer PSI, GPM & Diesel Guide | FUJIHENG'
+      h1 = 'Commercial Gas vs. Diesel Pressure Washers: PSI, GPM & Bar Sizing Guide'
+      description = 'Compare 2,200–3,600 PSI (165–248 bar) and 2.25–4.81 GPM commercial gas & diesel pressure washers, Cleaning Units (PSI × GPM), and orchard power sprayers.'
     }
   )
   $allGuides = @($guides) + @($extraGuides)
@@ -2683,6 +2840,45 @@ $homeNewsRows
     <ul>
       <li><strong>Asphalt &amp; Paver Accessories</strong>: Specify <a href="$p/products/construction-machinery/fshc-90t/" class="text-link">FSHC-90T</a> with a gravity-fed water tank (Mikasa MVC88-class duty) plus optional rubber paver pads, transport wheel kits, or engine-less OEM frames for hardware chains and rental fleets.</li>
       <li><strong>Slab Finishing &amp; Sawing</strong>: Pair compaction fleets with our <a href="$p/products/construction-machinery/fshs60/" class="text-link">FSHS60</a> / <a href="$p/products/construction-machinery/fshs100/" class="text-link">FSHS100</a> power trowels, <a href="$p/products/construction-machinery/fshct400/" class="text-link">FSHCT400</a> / <a href="$p/products/construction-machinery/fshct500/" class="text-link">FSHCT500</a> road cutters (35 L water tank, 36 pcs/20GP), and <a href="$p/products/construction-machinery/fshv-series/" class="text-link">FSHV-SERIES</a> concrete vibrators.</li>
+    </ul>
+"@
+    } elseif ($g.path -eq '/guides/commercial-pressure-washer-psi-gpm-guide') {
+      if ($L.code -eq 'es') {
+        $gTitle = 'Guía Hidrolavadoras Comerciales: PSI, GPM y Diésel | FUJIHENG'
+        $gH1    = 'Hidrolavadoras Comerciales Gasolina vs. Diésel: Guía de PSI, GPM y Bar'
+        $gDesc  = 'Compare hidrolavadoras de 2,200–3,600 PSI (165–248 bar) y 2.25–4.81 GPM, unidades de limpieza (PSI × GPM) y fumigadoras agrícolas de 13–40 L/min.'
+      } elseif ($L.code -eq 'pt') {
+        $gTitle = 'Guia Lavadoras Comerciais: PSI, GPM, Bar e Diesel | FUJIHENG'
+        $gH1    = 'Lavadoras de Alta Pressão Gasolina vs. Diesel: Guia de PSI, GPM e Bar'
+        $gDesc  = 'Compare lavadoras de 2.200–3.600 PSI (165–248 bar) e 2,25–4,81 GPM, unidades de limpeza (PSI × GPM) e pulverizadores agrícolas de 13–40 L/min.'
+      } else {
+        $gTitle = 'Commercial Pressure Washer PSI, GPM & Diesel Guide | FUJIHENG'
+        $gH1    = 'Commercial Gas vs. Diesel Pressure Washers: PSI, GPM & Bar Sizing Guide'
+        $gDesc  = 'Compare 2,200–3,600 PSI (165–248 bar) and 2.25–4.81 GPM commercial gas & diesel pressure washers, Cleaning Units (PSI × GPM), and orchard power sprayers.'
+      }
+      $gExtra = @"
+    <h2>Quick Answer: Size by Cleaning Units (PSI &times; GPM), Not PSI Alone</h2>
+    <p>When buyers compare commercial pressure washers, <strong>PSI (or bar)</strong> measures the stripping force that breaks oil, mud, or flaking paint loose, while <strong>GPM (or L/h)</strong> measures the rinsing volume that flushes debris away. Commercial contractors evaluate true cleaning speed using <strong>Cleaning Units (CU = PSI &times; GPM)</strong>. Compare all 6 verified units on our <a href="$p/products/garden-machinery/" class="text-link">Commercial Pressure Washers &amp; Power Sprayers</a> catalog page.</p>
+    <table class="spec-sheet" style="margin:24px 0;">
+      <thead><tr><th>Model</th><th>Pressure (bar · PSI)</th><th>Flow (L/h · L/min · GPM)</th><th>Cleaning Units</th><th>Engine &amp; Weight</th><th>Best Duty Class</th></tr></thead>
+      <tbody>
+        <tr><td><a href="$p/products/garden-machinery/fshw220/" class="text-link"><strong>FSHW220</strong></a></td><td>165 bar (2,200 PSI)</td><td>510 L/h · 8.5 L/min (2.25 GPM)</td><td>~4,950 CU</td><td>FSH200 / FSH20-A (6.5 HP Gas) · 30 kg</td><td>Light commercial, vehicles, patios, shop yards</td></tr>
+        <tr><td><a href="$p/products/garden-machinery/fshw270/" class="text-link"><strong>FSHW270</strong></a></td><td>186 bar (2,700 PSI)</td><td>756 L/h · 12.6 L/min (3.33 GPM)</td><td>~8,990 CU</td><td>FSH200 / FSH20-A / FSH173F (6.5 HP Gas/Diesel) · 48 kg</td><td>Mid-duty contractors, farm tools, driveways</td></tr>
+        <tr><td><a href="$p/products/garden-machinery/fshw360b/" class="text-link"><strong>FSHW360B</strong></a></td><td><strong>248 bar (3,600 PSI)</strong></td><td><strong>1,092 L/h · 18.2 L/min (4.81 GPM)</strong></td><td><strong>~17,300 CU</strong></td><td>FSH390 (13 HP Gas) · 82 kg</td><td>Heavy commercial concrete, trucks &amp; rental fleets</td></tr>
+        <tr><td><a href="$p/products/garden-machinery/fshw360d/" class="text-link"><strong>FSHW360D</strong></a></td><td><strong>248 bar (3,600 PSI)</strong></td><td><strong>1,092 L/h · 18.2 L/min (4.81 GPM)</strong></td><td><strong>~17,300 CU</strong></td><td><strong>FSH186FE (10 HP Diesel)</strong> · 97 kg</td><td>Continuous multi-shift mining, farm &amp; heavy fleet wash</td></tr>
+      </tbody>
+    </table>
+    <h2>Gasoline (FSHW360B) vs. Diesel (FSHW360D) at 3,600 PSI / 4.81 GPM</h2>
+    <ul>
+      <li><strong>Choose <a href="$p/products/garden-machinery/fshw360b/" class="text-link">FSHW360B (13 HP Gasoline)</a></strong> when operators load and unload machines daily across jobsites (82 kg vs. 97 kg), require lower initial purchase cost, and run standard gasoline alongside GX390-class generators or concrete cutters.</li>
+      <li><strong>Choose <a href="$p/products/garden-machinery/fshw360d/" class="text-link">FSHW360D (10 HP Diesel)</a></strong> when washing fleets on quarries, farms, ports, or industrial yards that standardize on diesel fuel, need longer continuous daily hours, and prefer electric key-start on the proven <a href="$p/products/engines/fsh186fa/" class="text-link">186F-class diesel platform</a>.</li>
+      <li><strong>Mid-Duty Fuel Flexibility</strong>: <a href="$p/products/garden-machinery/fshw270/" class="text-link">FSHW270</a> (2,700 PSI / 3.33 GPM, 48 kg) ships with either 6.5 HP gasoline (FSH200 / FSH20-A) or FSH173F diesel, giving distributors a compact diesel wash option below 50 kg.</li>
+    </ul>
+    <h2>Pressure Washer vs. Agricultural Power Sprayer (FSHS22A &amp; FSHS30A-D)</h2>
+    <p>Importers serving agricultural regions often stock both product types in the same container, because their pressure and flow envelopes serve completely different tasks:</p>
+    <ul>
+      <li><strong>High-Pressure Washers (165–248 bar / 2,200–3,600 PSI)</strong>: Concentrated high-velocity jets for hard surfaces (concrete, machinery, livestock pens, vehicle undercarriages).</li>
+      <li><strong>Agricultural Power Sprayers (10–40 bar / 145–580 PSI)</strong>: Gentle, high-volume atomized spraying across tall fruit trees, vineyards, and crop rows without damaging foliage—<a href="$p/products/garden-machinery/fshs22a/" class="text-link">FSHS22A</a> (13–22 L/min / 3.4–5.8 GPM, 28 kg) for compact orchards, and <a href="$p/products/garden-machinery/fshs30a-d/" class="text-link">FSHS30A-D</a> (30–40 L/min / 7.9–10.6 GPM, 40 kg) for high-flow plantations. Both run on 5.0–5.5 HP gasoline (FSH20-A / FSH160) or FSH173F diesel engines.</li>
     </ul>
 "@
     } else {
@@ -3825,7 +4021,7 @@ Write-DistFile 'llms.txt' @"
 - [2–6 Inch Gasoline & Diesel Water Pumps ($cntPump models)]($($cfg.domain)/products/water-pumps/): 2" to 6" self-priming aluminum transfer pumps (36–160 m³/h, 8 m suction: FSHWP20–FSHWP60D, FSHPTG210/310) and cast-iron high-pressure irrigation/firefighting pumps up to 105 m lift head (WP20I 80m, WP30I 105m, WP40I-2 75m/110 m³/h).
 - [Construction Machinery ($cntCon models)]($($cfg.domain)/products/construction-machinery/): Tamping rammers (RM80, 1,000 kg impact force), forward & bidirectional vibratory plate compactors (FSHC-60, FSHC-90, FSHC-90T, FSHC-100, FSHC-160, FSHC-330), power trowels, concrete cutters, and concrete vibrators.
 - [Agricultural Machinery ($cntAgr models)]($($cfg.domain)/products/agricultural-machinery/): 5–13 HP full gear-driven gasoline & diesel rotary power tillers (WG4.0 to WG7.5-135FC-ZC) and 18 HP ZS1105 water-cooled diesel walking tractor with 600mm 18-blade rotavator (FSH-18L).
-- [Garden Machinery ($cntGar models)]($($cfg.domain)/products/garden-machinery/): 165–248 bar (2200–3600 PSI) commercial petrol & diesel pressure washers (FSHW220–FSHW360D) and agricultural power sprayers.
+- [Garden Machinery ($cntGar models)]($($cfg.domain)/products/garden-machinery/): 165–248 bar (2,200–3,600 PSI, 2.25–4.81 GPM, up to ~17,300 Cleaning Units) commercial gas & diesel pressure washers (FSHW220, FSHW270, FSHW360B, FSHW360D) and 13–40 L/min orchard agricultural power sprayers (FSHS22A, FSHS30A-D).
 
 ## Interactive Tools & Regional Export Pages
 - [Interactive 50/60 Hz Generator Sizing & 20GP Loading Calculator]($($cfg.domain)/generator-sizing-calculator/)
@@ -3843,6 +4039,7 @@ Write-DistFile 'llms.txt' @"
 - [Silent vs. Open-Frame Diesel Generators & 20GP Loading]($($cfg.domain)/guides/silent-vs-open-frame-diesel-generators/)
 - [Rotary Power Tiller (5–13 HP) vs. 18HP Diesel Walking Tractor Guide]($($cfg.domain)/guides/power-tiller-vs-walking-tractor/)
 - [Tamping Rammer vs. Plate Compactor (Soil & kN Guide)]($($cfg.domain)/guides/tamping-rammer-vs-plate-compactor/)
+- [Commercial Gas vs. Diesel Pressure Washers (PSI, GPM & Bar Guide)]($($cfg.domain)/guides/commercial-pressure-washer-psi-gpm-guide/)
 - [OEM Customization & Private Label]($($cfg.domain)/customization/)
 - [Manufacturing, Automated Lines & Certifications]($($cfg.domain)/certifications/)
 - [Direct Factory RFQ & Contact]($($cfg.domain)/contact/)
