@@ -744,7 +744,7 @@ function initGlobalSearch() {
     const q = raw.trim().toLowerCase();
     if (!q) { resultsEl.innerHTML = ''; return; }
     if (!indexData) {
-      resultsEl.innerHTML = '<div class="gs-empty">Loading 101 models...</div>';
+      resultsEl.innerHTML = '<div class="gs-empty">Loading catalog models...</div>';
       return;
     }
     const tokens = q.split(/\s+/).filter(Boolean);
@@ -754,7 +754,7 @@ function initGlobalSearch() {
     }).slice(0, 8);
 
     if (!hits.length) {
-      resultsEl.innerHTML = `<div class="gs-empty">No matching model for "${raw.replace(/</g, '&lt;')}". <a href="${langPrefix}/products/" style="color:var(--fsh-blue-deep);text-decoration:underline;">Browse all 101 models →</a></div>`;
+      resultsEl.innerHTML = `<div class="gs-empty">No matching model for "${raw.replace(/</g, '&lt;')}". <a href="${langPrefix}/products/" style="color:var(--fsh-blue-deep);text-decoration:underline;">Browse all ${indexData.length} models →</a></div>`;
       return;
     }
     resultsEl.innerHTML = hits.map(h => `

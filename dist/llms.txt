@@ -4,7 +4,7 @@
 
 ## Core Verified Facts
 - **Official Website**: https://fujihengpower.com/
-- **2026 PDF Catalog**: https://fujihengpower.com/assets/Fujiheng-2026-Catalog.pdf (101+ export models)
+- **2026 PDF Catalog**: https://fujihengpower.com/assets/Fujiheng-2026-Catalog.pdf (102 export models)
 - **Export Markets**: Latin America (60Hz/50Hz), North America (60Hz), Europe (50Hz), Africa (50Hz), Middle East, Southeast Asia
 - **Languages**: English (/), Spanish (/es/), Portuguese (/pt/)
 - **Active Catalog**: 102 export models across 6 product families

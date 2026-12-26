@@ -131,7 +131,7 @@ $LANGS = @(
       selHeading='Precision OEM Selector'; selSub='Verify Honda/Yanmar/Robin engine compatibility or calculate generator surge capacity for 60Hz Americas and 50Hz European grids.';
       builtHeading='Built in Yancheng. Proven Worldwide.'; builtSub='Direct factory control from incoming component metrology to 100% full-load verification.';
       homeTitle='China OEM Engines, Generators & Power Machinery | FUJIHENG';
-      homeDesc="ISO 9001 & SGS verified Chinese factory (est. 2011) of 101 models: Honda GX/Yanmar-class engines, 60Hz/50Hz generators, water pumps, compactors and tillers.";
+      homeDesc="ISO 9001 & SGS verified Chinese factory (est. 2011) of {MODEL_COUNT} models: Honda GX/Yanmar-class engines, 60Hz/50Hz generators, water pumps, compactors and tillers.";
       ctaSub='Yancheng Fujiheng export engineers reply within 24 hours · English · Español · Português';
       tiles=@(
         @{ k='MODELS · GASOLINE & DIESEL'; t='Engines Series'; d='Honda GX, Robin EY20, Yanmar 173F–1105F & V-Twin engines.' },
@@ -155,7 +155,7 @@ $LANGS = @(
       newsSec=@{ kicker='NEWS & INSIGHTS'; title='Latest News & Export Briefings'; all='View All News' };
       supSec=@{
         kicker='SUPPORT & DOWNLOADS'; title='Engineering Resources & After-Sales';
-        c1T='2026 PDF Catalog'; c1S='Full 101-Model Technical Catalog (13.8 MB · Instant Download)'; c1B='Download PDF';
+        c1T='2026 PDF Catalog'; c1S='Full {MODEL_COUNT}-Model Technical Catalog (13.8 MB · Instant Download)'; c1B='Download PDF';
         c2T='CAD & PTO Drawings'; c2S='Engine mounting footprints & crankshaft drawings in 24h'; c2B='Request Drawing';
         c3T='OEM & Container Loading'; c3S='Private-label branding & mixed 20GP / 40HQ container plans'; c3B='Explore OEM';
         c4T='5-Year Spare Parts & QC'; c4S='ISO 9001, CE, SGS & 100% dynamic load-bank testing'; c4B='View Quality'
@@ -190,7 +190,7 @@ $LANGS = @(
       selHeading='Selector OEM de Precisión'; selSub='Verifica compatibilidad GX160/186FA/EY20 o calcula la potencia kW para redes 60Hz y 50Hz.';
       builtHeading='Fabricado en Yancheng. Probado en el Mundo.'; builtSub='Control directo de fábrica desde metrología de componentes hasta pruebas al 100% de carga.';
       homeTitle='Fábrica OEM de Motores, Generadores y Maquinaria | FUJIHENG';
-      homeDesc="Fabricante chino ISO 9001 y SGS (desde 2011) con 101 modelos: motores tipo Honda GX/Yanmar, generadores 60Hz/50Hz, motobombas, compactadoras y motocultores.";
+      homeDesc="Fabricante chino ISO 9001 y SGS (desde 2011) con {MODEL_COUNT} modelos: motores tipo Honda GX/Yanmar, generadores 60Hz/50Hz, motobombas, compactadoras y motocultores.";
       ctaSub='Ingenieros de exportación de Yancheng Fujiheng responden en 24 horas · Español · English · Português';
       tiles=@(
         @{ k='MODELOS · GASOLINA Y DIÉSEL'; t='Serie de Motores'; d='Motores tipo Honda GX, Robin EY20, Yanmar 173F–1105F y V-Twin.' },
@@ -214,7 +214,7 @@ $LANGS = @(
       newsSec=@{ kicker='NOTICIAS Y ANÁLISIS'; title='Últimas Noticias e Informes de Exportación'; all='Ver Todas las Noticias' };
       supSec=@{
         kicker='SOPORTE Y DESCARGAS'; title='Recursos de Ingeniería y Postventa';
-        c1T='Catálogo PDF 2026'; c1S='Catálogo técnico completo de 101 modelos (13.8 MB · Descarga directa)'; c1B='Descargar PDF';
+        c1T='Catálogo PDF 2026'; c1S='Catálogo técnico completo de {MODEL_COUNT} modelos (13.8 MB · Descarga directa)'; c1B='Descargar PDF';
         c2T='Planos CAD y Ejes PTO'; c2S='Dimensiones de montaje y ejes de cigüeñal en 24 horas'; c2B='Solicitar Plano';
         c3T='OEM y Contenedores'; c3S='Marca privada y consolidación mixta 20GP / 40HQ'; c3B='Ver OEM';
         c4T='Repuestos 5 Años y QC'; c4S='ISO 9001, CE, SGS y pruebas al 100% de carga'; c4B='Ver Calidad'
@@ -249,7 +249,7 @@ $LANGS = @(
       selHeading='Seletor OEM de Precisão'; selSub='Verifique compatibilidade GX160/186FA/EY20 ou dimensione grupos geradores 60Hz e 50Hz.';
       builtHeading='Fabricado em Yancheng. Comprovado no Mundo.'; builtSub='Controle direto de fábrica com teste de carga 100% antes do embarque.';
       homeTitle='Fábrica OEM de Motores, Geradores e Máquinas | FUJIHENG';
-      homeDesc="Fabricante chinês ISO 9001 e SGS (desde 2011) com 101 modelos: motores classe Honda GX/Yanmar, geradores 60Hz/50Hz, motobombas, compactadores e motocultivadores.";
+      homeDesc="Fabricante chinês ISO 9001 e SGS (desde 2011) com {MODEL_COUNT} modelos: motores GX/Yanmar, geradores 60/50Hz, motobombas, compactadores e cultivadores.";
       ctaSub='Engenheiros de exportação da Yancheng Fujiheng respondem em 24 horas · Português · Español · English';
       tiles=@(
         @{ k='MODELOS · GASOLINA E DIESEL'; t='Série de Motores'; d='Motores classe Honda GX, Robin EY20, Yanmar 173F–1105F e V-Twin.' },
@@ -273,7 +273,7 @@ $LANGS = @(
       newsSec=@{ kicker='NOTÍCIAS E MERCADO'; title='Últimas Notícias e Guias de Exportação'; all='Ver Todas as Notícias' };
       supSec=@{
         kicker='SUPORTE E DOWNLOADS'; title='Recursos de Engenharia e Pós-Venda';
-        c1T='Catálogo PDF 2026'; c1S='Catálogo técnico completo com 101 modelos (13.8 MB · Download imediato)'; c1B='Baixar PDF';
+        c1T='Catálogo PDF 2026'; c1S='Catálogo técnico completo com {MODEL_COUNT} modelos (13.8 MB · Download imediato)'; c1B='Baixar PDF';
         c2T='Desenhos CAD e Eixos PTO'; c2S='Medidas de montagem e eixos de virabrequim em 24 horas'; c2B='Pedir Desenho';
         c3T='OEM e Contêineres'; c3S='Marca própria e consolidação mista 20GP / 40HQ'; c3B='Ver OEM';
         c4T='Peças 5 Anos e QC'; c4S='ISO 9001, CE, SGS e teste de carga 100%'; c4B='Ver Qualidade'
@@ -334,6 +334,12 @@ $cntPump = @($products | Where-Object { ($_.path -split '/')[2] -eq 'water-pumps
 $cntCon  = @($products | Where-Object { ($_.path -split '/')[2] -eq 'construction-machinery' }).Count
 $cntAgr  = @($products | Where-Object { ($_.path -split '/')[2] -eq 'agricultural-machinery' }).Count
 $cntGar  = @($products | Where-Object { ($_.path -split '/')[2] -eq 'garden-machinery' }).Count
+
+# Sync dynamic total model count across all tri-lingual UI strings (homeDesc, PDF catalog card)
+foreach ($langObj in $LANGS) {
+  $langObj.ui.homeDesc = $langObj.ui.homeDesc -replace '\{MODEL_COUNT\}', "$($products.Count)"
+  $langObj.ui.supSec.c1S = $langObj.ui.supSec.c1S -replace '\{MODEL_COUNT\}', "$($products.Count)"
+}
 
 # Generate compact global search index JSON for header quick-search
 $searchIdx = @($products | ForEach-Object {
@@ -737,7 +743,7 @@ $analyticsHead
         </ul>
       </nav>
       <div class="nav-right">
-        <button class="icon-btn" id="openSearchBtn" aria-label="Search Products" title="Search 101 Models">
+        <button class="icon-btn" id="openSearchBtn" aria-label="Search Products" title="Search $($products.Count) Models">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
@@ -908,7 +914,7 @@ $analyticsHead
     </div>
   </aside>
   <div class="toast" id="toast"></div>
-  <script src="/assets/app.js?v=20261225b"></script>
+  <script src="/assets/app.js?v=20261226a"></script>
 </body>
 </html>
 "@
@@ -1025,7 +1031,7 @@ foreach ($L in $LANGS) {
       <h1>$(if($L.code -eq 'es'){'Fabricante OEM de Motores, Generadores y Maquinaria'}elseif($L.code -eq 'pt'){'Fabricante OEM de Motores, Geradores e Máquinas'}else{'OEM Manufacturer of Engines, Generators &amp; Power Machinery'})</h1>
       <p style="margin:0 auto 24px;">$(if($L.code -eq 'es'){"Fábrica directa en Yancheng desde 2011 · $($products.Count) modelos · ISO 9001, CE y SGS · 60Hz y 50Hz."}elseif($L.code -eq 'pt'){"Fábrica direta em Yancheng desde 2011 · $($products.Count) modelos · ISO 9001, CE e SGS · 60Hz e 50Hz."}else{"Yancheng direct factory since 2011 · $($products.Count) models · ISO 9001, CE &amp; SGS · 60Hz Americas &amp; 50Hz Europe."})</p>
       <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;align-items:center;">
-        <button class="pill-btn pill-fsh add-quote" data-id="FACTORY-CATALOG" data-name="2026 Factory FOB Price List &amp; Catalog" data-spec="101 Models · Mixed 20GP/40HQ · OEM">$($L.hero.quote)</button>
+        <button class="pill-btn pill-fsh add-quote" data-id="FACTORY-CATALOG" data-name="2026 Factory FOB Price List &amp; Catalog" data-spec="$($products.Count) Models · Mixed 20GP/40HQ · OEM">$($L.hero.quote)</button>
         <a href="$p/products/" class="pill-btn pill-outline-dark">$($L.ui.allProducts) ($($products.Count))</a>
       </div>
     </div>
@@ -3667,7 +3673,7 @@ $homeNewsRows
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;margin-bottom:48px;line-height:1.8;color:#404040;font-size:15px;">
       <div>
         <h2 style="font-size:24px;color:#111;margin-bottom:14px;">Who We Are — EXPERT AT POWER</h2>
-        <p style="margin-bottom:14px;">Founded in 2011 in Tinghu Economic Development Zone, Yancheng, Jiangsu Province, <strong>Yancheng Fujiheng Power Machinery Co., Ltd. (FUJIHENG / FSH)</strong> specializes in the engineering, assembly, and global export of small-to-industrial power machinery.</p>
+        <p style="margin-bottom:14px;">Founded in 2011 in $($cfg.address.street), $($cfg.address.city), $($cfg.address.region) Province, <strong>Yancheng Fujiheng Power Machinery Co., Ltd. (FUJIHENG / FSH)</strong> specializes in the engineering, assembly, and global export of small-to-industrial power machinery.</p>
         <p>Located near Shanghai and Ningbo deep-water seaports, our factory supplies regional importers, rental fleets, agricultural dealers, and OEM equipment builders across Latin America, North America, Europe, Southeast Asia, and Africa.</p>
       </div>
       <div>
@@ -4269,7 +4275,7 @@ Write-DistFile 'llms.txt' @"
 
 ## Core Verified Facts
 - **Official Website**: $($cfg.domain)/
-- **2026 PDF Catalog**: $($cfg.domain)/assets/Fujiheng-2026-Catalog.pdf (101+ export models)
+- **2026 PDF Catalog**: $($cfg.domain)/assets/Fujiheng-2026-Catalog.pdf ($($products.Count) export models)
 - **Export Markets**: Latin America (60Hz/50Hz), North America (60Hz), Europe (50Hz), Africa (50Hz), Middle East, Southeast Asia
 - **Languages**: English (/), Spanish (/es/), Portuguese (/pt/)
 - **Active Catalog**: $($products.Count) export models across 6 product families
