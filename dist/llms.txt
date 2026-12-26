@@ -38,6 +38,7 @@
 - [High-Altitude Generator & Engine Derating Guide](https://fujihengpower.com/guides/high-altitude-generator-engine-sizing/)
 - [Generator Noise (dB) & Runtime Chart (1.2 kVA – 18 kW)](https://fujihengpower.com/guides/generator-fuel-consumption-and-noise-chart/)
 - [Silent vs. Open-Frame Diesel Generators & 20GP Loading](https://fujihengpower.com/guides/silent-vs-open-frame-diesel-generators/)
+- [Rotary Power Tiller (5–13 HP) vs. 18HP Diesel Walking Tractor Guide](https://fujihengpower.com/guides/power-tiller-vs-walking-tractor/)
 - [OEM Customization & Private Label](https://fujihengpower.com/customization/)
 - [Manufacturing, Automated Lines & Certifications](https://fujihengpower.com/certifications/)
 - [Direct Factory RFQ & Contact](https://fujihengpower.com/contact/)
