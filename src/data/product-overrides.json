@@ -7170,21 +7170,36 @@
                                                            ]
                                              },
     "/products/construction-machinery/fshc-90t":  {
-                                                      "title":  "FSHC-90T 13kN Forward Plate | Honda GX160-Class | Fujiheng",
-                                                      "h1":  "FSHC-90T 13kN Forward Plate Compactor – Honda GX160 / Robin EY20-Class",
-                                                      "description":  "Fujiheng FSHC-90T is an 85kg forward vibratory plate compactor, 13kN at 5600 rpm, 550x420mm plate, Honda GX160 and Robin EY20-class. Request a quote or drawing.",
-                                                      "keywords":  "FSHC-90T, Fujiheng plate compactor, forward plate compactor, vibratory plate compactor, 13kN plate compactor, 85kg plate compactor, Honda GX160 plate compactor, Honda GX160 class, Robin EY20 plate compactor, Robin EY20 class, petrol plate compactor, gas plate compactor, soil compactor, asphalt plate compactor, plate compactor with water tank, asphalt paving vibratory compactor, Wacker-class 90kg plate compactor, OEM construction machinery China, placa compactadora asfalto",
+                                                      "title":  "FSHC-90T Asphalt Plate Compactor with Water Tank | Fujiheng",
+                                                      "h1":  "FSHC-90T 85kg Asphalt Plate Compactor with Water Tank (13 kN / 2,920 lbf)",
+                                                      "description":  "Fujiheng FSHC-90T is an 85 kg (187 lbs) forward asphalt plate compactor with water tank, 13 kN (2,920 lbf) force, 550x420mm plate \u0026 GX160/EY20 engine.",
+                                                      "keywords":  "FSHC-90T, plate compactor with water tank, asphalt plate compactor, 20 inch plate compactor with water tank, Mikasa MVC88 class, MVC88VTHW class, Wacker-class 90kg plate compactor, 13kN 2920 lbf plate compactor, 85kg 187lbs forward plate compactor, Honda GX160 plate compactor, Robin EY20 plate compactor, water sprinkler tank compactor, paver pad wheel kit option, OEM construction machinery China, placa compactadora asfalto con tanque de agua",
                                                       "customImage":  "/assets/images/products/fshc-90t.jpg",
                                                       "specs":  [
                                                                     {
                                                                         "@type":  "PropertyValue",
+                                                                        "name":  "Water Tank",
+                                                                        "value":  "Integrated gravity-fed sprinkler tank (for asphalt)"
+                                                                    },
+                                                                    {
+                                                                        "@type":  "PropertyValue",
+                                                                        "name":  "Impact Force",
+                                                                        "value":  "13 kN (2,920 lbf)"
+                                                                    },
+                                                                    {
+                                                                        "@type":  "PropertyValue",
                                                                         "name":  "Plate Size (L x W)",
-                                                                        "value":  "550 x 420 mm"
+                                                                        "value":  "550 x 420 mm (21.6\" x 16.5\")"
+                                                                    },
+                                                                    {
+                                                                        "@type":  "PropertyValue",
+                                                                        "name":  "Frequency",
+                                                                        "value":  "5,600 VPM (rpm)"
                                                                     },
                                                                     {
                                                                         "@type":  "PropertyValue",
                                                                         "name":  "Max Travelling Speed",
-                                                                        "value":  "15–20 m/min"
+                                                                        "value":  "15–20 m/min (49–66 ft/min)"
                                                                     },
                                                                     {
                                                                         "@type":  "PropertyValue",
@@ -7193,23 +7208,23 @@
                                                                     },
                                                                     {
                                                                         "@type":  "PropertyValue",
-                                                                        "name":  "Frequency",
-                                                                        "value":  "5600 rpm"
-                                                                    },
-                                                                    {
-                                                                        "@type":  "PropertyValue",
-                                                                        "name":  "Impact Force",
-                                                                        "value":  "13 kN"
-                                                                    },
-                                                                    {
-                                                                        "@type":  "PropertyValue",
-                                                                        "name":  "Engine Model",
-                                                                        "value":  "GX160 / EY20"
+                                                                        "name":  "Engine Options",
+                                                                        "value":  "Honda GX160-class / Robin EY20-class / Engine-less chassis"
                                                                     },
                                                                     {
                                                                         "@type":  "PropertyValue",
                                                                         "name":  "Starting System",
                                                                         "value":  "Recoil starter"
+                                                                    },
+                                                                    {
+                                                                        "@type":  "PropertyValue",
+                                                                        "name":  "Optional Accessories",
+                                                                        "value":  "Transport wheel kit, rubber paver pad, sealed belt cover"
+                                                                    },
+                                                                    {
+                                                                        "@type":  "PropertyValue",
+                                                                        "name":  "Application",
+                                                                        "value":  "Hot-mix asphalt patching, interlocking pavers \u0026 granular soil"
                                                                     },
                                                                     {
                                                                         "@type":  "PropertyValue",
@@ -7219,7 +7234,7 @@
                                                                     {
                                                                         "@type":  "PropertyValue",
                                                                         "name":  "Net Weight",
-                                                                        "value":  "85 kg"
+                                                                        "value":  "85 kg (187 lbs)"
                                                                     },
                                                                     {
                                                                         "@type":  "PropertyValue",

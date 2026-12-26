@@ -2027,9 +2027,9 @@ $homeNewsRows
     <p style="color:#525252;max-width:860px;margin-bottom:24px;">Match your equipment to soil cohesion, slab finishing, or road-cutting requirements—or read our <a href="$p/guides/tamping-rammer-vs-plate-compactor/" class="text-link">Tamping Rammer vs. Plate Compactor Guide</a>.</p>
     <div class="logistics-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">
       <div class="log-box"><small>Soil &amp; Workflow Fit</small><strong>5 Jobsite Categories</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">Cohesive trench ramming (RM80), granular/asphalt plates (6 models), slab trowels, cutters &amp; vibrators.</span></div>
-      <div class="log-box"><small>Impact Force (kN · lbf)</small><strong>10 – 50 kN</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">2,250 – 11,240 lbf across 60–305 kg (132–672 lbs) forward &amp; reversible compactors.</span></div>
-      <div class="log-box"><small>Multi-Engine Support</small><strong>Gas &amp; Diesel</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">GX160/GX200/GX390/GX420, Robin EY20/EH12, or 178F/186F/192F diesel—all-day remote runtime.</span></div>
-      <div class="log-box"><small>Asphalt &amp; Coupling Options</small><strong>Water Tank &amp; 5 Couplings</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">FSHC-90T asphalt water tank, 35 L cutter tanks, and Pin / Butterfly / Dynapac / Japan / Malaysia vibrator shafts.</span></div>
+      <div class="log-box"><small>Impact Force (3 Duty Tiers)</small><strong>10 – 50 kN (2,250–11,240 lbf)</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">Light 10–13 kN (2,250–2,920 lbf) · Medium 20 kN (4,500 lbf) · Heavy Reversible 35–50 kN (7,870–11,240 lbf).</span></div>
+      <div class="log-box"><small>OEM &amp; Engine Flexibility</small><strong>Gas · Diesel · Bare Chassis</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">GX160–GX420, EY20/EH12, 178F–192F diesel, or private-label engine-less frames for local engine assembly.</span></div>
+      <div class="log-box"><small>Jobsite Accessories</small><strong>Water Tank · Pad · Wheels</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">FSHC-90T asphalt water tank, paver pads, wheel kits, 35 L cutter tanks &amp; 5 vibrator couplings.</span></div>
       <div class="log-box"><small>20GP Rental Fleet Loading</small><strong>36 – 108 pcs / 20GP</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">108 forward plates, 55–60 heavy reversible plates, or 36 concrete cutters per 20GP container.</span></div>
     </div>
   </section>
@@ -2673,9 +2673,15 @@ $homeNewsRows
         <tr><td><strong>Reversible / Bidirectional Plate (Heavy)</strong></td><td>Deep road sub-bases, heavy foundations, large trenches without turning</td><td><strong>35 – 50 kN (7,870 – 11,240 lbf)</strong> · 3,600–3,840 VPM</td><td>160 – 305 kg · <strong>55 – 60 pcs / 20GP</strong></td><td><a href="$p/products/construction-machinery/fshc-160/" class="text-link">FSHC-160 (35 kN)</a> · <a href="$p/products/construction-machinery/fshc-330/" class="text-link">FSHC-330 (50 kN)</a></td></tr>
       </tbody>
     </table>
-    <h2>Complete Concrete Slab &amp; Roadworks Fleet</h2>
+    <h2>3 Centrifugal Force Tiers for Plate Compactor Buyers</h2>
     <ul>
-      <li><strong>Asphalt Patching</strong>: Specify <a href="$p/products/construction-machinery/fshc-90t/" class="text-link">FSHC-90T</a> with a gravity-fed water tank to keep hot asphalt from sticking to the base plate.</li>
+      <li><strong>Light-Duty (2,250–2,920 lbf / 10–13 kN)</strong>: Pavers, sand, patios &amp; hot-mix asphalt patching — <a href="$p/products/construction-machinery/fshc-60/" class="text-link">FSHC-60</a> (60 kg), <a href="$p/products/construction-machinery/fshc-90/" class="text-link">FSHC-90</a> (85 kg), and <a href="$p/products/construction-machinery/fshc-90t/" class="text-link">FSHC-90T with Asphalt Water Tank</a> (108 pcs/20GP).</li>
+      <li><strong>Medium-Duty (4,500 lbf / 20 kN)</strong>: Driveways, gravel sub-bases &amp; deeper granular compaction — <a href="$p/products/construction-machinery/fshc-100/" class="text-link">FSHC-100</a> (97 kg, 610&times;460 mm plate, 108 pcs/20GP).</li>
+      <li><strong>Heavy-Duty Reversible (7,870–11,240 lbf / 35–50 kN)</strong>: Deep commercial trenches &amp; road sub-bases without turning — <a href="$p/products/construction-machinery/fshc-160/" class="text-link">FSHC-160</a> (35 kN, 60 pcs/20GP) &amp; <a href="$p/products/construction-machinery/fshc-330/" class="text-link">FSHC-330</a> (50 kN, 55 pcs/20GP).</li>
+    </ul>
+    <h2>Complete Concrete Slab, Accessories &amp; Private-Label Fleet</h2>
+    <ul>
+      <li><strong>Asphalt &amp; Paver Accessories</strong>: Specify <a href="$p/products/construction-machinery/fshc-90t/" class="text-link">FSHC-90T</a> with a gravity-fed water tank (Mikasa MVC88-class duty) plus optional rubber paver pads, transport wheel kits, or engine-less OEM frames for hardware chains and rental fleets.</li>
       <li><strong>Slab Finishing &amp; Sawing</strong>: Pair compaction fleets with our <a href="$p/products/construction-machinery/fshs60/" class="text-link">FSHS60</a> / <a href="$p/products/construction-machinery/fshs100/" class="text-link">FSHS100</a> power trowels, <a href="$p/products/construction-machinery/fshct400/" class="text-link">FSHCT400</a> / <a href="$p/products/construction-machinery/fshct500/" class="text-link">FSHCT500</a> road cutters (35 L water tank, 36 pcs/20GP), and <a href="$p/products/construction-machinery/fshv-series/" class="text-link">FSHV-SERIES</a> concrete vibrators.</li>
     </ul>
 "@
