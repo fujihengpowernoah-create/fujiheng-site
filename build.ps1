@@ -2545,39 +2545,6 @@ $homeNewsRows
     $seoH1 = if ($prod.title -and $prod.title.Length -lt 65) { ($prod.title -split '\|')[0].Trim() } else { "$sku — $($prod.product.category)" }
     $shortSpec = ($props | Select-Object -First 2 | ForEach-Object { "$($_.value)" }) -join ' · '
 
-    $prodKw = if ($prod.PSObject.Properties['keywords'] -and $prod.keywords) { "$($prod.keywords)" } else { "$sku, FUJIHENG, FSH, $catSlug, OEM China manufacturer" }
-    $prodUrl = "$($cfg.domain)$p$(Norm-Path $prod.path)"
-    $catUrl  = "$($cfg.domain)$p/products/$catSlug/"
-    $homeUrl = if ($p) { "$($cfg.domain)$p/" } else { "$($cfg.domain)/" }
-    $locProdDesc = Localize-Text $prod.description $L.code
-    $prodLd = @"
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {"@type":"ListItem","position":1,"name":"$(JsonEsc $L.nav.home)","item":"$homeUrl"},
-        {"@type":"ListItem","position":2,"name":"$(JsonEsc $catSlug)","item":"$catUrl"},
-        {"@type":"ListItem","position":3,"name":"$(JsonEsc $sku)","item":"$prodUrl"}
-      ]
-    },
-    {
-      "@type": "ItemPage",
-      "name": "$(JsonEsc $sku)",
-      "url": "$prodUrl",
-      "description": "$(JsonEsc $locProdDesc)",
-      "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "url": "$($cfg.domain)$img"
-      },
-      "publisher": {"@id":"$($cfg.domain)/#organization"},
-      "keywords": "$(JsonEsc "$sku, $catSlug, FUJIHENG OEM")"
-    }
-  ]
-}
-"@
-
     $pdpCatLabel = switch ($catSlug) {
       'engines'                { $L.nav.eng }
       'generators'             { $L.nav.gen }
@@ -2587,6 +2554,63 @@ $homeNewsRows
       'garden-machinery'       { $L.nav.gar }
       default                  { $catSlug }
     }
+    $prodUrl = "$($cfg.domain)$p$(Norm-Path $prod.path)"
+    $catUrl  = "$($cfg.domain)$p/products/$catSlug/"
+    $homeUrl = if ($p) { "$($cfg.domain)$p/" } else { "$($cfg.domain)/" }
+    $locProdDesc = Localize-Text $prod.description $L.code
+    $propJsonItems = ($props | Where-Object { $_.name -and $_.value } | ForEach-Object {
+      "        {`"@type`":`"PropertyValue`",`"name`":`"$(JsonEsc "$($_.name)")`",`"value`":`"$(JsonEsc "$($_.value)")`"}"
+    }) -join ",`n"
+    $additionalPropJson = if ($propJsonItems) { ",`n      `"additionalProperty`": [`n$propJsonItems`n      ]" } else { '' }
+    $prodLd = @"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"$(JsonEsc $L.nav.home)","item":"$homeUrl"},
+        {"@type":"ListItem","position":2,"name":"$(JsonEsc $pdpCatLabel)","item":"$catUrl"},
+        {"@type":"ListItem","position":3,"name":"$(JsonEsc $sku)","item":"$prodUrl"}
+      ]
+    },
+    {
+      "@type": "ItemPage",
+      "@id": "$prodUrl#webpage",
+      "name": "$(JsonEsc $seoH1)",
+      "url": "$prodUrl",
+      "inLanguage": "$($L.code)",
+      "description": "$(JsonEsc $locProdDesc)",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "$($cfg.domain)$img"
+      },
+      "mainEntity": {"@id":"$prodUrl#product"},
+      "publisher": {"@id":"$($cfg.domain)/#organization"},
+      "keywords": "$(JsonEsc $prodKw)"
+    },
+    {
+      "@type": "Product",
+      "@id": "$prodUrl#product",
+      "name": "$(JsonEsc $seoH1)",
+      "alternateName": "$(JsonEsc $sku)",
+      "sku": "$(JsonEsc $sku)",
+      "mpn": "$(JsonEsc $sku)",
+      "url": "$prodUrl",
+      "image": ["$($cfg.domain)$img"],
+      "description": "$(JsonEsc $locProdDesc)",
+      "category": "$(JsonEsc $pdpCatLabel)",
+      "brand": {
+        "@type": "Brand",
+        "name": "FUJIHENG"
+      },
+      "manufacturer": {
+        "@id": "$($cfg.domain)/#organization"
+      }$additionalPropJson
+    }
+  ]
+}
+"@
     $pdpBody = @"
   <div class="sub-nav">
     <div class="sub-nav-inner">
