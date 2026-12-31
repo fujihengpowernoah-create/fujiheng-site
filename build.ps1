@@ -1241,7 +1241,7 @@ $homeNewsRows
           <small>5–18 HP · TILLERS &amp; WALKING TRACTOR</small>
           <strong style="display:block;margin:4px 0 8px;">Farm &amp; Orchard Tillage?</strong>
           <p style="font-size:13px;color:#525252;line-height:1.55;margin:0 0 12px;">Compare 5–13 HP gear-drive tillers (100–135 cm) and the 18HP ZS1105 walking tractor.</p>
-          <a href="$p/products/agricultural-machinery/" class="text-link">Compare 9 Models ›</a> &nbsp;·&nbsp; <a href="$p/guides/power-tiller-vs-walking-tractor/" class="text-link">Sizing Guide ›</a>
+          <a href="$p/products/agricultural-machinery/" class="text-link">Compare 10 Models ›</a> &nbsp;·&nbsp; <a href="$p/guides/power-tiller-vs-walking-tractor/" class="text-link">Sizing Guide ›</a>
         </div>
         <div class="log-box" style="background:#fff;text-align:left;padding:20px;">
           <small>10–50 KN · RAMMERS &amp; CONCRETE</small>
@@ -1421,7 +1421,12 @@ $homeNewsRows
       } elseif ($mainCat -eq 'agricultural-machinery') {
         $aTags = [System.Collections.Generic.List[string]]::new()
         $allTxt = "$sku $($_.title) $($_.description) $specLine"
-        if ($sku -match 'FSH-18L' -or $allTxt -match 'Walking Tractor|ZS1105') {
+        if ($sku -match '^FSHMT') {
+          $aTags.Add('multi-tractor')
+          $aTags.Add('gasoline')
+          $aTags.Add('diesel')
+          $aTags.Add('gear')
+        } elseif ($sku -match 'FSH-18L' -or $allTxt -match 'ZS1105') {
           $aTags.Add('walking-tractor')
           $aTags.Add('diesel')
           $aTags.Add('gear')
@@ -1526,12 +1531,13 @@ $homeNewsRows
       $hpLbl      = if ($L.code -eq 'es') { 'Alta Presión Hierro Fundido' } elseif ($L.code -eq 'pt') { 'Alta Pressão Ferro Fundido' } else { 'High-Pressure Cast-Iron' }
       $subPills = "<button type=`"button`" class=`"cat-pill pump-filter-pill active`" data-pf=`"all`">$allPumpLbl</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"2in`">2&quot; (50mm)</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"3in`">3&quot; (80mm)</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"4in`">4&quot; (100mm)</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"6in`">6&quot; (150mm)</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"gasoline`">$gasLbl</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"diesel`">$dslLbl</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"high-pressure`">$hpLbl</button>"
     } elseif ($mainCat -eq 'agricultural-machinery') {
-      $allAgrLbl = if ($L.code -eq 'es') { 'Todas (9)' } elseif ($L.code -eq 'pt') { 'Todas (9)' } else { 'All (9)' }
+      $allAgrLbl = if ($L.code -eq 'es') { 'Todas (10)' } elseif ($L.code -eq 'pt') { 'Todas (10)' } else { 'All (10)' }
       $wtLbl     = if ($L.code -eq 'es') { 'Tractor 18HP (1)' } elseif ($L.code -eq 'pt') { 'Microtrator 18HP (1)' } else { '18HP Walking Tractor (1)' }
-      $gasTLbl   = if ($L.code -eq 'es') { 'Motocultores Gasolina (4)' } elseif ($L.code -eq 'pt') { 'Motocultivadores Gasolina (4)' } else { 'Gasoline Tillers (4)' }
-      $dslTLbl   = if ($L.code -eq 'es') { 'Diésel (5)' } elseif ($L.code -eq 'pt') { 'Diesel (5)' } else { 'Diesel (5)' }
+      $mtLbl     = if ($L.code -eq 'es') { 'Motocultor Multifunción FSHMT-370 (1)' } elseif ($L.code -eq 'pt') { 'Microtrator Multifuncional FSHMT-370 (1)' } else { 'Multi-Function Two-Wheel Tractor (1)' }
+      $gasTLbl   = if ($L.code -eq 'es') { 'Gasolina (5)' } elseif ($L.code -eq 'pt') { 'Gasolina (5)' } else { 'Gasoline (5)' }
+      $dslTLbl   = if ($L.code -eq 'es') { 'Diésel (6)' } elseif ($L.code -eq 'pt') { 'Diesel (6)' } else { 'Diesel (6)' }
       $gearLbl   = if ($L.code -eq 'es') { 'Transmisión Engranajes' } elseif ($L.code -eq 'pt') { 'Transmissão Engrenagem' } else { 'Gear Drive' }
-      $subPills  = "<button type=`"button`" class=`"cat-pill agr-filter-pill active`" data-af=`"all`">$allAgrLbl</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"gasoline`">$gasTLbl</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"diesel`">$dslTLbl</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"walking-tractor`">$wtLbl</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"w100`">100–105 cm (39–41&quot;)</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"w135`">135 cm (53&quot;)</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"gear`">$gearLbl</button>"
+      $subPills  = "<button type=`"button`" class=`"cat-pill agr-filter-pill active`" data-af=`"all`">$allAgrLbl</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"gasoline`">$gasTLbl</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"diesel`">$dslTLbl</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"multi-tractor`">$mtLbl</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"walking-tractor`">$wtLbl</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"w100`">100–105 cm (39–41&quot;)</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"w135`">135 cm (53&quot;)</button><button type=`"button`" class=`"cat-pill agr-filter-pill`" data-af=`"gear`">$gearLbl</button>"
     } elseif ($mainCat -eq 'construction-machinery') {
       $allConLbl  = if ($L.code -eq 'es') { 'Todos (12)' } elseif ($L.code -eq 'pt') { 'Todos (12)' } else { 'All (12)' }
       $compLbl    = if ($L.code -eq 'es') { 'Planchas Compactadoras (6)' } elseif ($L.code -eq 'pt') { 'Placas Vibratórias (6)' } else { 'Plate Compactors (6)' }
@@ -1896,22 +1902,22 @@ $homeNewsRows
     } elseif ($mainCat -eq 'agricultural-machinery') {
       if ($L.code -eq 'es') {
         $catMetaTitle = 'Motocultores y Tractores de Dos Ruedas 5–18 HP | FUJIHENG'
-        $catMetaDesc  = 'Compare 9 motocultores Fujiheng de 5–13 HP a gasolina y diésel (100–135 cm) y el tractor de dos ruedas FSH-18L 18HP ZS1105 con rotavator. Precio de fábrica.'
+        $catMetaDesc  = 'Compare 10 máquinas Fujiheng: motocultores 5–13 HP, motocultor multifunción FSHMT-370 con TDF 990 rpm y tractor de dos ruedas FSH-18L 18HP ZS1105.'
         $catDisplayH1 = 'Motocultores y Tractores de Dos Ruedas (5–18 HP)'
       } elseif ($L.code -eq 'pt') {
         $catMetaTitle = 'Motocultivadores e Microtratores Diesel 5–18 HP | FUJIHENG'
-        $catMetaDesc  = 'Compare 9 motocultivadores Fujiheng de 5–13 HP gasolina e diesel (100–135 cm) e o microtrator diesel FSH-18L 18HP ZS1105 com enxada rotativa. Orçamento FOB.'
+        $catMetaDesc  = 'Compare 10 máquinas Fujiheng: motocultivadores 5–13 HP, microtrator multifuncional FSHMT-370 com TDP 990 rpm e microtrator diesel FSH-18L 18HP ZS1105.'
         $catDisplayH1 = 'Motocultivadores e Microtratores Diesel (5–18 HP)'
       } else {
         $catMetaTitle = '5–18 HP Power Tillers & Diesel Walking Tractors | FUJIHENG'
-        $catMetaDesc  = 'Compare 9 FUJIHENG 5–13 HP gasoline & diesel rotary power tillers (100–135 cm) and the 18HP ZS1105 walking tractor (600 mm rotavator). Request FOB pricing.'
+        $catMetaDesc  = 'Compare 10 FUJIHENG machines: 5–13 HP gas & diesel power tillers, FSHMT-370 multi-function two-wheel tractor (990 rpm PTO) & 18HP ZS1105 walking tractor.'
         $catDisplayH1 = '5–18 HP Power Tillers & Diesel Walking Tractors'
       }
-      $catHeroSub  = 'Compare 9 factory-direct agricultural tillage machines: 7–13 HP gasoline rotary tillers, 5–13 HP air-cooled diesel gear-drive tillers (100–135 cm / 39–53" wide, 24–40 blades), and the heavy-duty 18HP ZS1105 water-cooled diesel walking tractor with 600 mm (24") 18-blade rotavator.'
+      $catHeroSub  = 'Compare 10 factory-direct agricultural machines: 7–13 HP gasoline rotary tillers, 5–13 HP air-cooled diesel gear-drive tillers (100–135 cm / 39–53" wide, 24–40 blades), the FSHMT-370 multi-function two-wheel tractor (6.5–13 HP, all-gear 3F+3R, 990 rpm PTO, 180° rotating handlebar), and the heavy-duty 18HP ZS1105 water-cooled diesel walking tractor with 600 mm (24") 18-blade rotavator.'
       $catHeroCtas = @"
     <div class="hero-actions" style="margin-top:20px;">
-      <a href="#agr-catalog" class="pill-btn pill-dark">Filter All 9 Models ↓</a>
-      <a href="#agr-compare" class="pill-btn pill-outline-dark">Compare All 9 Specs</a>
+      <a href="#agr-catalog" class="pill-btn pill-dark">Filter All 10 Models ↓</a>
+      <a href="#agr-compare" class="pill-btn pill-outline-dark">Compare All 10 Specs</a>
       <a href="$p/guides/power-tiller-vs-walking-tractor/" class="pill-btn pill-outline-dark">Tiller vs. Walking Tractor Guide ›</a>
       <a href="#agr-rfq" class="pill-btn pill-outline-dark">Request Factory Pricing</a>
     </div>
@@ -1945,19 +1951,19 @@ $homeNewsRows
   })();
   </script>
   <section class="pdp-section" id="agr-selection" style="max-width:1280px;margin:0 auto;padding:48px 24px 16px;">
-    <h2>Key Selection Criteria: Rotary Power Tillers vs. 18HP Walking Tractor</h2>
-    <p style="color:#525252;max-width:860px;margin-bottom:24px;">Match your farmland size, soil hardness, and attachment needs across our two tillage architectures—or read our detailed <a href="$p/guides/power-tiller-vs-walking-tractor/" class="text-link">Rotary Power Tiller vs. 18HP Walking Tractor Guide</a>.</p>
+    <h2>Key Selection Criteria: Power Tillers, Multi-Function Two-Wheel Tractor &amp; 18HP Walking Tractor</h2>
+    <p style="color:#525252;max-width:860px;margin-bottom:24px;">Match your farmland size, soil hardness, and attachment needs across our three tillage architectures—or read our detailed <a href="$p/guides/power-tiller-vs-walking-tractor/" class="text-link">Rotary Power Tiller vs. 18HP Walking Tractor Guide</a>.</p>
     <div class="logistics-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">
-      <div class="log-box"><small>Tillage Architecture</small><strong>Mid-Tine &amp; Rear-Rotavator</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">8 compact mid-tine WG power tillers (75–125 kg) + 1 dual-purpose rear-rotavator walking tractor (508 kg).</span></div>
+      <div class="log-box"><small>Tillage Architecture</small><strong>Mid-Tine, Multi-Function &amp; Rear-Rotavator</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">8 compact mid-tine WG power tillers (75–125 kg), 1 multi-function FSHMT-370 two-wheel tractor (120 kg, 990 rpm PTO) + 1 dual-purpose walking tractor (508 kg).</span></div>
       <div class="log-box"><small>Power &amp; Fuel</small><strong>5 – 18 HP</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">7–13 HP OHV gasoline, 5–13 HP 173F–192F air-cooled diesel, and 17–18 HP ZS1105 water-cooled diesel.</span></div>
       <div class="log-box"><small>Working Width (cm · in)</small><strong>60 – 135 cm</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">100–135 cm (39&quot;–53&quot;) 24–40 blade rotary tillers; 60 cm (24&quot;) 18-blade deep rotavator on FSH-18L.</span></div>
-      <div class="log-box"><small>Drive &amp; Gears</small><strong>2F+1R &amp; 6F+2R</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">Chain-belt or full gear drive (1, 0, 2, -1) on WG tillers; 6 forward + 2 reverse gears on FSH-18L.</span></div>
-      <div class="log-box"><small>Tires &amp; 40HQ Loading</small><strong>144 – 280 pcs / 40HQ</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">4.00-8, 5.00-12 &amp; 6.00-12 agricultural lug tires; iron frame + export carton packaging.</span></div>
+      <div class="log-box"><small>Drive &amp; Gears</small><strong>2F+1R · 3F+3R · 6F+2R</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">Chain-belt or full gear drive on WG tillers; all-gear 3F+3R (or 2R) on FSHMT-370; 6 forward + 2 reverse on FSH-18L.</span></div>
+      <div class="log-box"><small>Tires &amp; 40HQ Loading</small><strong>144 – 280 pcs / 40HQ</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">4.00-8, 4.00/5.00-10, 5.00-12 &amp; 6.00-12 agricultural lug tires; iron frame + export carton packaging.</span></div>
     </div>
   </section>
 
   <section class="pdp-section" id="agr-compare" style="max-width:1280px;margin:0 auto;padding:36px 24px 16px;">
-    <h2>All 9 Power Tillers &amp; Walking Tractor Specification Comparison</h2>
+    <h2>All 10 Power Tillers &amp; Walking Tractors Specification Comparison</h2>
     <p style="color:#525252;max-width:860px;margin-bottom:20px;">Compare every FUJIHENG agricultural model side-by-side by engine, drive &amp; shifting, working width (cm &amp; inches), blade count, tires, weight, and 40HQ container loading.</p>
     <div style="overflow-x:auto;">
       <table class="spec-sheet">
@@ -1982,6 +1988,7 @@ $homeNewsRows
           <tr><td><a href="$p/products/agricultural-machinery/wg4-5-105fc-zc/" class="text-link"><strong>WG4.5-105FC-ZC</strong></a></td><td>Tiller · Full Gear</td><td>FSH178F (6 HP Diesel)</td><td>105 cm (41&quot;)</td><td>32 pcs · 2F+1R</td><td>5.00-12</td><td>100 kg</td><td>144 pcs</td></tr>
           <tr><td><a href="$p/products/agricultural-machinery/wg6-5-135fc-zc/" class="text-link"><strong>WG6.5-135FC-ZC</strong></a></td><td>Tiller · Full Gear</td><td>FSH186FA (10 HP Diesel)</td><td>135 cm (53&quot;)</td><td>40 pcs · 2F+1R</td><td>5.00-12</td><td>115 kg</td><td>144 pcs</td></tr>
           <tr><td><a href="$p/products/agricultural-machinery/wg7-5-135fc-zc/" class="text-link"><strong>WG7.5-135FC-ZC</strong></a></td><td>Tiller · Full Gear</td><td>FSH192F (13 HP Diesel)</td><td>135 cm (53&quot;)</td><td>40 pcs · 2F+1R</td><td>6.00-12</td><td>125 kg</td><td>144 pcs</td></tr>
+          <tr><td><a href="$p/products/agricultural-machinery/fshmt-370/" class="text-link"><strong>FSHMT-370</strong></a></td><td><strong>Multi-Function Two-Wheel Tractor · All Gear</strong></td><td>6.5 / 7 / 9 / 13 HP Gas or Diesel</td><td>Rotary tiller + 990 rpm PTO implements</td><td><strong>3F+3R</strong> (or 2R) · 180° handlebar</td><td>5.00-10 / 4.00-10</td><td>120 kg</td><td>On request</td></tr>
           <tr><td><a href="$p/products/agricultural-machinery/fsh-18l/" class="text-link"><strong>FSH-18L</strong></a></td><td><strong>Walking Tractor · Dual-Purpose</strong></td><td><strong>ZS1105 (17–18 HP Water-Cooled Diesel)</strong></td><td>60 cm (24&quot;) Rotavator</td><td>18 pcs · <strong>6F+2R</strong></td><td>6.00-12</td><td>363 / 468 kg (508 kg working)</td><td>On request</td></tr>
         </tbody>
       </table>
@@ -1995,7 +2002,7 @@ $homeNewsRows
         <p style="font-size:14px;color:#525252;margin-bottom:10px;">Send four field parameters to get exact FOB pricing, attachment compatibility, and container loading plans within 24 hours:</p>
         <ul style="margin:0 0 4px 18px;font-size:14px;color:#262626;line-height:1.7;">
           <li><strong>Soil &amp; Crop Type</strong>: Dryland vegetable plots, orchards, paddy fields, or heavy hardpan soil</li>
-          <li><strong>Machine Class &amp; Fuel</strong>: 7–13 HP Gasoline Tiller, 5–13 HP Air-Cooled Diesel Tiller, or 18HP ZS1105 Walking Tractor</li>
+          <li><strong>Machine Class &amp; Fuel</strong>: 7–13 HP Gasoline Tiller, 5–13 HP Air-Cooled Diesel Tiller, FSHMT-370 Multi-Function Two-Wheel Tractor (6.5–13 HP), or 18HP ZS1105 Walking Tractor</li>
           <li><strong>Working Width &amp; Implements</strong>: 100 / 105 / 135 cm dryland blades or 600 mm rear rotavator, plow &amp; trailer hitch</li>
           <li><strong>Destination Port &amp; Order Qty</strong> (iron-frame export cartons, OEM color/logo &amp; mixed 20GP/40HQ loading)</li>
         </ul>
@@ -2011,6 +2018,10 @@ $homeNewsRows
     <h2>Agricultural Machinery FAQs</h2>
     <div style="display:grid;gap:16px;margin-top:16px;">
       <div class="log-box" style="text-align:left;padding:20px 22px;">
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">What makes the FSHMT-370 different from a standard rotary power tiller?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">The <a href="$p/products/agricultural-machinery/fshmt-370/" class="text-link">FSHMT-370</a> is a multi-function two-wheel tractor (120 kg) with all-gear direct transmission, 3 forward + 3 (or 2) reverse gears, a 990 rpm PTO (at 3,600 rpm engine speed), and a handlebar that adjusts in height and sideways and rotates 180°. It is offered with 6.5, 7, 9, or 13 HP engines, electric or recoil start, and 5.00×10 or 4.00×10 wheels.</p>
+      </div>
+      <div class="log-box" style="text-align:left;padding:20px 22px;">
         <strong style="display:block;font-size:15.5px;margin-bottom:6px;">What is the difference between a WG rotary power tiller and the FSH-18L walking tractor?</strong>
         <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">WG series power tillers (75–125 kg, 5–13 HP) mount 24–40 rotary blades directly on the axle for nimble 100–135 cm tilling in orchards, greenhouses, and vegetable plots. The <a href="$p/products/agricultural-machinery/fsh-18l/" class="text-link">FSH-18L</a> (508 kg working weight, ZS1105 17–18 HP water-cooled diesel, 6F+2R gears) is a dual-purpose single-axle tractor built for heavy deep rototilling (600 mm rear rotavator) plus pulling trailers, plows, and farm implements.</p>
       </div>
@@ -2025,7 +2036,7 @@ $homeNewsRows
     </div>
   </section>
 "@
-      $catFaqLd = ',{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between a WG rotary power tiller and the FSH-18L walking tractor?","acceptedAnswer":{"@type":"Answer","text":"WG series power tillers (75-125 kg, 5-13 HP) mount 24-40 rotary blades on the axle for nimble 100-135 cm tilling in orchards and vegetable farms. The FSH-18L (508 kg working weight, ZS1105 17-18 HP water-cooled diesel, 6F+2R gears) is a heavy single-axle walking tractor for deep 600 mm rear rototilling and pulling plows or trailers."}},{"@type":"Question","name":"Should I choose gear drive or chain-belt drive on a rotary power tiller?","acceptedAnswer":{"@type":"Answer","text":"Full gear-drive models (WG4.0-100FQ-ZC through WG7.5-135FC-ZC) offer higher torque durability for hard soils, while chain-belt drive (WG4.0-95FQ-D, 75 kg) provides lower weight and budget-friendly cultivation for softer plots."}},{"@type":"Question","name":"How many FUJIHENG power tillers fit in a 40HQ container?","acceptedAnswer":{"@type":"Answer","text":"Packed in iron frames inside export cartons, 40HQ loading is 280 units for WG4.0-95FQ-D and WG4.0-100FQ-ZC, 198 units for WG4.0-100FC-ZC, and 144 units for WG4.5-105 and WG6.5/WG7.5-135 models."}}]}'
+      $catFaqLd = ',{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What makes the FSHMT-370 different from a standard rotary power tiller?","acceptedAnswer":{"@type":"Answer","text":"The FSHMT-370 is a 120 kg multi-function two-wheel tractor with all-gear direct transmission, 3 forward and 3 (or 2) reverse gears, a 990 rpm PTO at 3,600 rpm engine speed, and a height/sideways adjustable handlebar that rotates 180 degrees. It is offered with 6.5, 7, 9, or 13 HP engines, electric or recoil start, and 5.00x10 or 4.00x10 wheels."}},{"@type":"Question","name":"What is the difference between a WG rotary power tiller and the FSH-18L walking tractor?","acceptedAnswer":{"@type":"Answer","text":"WG series power tillers (75-125 kg, 5-13 HP) mount 24-40 rotary blades on the axle for nimble 100-135 cm tilling in orchards and vegetable farms. The FSH-18L (508 kg working weight, ZS1105 17-18 HP water-cooled diesel, 6F+2R gears) is a heavy single-axle walking tractor for deep 600 mm rear rototilling and pulling plows or trailers."}},{"@type":"Question","name":"Should I choose gear drive or chain-belt drive on a rotary power tiller?","acceptedAnswer":{"@type":"Answer","text":"Full gear-drive models (WG4.0-100FQ-ZC through WG7.5-135FC-ZC) offer higher torque durability for hard soils, while chain-belt drive (WG4.0-95FQ-D, 75 kg) provides lower weight and budget-friendly cultivation for softer plots."}},{"@type":"Question","name":"How many FUJIHENG power tillers fit in a 40HQ container?","acceptedAnswer":{"@type":"Answer","text":"Packed in iron frames inside export cartons, 40HQ loading is 280 units for WG4.0-95FQ-D and WG4.0-100FQ-ZC, 198 units for WG4.0-100FC-ZC, and 144 units for WG4.5-105 and WG6.5/WG7.5-135 models."}}]}'
     } elseif ($mainCat -eq 'construction-machinery') {
       if ($L.code -eq 'es') {
         $catMetaTitle = 'Compactadoras, Apisonadoras y Equipos de Concreto | FUJIHENG'
@@ -3063,7 +3074,7 @@ $homeNewsRows
       <li><strong>Heavy Commercial Diesel Rotary Tilling (5–13 HP Air-Cooled Diesel)</strong>: <a href="$p/products/agricultural-machinery/wg4-0-100fc-zc/" class="text-link">WG4.0-100FC-ZC</a> (173F), <a href="$p/products/agricultural-machinery/wg4-5-105fc-zc/" class="text-link">WG4.5-105FC-ZC</a> (178F), <a href="$p/products/agricultural-machinery/wg6-5-135fc-zc/" class="text-link">WG6.5-135FC-ZC</a> (186FA 10 HP, 135 cm), and <a href="$p/products/agricultural-machinery/wg7-5-135fc-zc/" class="text-link">WG7.5-135FC-ZC</a> (192F 13 HP, 6.00-12 tires).</li>
       <li><strong>Dual-Purpose Heavy Farming &amp; Hauling (18 HP Water-Cooled Diesel)</strong>: <a href="$p/products/agricultural-machinery/fsh-18l/" class="text-link">FSH-18L 18HP Walking Tractor</a> with ZS1105 engine and 600 mm rotavator.</li>
     </ul>
-    <p>Compare all 9 models side-by-side on our <a href="$p/products/agricultural-machinery/" class="text-link">5–18 HP Power Tillers &amp; Diesel Walking Tractors</a> catalog page.</p>
+    <p>Also consider the <a href="$p/products/agricultural-machinery/fshmt-370/" class="text-link">FSHMT-370 Multi-Function Two-Wheel Tractor</a> (6.5–13 HP, all-gear 3F+3R, 990 rpm PTO, 180° rotating handlebar, 120 kg) when buyers need one power unit for tilling plus PTO-driven implements. Compare all 10 models side-by-side on our <a href="$p/products/agricultural-machinery/" class="text-link">5–18 HP Power Tillers &amp; Diesel Walking Tractors</a> catalog page.</p>
 "@
     } elseif ($g.path -eq '/guides/tamping-rammer-vs-plate-compactor') {
       if ($L.code -eq 'es') {
@@ -4316,7 +4327,7 @@ Write-DistFile 'llms.txt' @"
 - [Gasoline, LPG, NG & Diesel Generators ($cntGen models)]($($cfg.domain)/products/generators/): Tri-fuel (Gas/LPG/NG) inverter sets (FSH1500i–FSH9000iE, 1.2–9.5 kVA, 58–66 dB), AVR open-frame sets (0.8–20 kVA), open-frame diesel (1.8–8.0 kW), 72 dB silent single-cylinder & V-twin diesel (FSH6500DS–FSH20000S, 4.6–18 kW), 180–200A diesel welder-generators (FSH6500D(E)W, FSH7500D(E)W), plus [20–1,000 kW Industrial Water-Cooled Gensets]($($cfg.domain)/high-power-generators/).
 - [2–6 Inch Gasoline & Diesel Water Pumps ($cntPump models)]($($cfg.domain)/products/water-pumps/): 2" to 6" self-priming aluminum transfer pumps (36–160 m³/h, 8 m suction: FSHWP20–FSHWP60D, FSHPTG210/310) and cast-iron high-pressure irrigation/firefighting pumps up to 105 m lift head (WP20I 80m, WP30I 105m, WP40I-2 75m/110 m³/h).
 - [Construction Machinery ($cntCon models)]($($cfg.domain)/products/construction-machinery/): Tamping rammers (RM80, 1,000 kg impact force), forward & bidirectional vibratory plate compactors (FSHC-60, FSHC-90, FSHC-90T, FSHC-100, FSHC-160, FSHC-330), power trowels, concrete cutters, and concrete vibrators.
-- [Agricultural Machinery ($cntAgr models)]($($cfg.domain)/products/agricultural-machinery/): 5–13 HP full gear-driven gasoline & diesel rotary power tillers (WG4.0 to WG7.5-135FC-ZC) and 18 HP ZS1105 water-cooled diesel walking tractor with 600mm 18-blade rotavator (FSH-18L).
+- [Agricultural Machinery ($cntAgr models)]($($cfg.domain)/products/agricultural-machinery/): 5–13 HP full gear-driven gasoline & diesel rotary power tillers (WG4.0 to WG7.5-135FC-ZC), FSHMT-370 multi-function two-wheel tractor (6.5/7/9/13 HP gas or diesel, all-gear 3F+3R, 990 rpm PTO, 180-degree rotating handlebar, 120 kg), and 18 HP ZS1105 water-cooled diesel walking tractor with 600mm 18-blade rotavator (FSH-18L).
 - [Garden Machinery ($cntGar models)]($($cfg.domain)/products/garden-machinery/): 165–248 bar (2,200–3,600 PSI, 2.25–4.81 GPM, up to ~17,300 Cleaning Units) commercial gas & diesel pressure washers (FSHW220, FSHW270, FSHW360B, FSHW360D) and 13–40 L/min orchard agricultural power sprayers (FSHS22A, FSHS30A-D).
 
 ## Interactive Tools & Regional Export Pages

@@ -7534,5 +7534,74 @@
                                                                        "value":  "2680 × 960 × 1250 mm"
                                                                    }
                                                                ]
-                                                 }
+                                                 },
+    "/products/agricultural-machinery/fshmt-370":  {
+                                                       "title":  "FSHMT-370 Multi-Function Two-Wheel Tractor | 6.5–13HP | FUJIHENG",
+                                                       "h1":  "FSHMT-370 Multi-Function Two-Wheel Walking Tractor (6.5–13 HP) with 990 rpm PTO \u0026 180° Rotating Handlebar",
+                                                       "description":  "FSHMT-370 multi-function two-wheel walking tractor: 6.5–13 HP gas/diesel options, all-gear drive, 3F+3R gears, 990 rpm PTO, 180° handlebar, 120 kg.",
+                                                       "keywords":  "FSHMT-370, FSHMT370, Fujiheng two-wheel tractor, multi-function walking tractor, walk-behind tractor, two wheel tractor with PTO, multi-purpose power tiller, garden field management machine, Italian-style two-wheel tractor, BCS-class walking tractor, Grillo-class walk behind tractor, 990 rpm PTO tractor, 180 degree reversible handlebar tractor, all-gear drive walking tractor, 6.5HP 7HP 9HP 13HP walking tractor, diesel walk behind tractor, gasoline walk behind tractor, rotary tiller attachment, flail mower sickle bar mower snow blower attachment tractor, 5.00-10 tire walking tractor, motocultor multifuncional, motoazada de dos ruedas, motocultivador multifuncional, OEM wholesale China",
+                                                       "customImage":  "/assets/images/products/fshmt-370.png",
+                                                       "specs":  [
+                                                                     {
+                                                                         "@type":  "PropertyValue",
+                                                                         "name":  "Engine Power Options",
+                                                                         "value":  "6.5 / 7 / 9 / 13 HP (gasoline or air-cooled diesel)"
+                                                                     },
+                                                                     {
+                                                                         "@type":  "PropertyValue",
+                                                                         "name":  "Start Method",
+                                                                         "value":  "Electric start \u0026 recoil start"
+                                                                     },
+                                                                     {
+                                                                         "@type":  "PropertyValue",
+                                                                         "name":  "Net Weight",
+                                                                         "value":  "120 kg"
+                                                                     },
+                                                                     {
+                                                                         "@type":  "PropertyValue",
+                                                                         "name":  "Gears",
+                                                                         "value":  "3 forward, 3 (or 2) reverse"
+                                                                     },
+                                                                     {
+                                                                         "@type":  "PropertyValue",
+                                                                         "name":  "Transmission",
+                                                                         "value":  "All-gear drive with direct power transmission"
+                                                                     },
+                                                                     {
+                                                                         "@type":  "PropertyValue",
+                                                                         "name":  "P.T.O.",
+                                                                         "value":  "990 rpm at 3600 rpm engine speed"
+                                                                     },
+                                                                     {
+                                                                         "@type":  "PropertyValue",
+                                                                         "name":  "Handlebar",
+                                                                         "value":  "Height \u0026 sideways adjustable; rotates 180°"
+                                                                     },
+                                                                     {
+                                                                         "@type":  "PropertyValue",
+                                                                         "name":  "Working Speed – Version A (km/h)",
+                                                                         "value":  "Forward I 1.18 · II 2.76 · III 12.67 / Reverse I 1.24 · II 2.91"
+                                                                     },
+                                                                     {
+                                                                         "@type":  "PropertyValue",
+                                                                         "name":  "Working Speed – Version B (km/h)",
+                                                                         "value":  "Forward I 1.3 · II 3.0 · III 4.4 / Reverse I 1.4 · II 3.2 · III 4.7"
+                                                                     },
+                                                                     {
+                                                                         "@type":  "PropertyValue",
+                                                                         "name":  "Gear Ratio",
+                                                                         "value":  "I 264.2:1 · II 112.9:1 · III 24.5:1"
+                                                                     },
+                                                                     {
+                                                                         "@type":  "PropertyValue",
+                                                                         "name":  "Wheel Size",
+                                                                         "value":  "5.00×10 or 4.00×10"
+                                                                     },
+                                                                     {
+                                                                         "@type":  "PropertyValue",
+                                                                         "name":  "Lubricating System",
+                                                                         "value":  "Oil bath lubrication"
+                                                                     }
+                                                                 ]
+                                                   }
 }
