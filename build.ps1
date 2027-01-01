@@ -4177,7 +4177,7 @@ Write-DistFile '_headers' @"
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
 
 /assets/images/*
   Cache-Control: public, max-age=31536000, immutable
