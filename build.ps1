@@ -1227,9 +1227,9 @@ $homeNewsRows
         </div>
         <div class="log-box" style="background:#fff;text-align:left;padding:20px;">
           <small>1.5–6 INCH · UP TO 105 M (344 FT)</small>
-          <strong style="display:block;margin:4px 0 8px;">Irrigation, Fire or Drainage?</strong>
-          <p style="font-size:13px;color:#525252;line-height:1.55;margin:0 0 12px;">Compare 15 gas &amp; diesel water &amp; high-pressure fire pumps (20–160 m&sup3;/h · 88–704 GPM) or calculate head &amp; flow.</p>
-          <a href="$p/water-pump-sizing-calculator/" class="text-link">Pump Sizing Calculator ›</a> &nbsp;·&nbsp; <a href="$p/products/water-pumps/" class="text-link">All 15 Models ›</a>
+          <strong style="display:block;margin:4px 0 8px;">Irrigation, Fire or Chemical?</strong>
+          <p style="font-size:13px;color:#525252;line-height:1.55;margin:0 0 12px;">Compare 17 gas &amp; diesel water, high-pressure fire &amp; seawater chemical pumps (20–160 m&sup3;/h · 88–704 GPM).</p>
+          <a href="$p/water-pump-sizing-calculator/" class="text-link">Pump Sizing Calculator ›</a> &nbsp;·&nbsp; <a href="$p/products/water-pumps/" class="text-link">All 17 Models ›</a>
         </div>
         <div class="log-box" style="background:#fff;text-align:left;padding:20px;">
           <small>GX160 · EY20 · 186F · V-TWIN · ZH</small>
@@ -1406,11 +1406,15 @@ $homeNewsRows
         $pTags = [System.Collections.Generic.List[string]]::new()
         $allTxt = "$sku $($_.title) $($_.description) $specLine"
         if ($sku -match '^FSHP-40$' -or $allTxt -match '40\s*[×x\*]\s*40') { $pTags.Add('1.5in') }
-        if ($allTxt -match '50\s*[×x\*]\s*50|2\s*Inch|2"|WP20|PTG210|FSHP-50') { $pTags.Add('2in') }
-        if ($allTxt -match '80\s*[×x\*]\s*80|3\s*Inch|3"|WP30|PTG310|FSHP-80') { $pTags.Add('3in') }
+        if ($allTxt -match '50\s*[×x\*]\s*50|2\s*Inch|2"|WP20|PTG210|FSHP-50|FSHTB-50') { $pTags.Add('2in') }
+        if ($allTxt -match '80\s*[×x\*]\s*80|3\s*Inch|3"|WP30|PTG310|FSHP-80|FSHTB-80') { $pTags.Add('3in') }
         if ($allTxt -match '100\s*[×x\*]\s*100|4\s*Inch|4"|WP40')      { $pTags.Add('4in') }
         if ($allTxt -match '150\s*[×x\*]\s*150|6\s*Inch|6"|WP60')      { $pTags.Add('6in') }
-        if ($sku -match '^FSHP-' -or $allTxt -match 'Cast Iron|High-Pressure|WP\d+I') {
+        if ($sku -match '^FSHTB-' -or $allTxt -match 'Chemical|Corrosion-Resistant') {
+          $pTags.Add('chemical')
+          $pTags.Add('gasoline')
+          $pTags.Add('diesel')
+        } elseif ($sku -match '^FSHP-' -or $allTxt -match 'Cast Iron|High-Pressure|WP\d+I') {
           $pTags.Add('high-pressure')
           $pTags.Add('gasoline')
           $pTags.Add('diesel')
@@ -1528,9 +1532,10 @@ $homeNewsRows
       $gasTriLbl = if ($L.code -eq 'es') { 'Gasolina / GLP (LPG) / GN (NG)' } elseif ($L.code -eq 'pt') { 'Gasolina / GLP (LPG) / GN (NG)' } else { 'Gasoline / LPG / NG' }
       $subPills = "<a href=`"$p/products/generators`" class=`"cat-pill $(if(!$subCat){'active'})`">$allGenLbl</a><a href=`"$p/products/generators/gasoline`" class=`"cat-pill $(if($subCat -eq 'gasoline'){'active'})`">$gasTriLbl</a><a href=`"$p/products/generators/diesel`" class=`"cat-pill $(if($subCat -eq 'diesel'){'active'})`">$dslLbl</a>"
     } elseif ($mainCat -eq 'water-pumps') {
-      $allPumpLbl = if ($L.code -eq 'es') { 'Todas (15)' } elseif ($L.code -eq 'pt') { 'Todas (15)' } else { 'All (15)' }
+      $allPumpLbl = if ($L.code -eq 'es') { 'Todas (17)' } elseif ($L.code -eq 'pt') { 'Todas (17)' } else { 'All (17)' }
       $hpLbl      = if ($L.code -eq 'es') { 'Alta Presión / Incendios (6)' } elseif ($L.code -eq 'pt') { 'Alta Pressão / Incêndio (6)' } else { 'High-Pressure / Fire (6)' }
-      $subPills = "<button type=`"button`" class=`"cat-pill pump-filter-pill active`" data-pf=`"all`">$allPumpLbl</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"1.5in`">1.5&quot; (40mm)</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"2in`">2&quot; (50mm)</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"3in`">3&quot; (80mm)</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"4in`">4&quot; (100mm)</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"6in`">6&quot; (150mm)</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"gasoline`">$gasLbl</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"diesel`">$dslLbl</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"high-pressure`">$hpLbl</button>"
+      $chemLbl    = if ($L.code -eq 'es') { 'Químicas / Agua de Mar (2)' } elseif ($L.code -eq 'pt') { 'Químicas / Água do Mar (2)' } else { 'Chemical / Seawater (2)' }
+      $subPills = "<button type=`"button`" class=`"cat-pill pump-filter-pill active`" data-pf=`"all`">$allPumpLbl</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"1.5in`">1.5&quot; (40mm)</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"2in`">2&quot; (50mm)</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"3in`">3&quot; (80mm)</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"4in`">4&quot; (100mm)</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"6in`">6&quot; (150mm)</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"gasoline`">$gasLbl</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"diesel`">$dslLbl</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"high-pressure`">$hpLbl</button><button type=`"button`" class=`"cat-pill pump-filter-pill`" data-pf=`"chemical`">$chemLbl</button>"
     } elseif ($mainCat -eq 'agricultural-machinery') {
       $allAgrLbl = if ($L.code -eq 'es') { 'Todas (10)' } elseif ($L.code -eq 'pt') { 'Todas (10)' } else { 'All (10)' }
       $wtLbl     = if ($L.code -eq 'es') { 'Tractor 18HP (1)' } elseif ($L.code -eq 'pt') { 'Microtrator 18HP (1)' } else { '18HP Walking Tractor (1)' }
@@ -1569,21 +1574,21 @@ $homeNewsRows
     if ($mainCat -eq 'water-pumps') {
       if ($L.code -eq 'es') {
         $catMetaTitle = 'Motobombas 1.5–6" Gasolina, Diésel e Incendios | FUJIHENG'
-        $catMetaDesc  = 'Compare 15 motobombas Fujiheng de 1.5–6" gasolina y diésel para riego, drenaje e incendios (hasta 105 m y 160 m³/h). Solicite precio de fábrica.'
-        $catDisplayH1 = 'Motobombas de Agua e Incendios de 1.5 a 6 Pulgadas'
+        $catMetaDesc  = 'Compare 17 motobombas Fujiheng de 1.5–6": trasvase, incendios (hasta 105 m) y bombas químicas anticorrosivas FSHTB para agua de mar y aceites.'
+        $catDisplayH1 = 'Motobombas de Agua, Incendios y Químicas (1.5–6")'
       } elseif ($L.code -eq 'pt') {
         $catMetaTitle = 'Motobombas 1.5–6" Gasolina, Diesel e Incêndio | FUJIHENG'
-        $catMetaDesc  = 'Compare 15 motobombas Fujiheng de 1.5–6" gasolina e diesel para irrigação, drenagem e incêndio (até 105 m e 160 m³/h). Orçamento FOB.'
-        $catDisplayH1 = "Motobombas d'Água e Incêndio de 1.5 a 6 Polegadas"
+        $catMetaDesc  = 'Compare 17 motobombas Fujiheng de 1.5–6": transferência, incêndio (até 105 m) e bombas químicas anticorrosivas FSHTB para água do mar e óleos.'
+        $catDisplayH1 = "Motobombas d'Água, Incêndio e Químicas (1.5–6`")"
       } else {
         $catMetaTitle = '1.5–6 Inch Gasoline & Diesel Water & Fire Pumps | FUJIHENG'
-        $catMetaDesc  = 'Compare 15 gas & diesel water and high-pressure fire pumps (1.5–6", 20–160 m³/h, up to 105 m head) for irrigation, drainage & firefighting.'
-        $catDisplayH1 = '1.5–6 Inch Gasoline & Diesel Water & High-Pressure Fire Pumps'
+        $catMetaDesc  = 'Compare 17 gas & diesel pumps (1.5–6", 20–160 m³/h, up to 105 m): transfer, high-pressure fire pumps & eco-plastic seawater chemical pumps.'
+        $catDisplayH1 = '1.5–6 Inch Water, High-Pressure Fire & Chemical Pumps'
       }
-      $catHeroSub   = 'Compare 15 factory-direct 1.5–6 inch (40–150 mm) gasoline and diesel water pumps—20 to 160 m³/h (88–704 GPM) and up to 105 m (344 ft) lift head—covering self-priming transfer, agricultural irrigation, site drainage, portable aluminum high-pressure fire pumps (FSHP-40/50/80), and heavy cast-iron high-head models (WP20I–WP40I-2).'
+      $catHeroSub   = 'Compare 17 factory-direct 1.5–6 inch (40–150 mm) gasoline and diesel pumps—20 to 160 m³/h (88–704 GPM) and up to 105 m (344 ft) lift head—covering self-priming transfer, portable high-pressure fire pumps (FSHP-40/50/80), heavy cast-iron high-head models (WP20I–WP40I-2), and corrosion-resistant eco-plastic chemical, seawater & oil pumps (FSHTB-50/80).'
       $catHeroCtas  = @"
     <div class="hero-actions" style="margin-top:20px;">
-      <a href="#pump-catalog" class="pill-btn pill-dark">Filter All 15 Models ↓</a>
+      <a href="#pump-catalog" class="pill-btn pill-dark">Filter All 17 Models ↓</a>
       <a href="$p/water-pump-sizing-calculator/" class="pill-btn pill-outline-dark">Water Pump Sizing Calculator ›</a>
       <a href="#pump-compare" class="pill-btn pill-outline-dark">Compare Specifications</a>
       <a href="#pump-rfq" class="pill-btn pill-outline-dark">Request Factory Pricing</a>
@@ -1621,17 +1626,17 @@ $homeNewsRows
     <h2>Key Water Pump Selection Criteria &amp; Core Hardware</h2>
     <p style="color:#525252;max-width:860px;margin-bottom:24px;">Match your operating conditions to the five core specifications below (shown in both metric and imperial units), run our <a href="$p/water-pump-sizing-calculator/" class="text-link">Interactive Water Pump Sizing Calculator</a>, or read our <a href="$p/guides/how-to-choose-a-water-pump-size/" class="text-link">Water Pump Sizing Guide</a> and <a href="$p/guides/water-pump-total-head-vs-flow-rate/" class="text-link">Total Head vs. Flow Rate Guide</a>.</p>
     <div class="logistics-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">
-      <div class="log-box"><small>Port Size (Inlet &times; Outlet)</small><strong>1.5&quot;, 2&quot;, 3&quot;, 4&quot;, 6&quot;</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">40 mm, 50 mm (2&quot;/1.5&quot; 3-way), 80 mm, 100 mm, and 150 mm hose connections across 15 models.</span></div>
-      <div class="log-box"><small>Max Flow Volume</small><strong>20 – 160 m&sup3;/h</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">88 – 704 GPM: from 20–40 m&sup3;/h high-pressure fire pumps up to 80–110 m&sup3;/h (4&quot;) and 160 m&sup3;/h (6&quot; diesel).</span></div>
-      <div class="log-box"><small>Total Lift Head</small><strong>26 – 105 m</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">85 – 344 ft: 26–46 m transfer; 75–105 m (246–344 ft) portable FSHP &amp; cast-iron WP fire/hillside pumps.</span></div>
+      <div class="log-box"><small>Port Size (Inlet &times; Outlet)</small><strong>1.5&quot;, 2&quot;, 3&quot;, 4&quot;, 6&quot;</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">40 mm, 50 mm (2&quot;/1.5&quot; 3-way), 80 mm, 100 mm, and 150 mm hose connections across 17 models.</span></div>
+      <div class="log-box"><small>Max Flow Volume</small><strong>20 – 160 m&sup3;/h</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">88 – 704 GPM: 20–40 m&sup3;/h fire pumps, 45–65 m&sup3;/h chemical pumps, up to 160 m&sup3;/h (6&quot; diesel).</span></div>
+      <div class="log-box"><small>Total Lift Head</small><strong>26 – 105 m</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">85 – 344 ft: 26–46 m transfer/chemical; 75–105 m (246–344 ft) FSHP &amp; cast-iron WP fire pumps.</span></div>
       <div class="log-box"><small>Max Suction Lift</small><strong>Up to 8 m (26 ft)</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">Self-priming suction with ceramic-carbon mechanical seals and foot strainer.</span></div>
-      <div class="log-box"><small>Fuel &amp; Durable Build</small><strong>Gasoline &amp; Diesel</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">GX160–GX420 &amp; EY20 gasoline, 173F–192F diesel, aluminum fire pumps (FSHP) &amp; cast-iron volutes (WP).</span></div>
+      <div class="log-box"><small>Fuel &amp; Pump Material</small><strong>Aluminum · Cast-Iron · Eco-Plastic</strong><span style="display:block;font-size:12.5px;color:#525252;margin-top:6px;">Gas/diesel engines with aluminum (FSHWP/FSHP), cast-iron (WP), or corrosion-resistant plastic (FSHTB).</span></div>
     </div>
   </section>
 
   <section class="pdp-section" id="pump-compare" style="max-width:1280px;margin:0 auto;padding:36px 24px 16px;">
-    <h2>1.5–6 Inch Water &amp; High-Pressure Fire Pump Comparison (Metric &amp; GPM / ft)</h2>
-    <p style="color:#525252;max-width:860px;margin-bottom:20px;">Compare all 15 FUJIHENG self-priming centrifugal transfer, portable high-pressure firefighting (FSHP), and cast-iron high-head (WP) pumps by port size, fuel type, max flow (m&sup3;/h &amp; GPM), and max head (m &amp; ft).</p>
+    <h2>1.5–6 Inch Water, Fire &amp; Chemical Pump Comparison (Metric &amp; GPM / ft)</h2>
+    <p style="color:#525252;max-width:860px;margin-bottom:20px;">Compare all 17 FUJIHENG self-priming transfer, high-pressure firefighting (FSHP), cast-iron high-head (WP), and corrosion-resistant eco-plastic chemical/seawater (FSHTB) pumps by port size, fuel, flow (m&sup3;/h &amp; GPM), and head (m &amp; ft).</p>
     <div style="overflow-x:auto;">
       <table class="spec-sheet">
         <thead>
@@ -1662,6 +1667,8 @@ $homeNewsRows
           <tr><td><a href="$p/products/water-pumps/wp20i/" class="text-link"><strong>WP20I</strong></a></td><td>2&quot; (50 mm)</td><td>Cast-Iron High-Pressure</td><td>Gas (FSH210) / Diesel (FSH178F)</td><td>30 m&sup3;/h (132 GPM)</td><td>80 m (262 ft)</td><td>31 / 53 kg</td><td>Hillside irrigation &amp; booster lines</td></tr>
           <tr><td><a href="$p/products/water-pumps/wp30i/" class="text-link"><strong>WP30I</strong></a></td><td>3&quot; (80 mm)</td><td>Cast-Iron High-Pressure</td><td>Gas (FSH390) / Diesel (FSH186F)</td><td>42 m&sup3;/h (185 GPM)</td><td>105 m (344 ft)</td><td>55 kg</td><td>High-elevation spraying &amp; rural firefighting</td></tr>
           <tr><td><a href="$p/products/water-pumps/wp40i-2/" class="text-link"><strong>WP40I-2</strong></a></td><td>4&quot; (100 mm)</td><td>Cast-Iron High-Pressure</td><td>Gas (FSH420) / Diesel (FSH192F)</td><td>110 m&sup3;/h (484 GPM)</td><td>75 m (246 ft)</td><td>58 / 68 kg</td><td>Long-distance high-flow booster irrigation</td></tr>
+          <tr><td><a href="$p/products/water-pumps/fshtb-50/" class="text-link"><strong>FSHTB-50</strong></a></td><td>2&quot; (50 mm)</td><td><strong>Eco-Plastic Chemical</strong></td><td>Gas (FSH210 7HP) / Diesel (FSH178F 7HP)</td><td>45 m&sup3;/h (198 GPM)</td><td>37 m (121 ft) · 8 m suction</td><td>29 kg</td><td>Seawater, light oils &amp; corrosive liquids</td></tr>
+          <tr><td><a href="$p/products/water-pumps/fshtb-80/" class="text-link"><strong>FSHTB-80</strong></a></td><td>3&quot; (80 mm)</td><td><strong>Eco-Plastic Chemical</strong></td><td>Gas (FSH210 7HP) / Diesel (FSH178F 7HP)</td><td>65 m&sup3;/h (286 GPM)</td><td>30 m (98 ft) · 8 m suction</td><td>32 kg</td><td>High-flow seawater, oil &amp; liquid fertilizer</td></tr>
         </tbody>
       </table>
     </div>
@@ -1703,16 +1710,20 @@ $homeNewsRows
       </div>
       <div class="log-box" style="text-align:left;padding:20px 22px;">
         <strong style="display:block;font-size:15.5px;margin-bottom:6px;">How many water pumps fit into a 20FT container?</strong>
-        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Standard 20FT loading capacities are 330 units for 2&quot;–3&quot; gasoline transfer pumps (FSHWP20, FSHWP30, FSHPTG210, FSHPTG310) and high-pressure fire pumps (FSHP-40, FSHP-50), 270 units for FSHWP40, 220 units for FSHWP20D, 192 units for FSHP-80, 176 units for FSHWP30D, 128 units for FSHWP40D, and 105 units for FSHWP60D. Mixed-model containers are supported.</p>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Standard 20FT loading capacities are 330 units for 2&quot;–3&quot; gasoline transfer pumps (FSHWP20, FSHWP30, FSHPTG210, FSHPTG310), high-pressure fire pumps (FSHP-40, FSHP-50), and chemical pumps (FSHTB-50, FSHTB-80), 270 units for FSHWP40, 220 units for FSHWP20D, 192 units for FSHP-80, 176 units for FSHWP30D, 128 units for FSHWP40D, and 105 units for FSHWP60D. Mixed-model containers are supported.</p>
       </div>
       <div class="log-box" style="text-align:left;padding:20px 22px;">
         <strong style="display:block;font-size:15.5px;margin-bottom:6px;">What mechanical seals and starting options are available?</strong>
         <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Self-priming transfer models use ceramic-carbon mechanical seals and offer recoil or electric start configurations depending on engine model. OEM carton printing, nameplate branding, and spare seal/strainer kits can be packed with export orders.</p>
       </div>
+      <div class="log-box" style="text-align:left;padding:20px 22px;">
+        <strong style="display:block;font-size:15.5px;margin-bottom:6px;">When should I choose FSHTB-50 or FSHTB-80 eco-plastic chemical pumps?</strong>
+        <p style="font-size:14px;color:#525252;line-height:1.65;margin:0;">Choose <a href="$p/products/water-pumps/fshtb-50/" class="text-link">FSHTB-50</a> (2&quot;, 45 m&sup3;/h, 37 m head) or <a href="$p/products/water-pumps/fshtb-80/" class="text-link">FSHTB-80</a> (3&quot;, 65 m&sup3;/h, 30 m head) when pumping seawater, liquid fertilizers, light oils, or mildly corrosive chemicals that would corrode standard aluminum or cast-iron housings. Both run on 7HP gasoline (FSH210) or diesel (FSH178F) engines.</p>
+      </div>
     </div>
   </section>
 "@
-      $catFaqLd = ',{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between standard self-priming pumps and high-pressure fire pumps?","acceptedAnswer":{"@type":"Answer","text":"Standard self-priming centrifugal pumps (FSHWP20 to FSHWP60D and FSHPTG210/310) deliver 36-160 m3/h at 26-46 m total head for irrigation and drainage. High-pressure fire pumps (FSHP-40 75m, FSHP-50 95m, FSHP-80 105m) and cast-iron models (WP20I, WP30I, WP40I-2) deliver 75-105 m lift head for hillside irrigation, sprinkler boosters, and firefighting."}},{"@type":"Question","name":"Should I choose a gasoline or diesel water pump?","acceptedAnswer":{"@type":"Answer","text":"Gasoline water pumps (26-32 kg for 1.5-4 inch models) are lighter and easier to move for intermittent transfer. Diesel water pumps (173F-192F engines, 35-100 kg) provide lower hourly fuel consumption and higher endurance for continuous agricultural irrigation and 6-inch high-volume drainage."}},{"@type":"Question","name":"What is the maximum suction lift on 1.5-6 inch self-priming models?","acceptedAnswer":{"@type":"Answer","text":"FUJIHENG 1.5-6 inch self-priming centrifugal water pumps are rated for up to 8 m vertical suction head when fitted with airtight suction hoses and a foot strainer."}},{"@type":"Question","name":"How many water pumps fit into a 20FT container?","acceptedAnswer":{"@type":"Answer","text":"20FT loading is 330 units for FSHWP20/FSHWP30/FSHPTG210/FSHPTG310/FSHP-40/FSHP-50, 270 units for FSHWP40, 220 units for FSHWP20D, 192 units for FSHP-80, 176 units for FSHWP30D, 128 units for FSHWP40D, and 105 units for FSHWP60D. Mixed-SKU containers are supported."}}]}'
+      $catFaqLd = ',{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between standard self-priming pumps and high-pressure fire pumps?","acceptedAnswer":{"@type":"Answer","text":"Standard self-priming centrifugal pumps (FSHWP20 to FSHWP60D and FSHPTG210/310) deliver 36-160 m3/h at 26-46 m total head for irrigation and drainage. High-pressure fire pumps (FSHP-40 75m, FSHP-50 95m, FSHP-80 105m) and cast-iron models (WP20I, WP30I, WP40I-2) deliver 75-105 m lift head for hillside irrigation, sprinkler boosters, and firefighting."}},{"@type":"Question","name":"Should I choose a gasoline or diesel water pump?","acceptedAnswer":{"@type":"Answer","text":"Gasoline water pumps (26-32 kg for 1.5-4 inch models) are lighter and easier to move for intermittent transfer. Diesel water pumps (173F-192F engines, 35-100 kg) provide lower hourly fuel consumption and higher endurance for continuous agricultural irrigation and 6-inch high-volume drainage."}},{"@type":"Question","name":"What is the maximum suction lift on 1.5-6 inch self-priming models?","acceptedAnswer":{"@type":"Answer","text":"FUJIHENG 1.5-6 inch self-priming centrifugal water pumps are rated for up to 8 m vertical suction head when fitted with airtight suction hoses and a foot strainer."}},{"@type":"Question","name":"How many water pumps fit into a 20FT container?","acceptedAnswer":{"@type":"Answer","text":"20FT loading is 330 units for FSHWP20/FSHWP30/FSHPTG210/FSHPTG310/FSHP-40/FSHP-50/FSHTB-50/FSHTB-80, 270 units for FSHWP40, 220 units for FSHWP20D, 192 units for FSHP-80, 176 units for FSHWP30D, 128 units for FSHWP40D, and 105 units for FSHWP60D. Mixed-SKU containers are supported."}},{"@type":"Question","name":"When should I choose FSHTB-50 or FSHTB-80 eco-plastic chemical pumps?","acceptedAnswer":{"@type":"Answer","text":"Choose FSHTB-50 (2 inch, 45 m3/h, 37 m head) or FSHTB-80 (3 inch, 65 m3/h, 30 m head) eco-friendly corrosion-resistant plastic chemical pumps when transferring seawater, liquid fertilizers, light oils, or corrosive liquids that would damage aluminum or cast-iron volutes."}}]}'
     } elseif ($mainCat -eq 'generators') {
       if (-not $subCat) {
         if ($L.code -eq 'es') {
@@ -3401,9 +3412,9 @@ $homeNewsRows
   if ($L.code -eq 'en') { Add-SitemapUrl '/generator-sizing-calculator/' }
 
   # 5B2. INTERACTIVE WATER PUMP SIZING & 20FT LOADING CALCULATOR (/water-pump-sizing-calculator/)
-  $wpCalcTitle = if ($L.code -eq 'es') { 'Calculadora de Motobombas 2–6" (Caudal, Altura y 20FT) | FUJIHENG' } elseif ($L.code -eq 'pt') { 'Calculadora de Motobombas 2–6" (Vazão, Altura e 20FT) | FUJIHENG' } else { '2–6 Inch Water Pump Sizing Calculator (GPM & Head) | FUJIHENG' }
-  $wpCalcH1    = if ($L.code -eq 'es') { 'Calculadora de Selección de Motobombas (2–6", Caudal y Altura Total)' } elseif ($L.code -eq 'pt') { 'Calculadora de Seleção de Motobombas (2–6", Vazão e Altura Total)' } else { '2–6 Inch Water Pump Sizing & 20FT Loading Calculator' }
-  $wpCalcDesc  = if ($L.code -eq 'es') { 'Calcule el diámetro (2–6") y modelo FUJIHENG ideal según caudal (m³/h o GPM), altura total (m/ft) y combustible gasolina o diésel.' } elseif ($L.code -eq 'pt') { 'Calcule a bitola (2–6") e o modelo FUJIHENG ideal pela vazão (m³/h ou GPM), altura total (m/ft) e combustível gasolina ou diesel.' } else { 'Match your required flow rate (m³/h & GPM), total head (m & ft), and fuel type to real 2–6 inch FUJIHENG gasoline & diesel water pumps with 20FT loading.' }
+  $wpCalcTitle = if ($L.code -eq 'es') { 'Calculadora de Motobombas 1.5–6" (Caudal y Altura) | FUJIHENG' } elseif ($L.code -eq 'pt') { 'Calculadora de Motobombas 1.5–6" (Vazão e Altura) | FUJIHENG' } else { '1.5–6 Inch Water Pump Sizing Calculator (GPM & Head) | FUJIHENG' }
+  $wpCalcH1    = if ($L.code -eq 'es') { 'Calculadora de Selección de Motobombas (1.5–6", Caudal y Altura)' } elseif ($L.code -eq 'pt') { 'Calculadora de Seleção de Motobombas (1.5–6", Vazão e Altura)' } else { '1.5–6 Inch Water Pump Sizing & 20FT Loading Calculator' }
+  $wpCalcDesc  = if ($L.code -eq 'es') { 'Calcule el diámetro (1.5–6") y modelo FUJIHENG ideal según caudal (m³/h o GPM), altura (m/ft), agua de mar, químicos o combustible gasolina/diésel.' } elseif ($L.code -eq 'pt') { 'Calcule a bitola (1.5–6") e o modelo FUJIHENG ideal pela vazão (m³/h ou GPM), altura (m/ft), água do mar, químicos ou combustível gasolina/diesel.' } else { 'Match your flow rate (m³/h & GPM), total head (m & ft), and liquid type to 17 FUJIHENG water, fire & chemical pumps with 20FT loading.' }
   $wpCalcBody = @"
   <section class="page-hero">
     <div class="breadcrumb"><a href="$($p)/">$($L.nav.home)</a> / <a href="$p/products/water-pumps/">$($L.nav.pump)</a> / Sizing Calculator</div>
@@ -3421,7 +3432,8 @@ $homeNewsRows
               <option value="any">Any Application</option>
               <option value="transfer">Flat-Field Irrigation &amp; Water Transfer (Self-Priming)</option>
               <option value="drainage">Flood &amp; Bulk Drainage (4&quot;–6&quot; High Flow)</option>
-              <option value="high-pressure">Hillside Spraying, Booster &amp; Firefighting (Cast-Iron 75–105 m)</option>
+              <option value="high-pressure">Hillside Spraying, Booster &amp; Firefighting (75–105 m)</option>
+              <option value="chemical">Seawater, Chemical &amp; Corrosive Liquids (Eco-Plastic 2&quot;–3&quot;)</option>
             </select>
           </div>
           <div>
@@ -3450,7 +3462,7 @@ $homeNewsRows
         <div id="wpSummary" style="background:#ffffff;border:1px solid #dbeafe;border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:13.5px;line-height:1.6;"></div>
         <div id="wpResults" style="display:grid;gap:12px;"></div>
         <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="$p/products/water-pumps/" class="pill-btn pill-outline-dark">Compare All 12 Water Pumps</a>
+          <a href="$p/products/water-pumps/" class="pill-btn pill-outline-dark">Compare All 17 Water Pumps</a>
           <a href="$p/guides/how-to-choose-a-water-pump-size/" class="pill-btn pill-outline-dark">Read Full Sizing Guide</a>
         </div>
       </div>
@@ -3474,7 +3486,9 @@ $homeNewsRows
       {sku:'FSHP-80', path:'/products/water-pumps/fshp-80/', port:'3" (80 mm)', type:'high-pressure', fuels:['gasoline','diesel'], flow:40, head:105, suction:'8 m (26 ft)', engine:'FSH420 15HP Gas / FSH186FA 10HP Diesel', wt:'50 kg', c20:'192 pcs / 20FT'},
       {sku:'WP20I', path:'/products/water-pumps/wp20i/', port:'2" (50 mm)', type:'high-pressure', fuels:['gasoline','diesel'], flow:30, head:80, suction:'Cast-Iron High-Head', engine:'FSH210 Gas / FSH178F Diesel', wt:'31 / 53 kg', c20:'On request'},
       {sku:'WP30I', path:'/products/water-pumps/wp30i/', port:'3" (80 mm)', type:'high-pressure', fuels:['gasoline','diesel'], flow:42, head:105, suction:'Cast-Iron High-Head', engine:'FSH390 Gas / FSH186F Diesel', wt:'55 kg', c20:'On request'},
-      {sku:'WP40I-2', path:'/products/water-pumps/wp40i-2/', port:'4" (100 mm)', type:'high-pressure', fuels:['gasoline','diesel'], flow:110, head:75, suction:'Cast-Iron High-Head', engine:'FSH420 Gas / FSH192F Diesel', wt:'58 / 68 kg', c20:'On request'}
+      {sku:'WP40I-2', path:'/products/water-pumps/wp40i-2/', port:'4" (100 mm)', type:'high-pressure', fuels:['gasoline','diesel'], flow:110, head:75, suction:'Cast-Iron High-Head', engine:'FSH420 Gas / FSH192F Diesel', wt:'58 / 68 kg', c20:'On request'},
+      {sku:'FSHTB-50', path:'/products/water-pumps/fshtb-50/', port:'2" (50 mm)', type:'chemical', fuels:['gasoline','diesel'], flow:45, head:37, suction:'Eco-Plastic · 8 m suction', engine:'FSH210 7HP Gas / FSH178F 7HP Diesel', wt:'29 kg', c20:'330 pcs / 20FT'},
+      {sku:'FSHTB-80', path:'/products/water-pumps/fshtb-80/', port:'3" (80 mm)', type:'chemical', fuels:['gasoline','diesel'], flow:65, head:30, suction:'Eco-Plastic · 8 m suction', engine:'FSH210 7HP Gas / FSH178F 7HP Diesel', wt:'32 kg', c20:'330 pcs / 20FT'}
     ];
     function updateWp(){
       var duty = document.getElementById('wpDuty').value;
@@ -3486,13 +3500,14 @@ $homeNewsRows
       document.getElementById('wpFlowVal').textContent = flow + ' m³/h (' + gpm + ' GPM)';
       document.getElementById('wpHeadVal').textContent = head + ' m (' + ft + ' ft)';
       var needHp = (head > 46 || duty === 'high-pressure');
-      var recClass = needHp ? 'Cast-Iron High-Pressure Pump (75–105 m / 246–344 ft)' : (flow >= 75 ? '4" or 6" High-Flow Self-Priming Pump' : (flow >= 45 ? '3" Self-Priming Centrifugal Pump' : '2" Self-Priming Centrifugal Pump'));
+      var recClass = duty === 'chemical' ? 'Corrosion-Resistant Eco-Plastic Chemical Pump (FSHTB 2"–3")' : (needHp ? 'High-Pressure & Firefighting Pump (75–105 m / 246–344 ft)' : (flow >= 75 ? '4" or 6" High-Flow Self-Priming Pump' : (flow >= 45 ? '3" Self-Priming Centrifugal Pump' : '2" Self-Priming Centrifugal Pump')));
       document.getElementById('wpSummary').innerHTML =
         '<strong>Target Duty Point:</strong> ' + flow + ' m&sup3;/h (' + gpm + ' GPM) @ ' + head + ' m (' + ft + ' ft) Total Head<br>' +
         '<strong>Recommended Class:</strong> <span style="color:#0070d5;font-weight:700;">' + recClass + '</span>';
 
       var pool = PUMPS.filter(function(m){
         if (fuel !== 'all' && m.fuels.indexOf(fuel) === -1) return false;
+        if (duty === 'chemical' && m.type !== 'chemical') return false;
         if (duty === 'high-pressure' && m.type !== 'high-pressure') return false;
         if (duty === 'drainage' && m.flow < 75) return false;
         return true;
@@ -4332,14 +4347,14 @@ Write-DistFile 'llms.txt' @"
 ## 6 Product Families ($($products.Count) Active Models)
 - [Engines Series ($cntEng models)]($($cfg.domain)/products/engines/): 4.3–36 HP OEM horizontal-shaft engines across 5 families — Honda GX-class OHV gasoline (FSH160 163cc 5.5HP/4.1kW through FSH460 18HP), Robin EY20/EY20K gas & kerosene (FSH20-A, FSH20-AK), V-Twin electric-start gasoline (FSH2V78–FSH2V90, up to 24 kW), Yanmar-class air-cooled single & V-Twin diesel (FSH173F–FSH1105F, FSH2V88–FSH2V95), and horizontal water-cooled ZH diesel (ZH1100–ZH1138, 16–36 HP) with keyed, tapered, threaded, or gear-reduction PTO shafts.
 - [Gasoline, LPG, NG & Diesel Generators ($cntGen models)]($($cfg.domain)/products/generators/): Tri-fuel (Gas/LPG/NG) inverter sets (FSH1500i–FSH9000iE, 1.2–9.5 kVA, 58–66 dB), AVR open-frame sets (0.8–20 kVA), open-frame diesel (1.8–8.0 kW), 72 dB silent single-cylinder & V-twin diesel (FSH6500DS–FSH20000S, 4.6–18 kW), 180–200A diesel welder-generators (FSH6500D(E)W, FSH7500D(E)W), plus [20–1,000 kW Industrial Water-Cooled Gensets]($($cfg.domain)/high-power-generators/).
-- [1.5–6 Inch Gasoline & Diesel Water & Fire Pumps ($cntPump models)]($($cfg.domain)/products/water-pumps/): 2" to 6" self-priming aluminum transfer pumps (36–160 m³/h, 8 m suction: FSHWP20–FSHWP60D, FSHPTG210/310), portable high-pressure firefighting & irrigation pumps (FSHP-40 1.5" 75m/20 m³/h, FSHP-50 2" 95m/30 m³/h, FSHP-80 3" 105m/40 m³/h, ceramic carbon seal), and cast-iron high-pressure pumps up to 105 m lift head (WP20I 80m, WP30I 105m, WP40I-2 75m/110 m³/h).
+- [1.5–6 Inch Gasoline & Diesel Water, Fire & Chemical Pumps ($cntPump models)]($($cfg.domain)/products/water-pumps/): 2" to 6" self-priming aluminum transfer pumps (36–160 m³/h, 8 m suction: FSHWP20–FSHWP60D, FSHPTG210/310), portable high-pressure firefighting & irrigation pumps (FSHP-40 1.5" 75m/20 m³/h, FSHP-50 2" 95m/30 m³/h, FSHP-80 3" 105m/40 m³/h, ceramic carbon seal), cast-iron high-pressure pumps up to 105 m lift head (WP20I 80m, WP30I 105m, WP40I-2 75m/110 m³/h), and corrosion-resistant eco-plastic chemical/seawater/oil pumps (FSHTB-50 2" 45 m³/h / 37m, FSHTB-80 3" 65 m³/h / 30m).
 - [Construction Machinery ($cntCon models)]($($cfg.domain)/products/construction-machinery/): Tamping rammers (RM80, 1,000 kg impact force), forward & bidirectional vibratory plate compactors (FSHC-60, FSHC-90, FSHC-90T, FSHC-100, FSHC-160, FSHC-330), power trowels, concrete cutters, and concrete vibrators.
 - [Agricultural Machinery ($cntAgr models)]($($cfg.domain)/products/agricultural-machinery/): 5–13 HP full gear-driven gasoline & diesel rotary power tillers (WG4.0 to WG7.5-135FC-ZC), FSHMT-370 multi-function two-wheel tractor (6.5/7/9/13 HP gas or diesel, all-gear 3F+3R, 990 rpm PTO, 180-degree rotating handlebar, 120 kg), and 18 HP ZS1105 water-cooled diesel walking tractor with 600mm 18-blade rotavator (FSH-18L).
 - [Garden Machinery ($cntGar models)]($($cfg.domain)/products/garden-machinery/): 165–248 bar (2,200–3,600 PSI, 2.25–4.81 GPM, up to ~17,300 Cleaning Units) commercial gas & diesel pressure washers (FSHW220, FSHW270, FSHW360B, FSHW360D) and 13–40 L/min orchard agricultural power sprayers (FSHS22A, FSHS30A-D).
 
 ## Interactive Tools & Regional Export Pages
 - [Interactive 50/60 Hz Generator Sizing & 20GP Loading Calculator]($($cfg.domain)/generator-sizing-calculator/)
-- [Interactive 2–6 Inch Water Pump Sizing & 20FT Loading Calculator]($($cfg.domain)/water-pump-sizing-calculator/)
+- [Interactive 1.5–6 Inch Water, Fire & Chemical Pump Sizing Calculator]($($cfg.domain)/water-pump-sizing-calculator/)
 - [60Hz Diesel & Tri-Fuel Generators for Latin America]($($cfg.domain)/markets/60hz-generators-latin-america/)
 - [50Hz Silent & Open-Frame Diesel Generators for Europe & Africa]($($cfg.domain)/markets/50hz-generators-europe-africa/)
 - [Tri-Fuel (Gasoline / LPG / NG) Generators for North America]($($cfg.domain)/markets/tri-fuel-lpg-ng-generators-north-america/)

@@ -868,4 +868,20 @@
       <image:caption>FSHP-80 — FUJIHENG OEM Water Pumps (Direct Factory Export)</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://fujihengpower.com/products/water-pumps/fshtb-50/</loc>
+    <image:image>
+      <image:loc>https://fujihengpower.com/assets/images/products/fshtb-50.png</image:loc>
+      <image:title>FSHTB-50 2&quot; Corrosion-Resistant Chemical Pump</image:title>
+      <image:caption>FSHTB-50 — FUJIHENG OEM Water Pumps (Direct Factory Export)</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://fujihengpower.com/products/water-pumps/fshtb-80/</loc>
+    <image:image>
+      <image:loc>https://fujihengpower.com/assets/images/products/fshtb-80.png</image:loc>
+      <image:title>FSHTB-80 3&quot; Corrosion-Resistant Chemical Pump</image:title>
+      <image:caption>FSHTB-80 — FUJIHENG OEM Water Pumps (Direct Factory Export)</image:caption>
+    </image:image>
+  </url>
 </urlset>
