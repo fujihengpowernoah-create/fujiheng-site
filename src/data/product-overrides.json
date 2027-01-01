@@ -7603,5 +7603,212 @@
                                                                          "value":  "Oil bath lubrication"
                                                                      }
                                                                  ]
-                                                   }
+                                                   },
+    "/products/water-pumps/fshp-40":  {
+                                          "title":  "FSHP-40 1.5\" High-Pressure Fire Pump | 75m Head | FUJIHENG",
+                                          "h1":  "FSHP-40 1.5 Inch High-Pressure Gasoline \u0026 Diesel Fire Fighting \u0026 Irrigation Pump (75m Head)",
+                                          "description":  "FSHP-40 1.5-inch high-pressure self-priming fire \u0026 irrigation pump: 75 m (246 ft) head, 20 m³/h (88 GPM), 7HP gas FSH210 or diesel FSH178F, 26 kg, 330/20FT.",
+                                          "keywords":  "FSHP-40, FSHP40, HP15, 1.5 inch high pressure water pump, 75m head fire fighting pump, portable gasoline fire pump, diesel high pressure water pump, hillside sprinkler irrigation pump, 40mm self-priming high lift pump, FSH210 7HP pump, FSH178F 7HP diesel pump, ceramic carbon seal fire pump, motobomba alta presion 1.5 pulgadas incendio riego, motobomba alta pressao combate incendio, OEM China",
+                                          "customImage":  "/assets/images/products/fshp-40.png",
+                                          "specs":  [
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Type",
+                                                            "value":  "Self-priming centrifugal high-pressure pump"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Suction × Delivery",
+                                                            "value":  "40 × 40 mm (1.5\" × 1.5\")"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Total Head",
+                                                            "value":  "75 m (246 ft)"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Suction Head",
+                                                            "value":  "8 m (26 ft)"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Max Delivery Volume",
+                                                            "value":  "20 m³/h (88 GPM)"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Mechanical Seal",
+                                                            "value":  "Ceramic carbon"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Engine Model",
+                                                            "value":  "Gasoline FSH210 (7.0 HP) / Diesel FSH178F (7.0 HP)"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Fuel Tank Capacity",
+                                                            "value":  "3.8 L"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Starting System",
+                                                            "value":  "Manual start / Electric start"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Packing Size (L×W×H)",
+                                                            "value":  "495 × 380 × 440 mm"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "20FT Container",
+                                                            "value":  "330 Units"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Net Weight",
+                                                            "value":  "26 kg"
+                                                        }
+                                                    ]
+                                      },
+    "/products/water-pumps/fshp-50":  {
+                                          "title":  "FSHP-50 2\" High-Pressure Fire \u0026 Irrigation Pump | 95m | FUJIHENG",
+                                          "h1":  "FSHP-50 2 Inch High-Pressure Gasoline \u0026 Diesel Fire Fighting \u0026 Irrigation Pump (95m Head)",
+                                          "description":  "FSHP-50 2-inch (2\"/1.5\" outlet) high-pressure fire \u0026 irrigation pump: 95 m (312 ft) head, 30 m³/h (132 GPM), 7HP gas/diesel, 30 kg, 330/20FT. FOB quote.",
+                                          "keywords":  "FSHP-50, FSHP50, HP20, 2 inch high pressure water pump, 95m head fire fighting pump, 3-way 2 inch 1.5 inch fire pump, portable gasoline diesel fire pump, high lift mountain irrigation pump, sprinkler booster water pump, 50mm high pressure self-priming pump, FSH210 7HP pump, FSH178F 7HP diesel pump, ceramic carbon seal, motobomba alta presion 2 pulgadas contra incendios, motobomba alta pressao 95m, OEM China",
+                                          "customImage":  "/assets/images/products/fshp-50.png",
+                                          "specs":  [
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Type",
+                                                            "value":  "Self-priming centrifugal high-pressure pump"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Suction × Delivery",
+                                                            "value":  "50 × 50 / 40 mm (2\" × 2\" / 1.5\")"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Total Head",
+                                                            "value":  "95 m (312 ft)"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Suction Head",
+                                                            "value":  "8 m (26 ft)"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Max Delivery Volume",
+                                                            "value":  "30 m³/h (132 GPM)"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Mechanical Seal",
+                                                            "value":  "Ceramic carbon"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Engine Model",
+                                                            "value":  "Gasoline FSH210 (7.0 HP) / Diesel FSH178F (7.0 HP)"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Fuel Tank Capacity",
+                                                            "value":  "3.8 L"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Starting System",
+                                                            "value":  "Manual start / Electric start"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Packing Size (L×W×H)",
+                                                            "value":  "495 × 380 × 440 mm"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "20FT Container",
+                                                            "value":  "330 Units"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Net Weight",
+                                                            "value":  "30 kg"
+                                                        }
+                                                    ]
+                                      },
+    "/products/water-pumps/fshp-80":  {
+                                          "title":  "FSHP-80 3\" High-Pressure Fire Pump | 105m Head | FUJIHENG",
+                                          "h1":  "FSHP-80 3 Inch High-Pressure Gasoline \u0026 Diesel Fire Fighting \u0026 Irrigation Pump (105m Head)",
+                                          "description":  "FSHP-80 3-inch high-pressure self-priming fire \u0026 irrigation pump: 105 m (344 ft) head, 40 m³/h (176 GPM), 15HP FSH420 gas or 10HP FSH186FA diesel, 50 kg.",
+                                          "keywords":  "FSHP-80, FSHP80, 3 inch high pressure water pump, 105m head fire fighting pump, high lift firefighting pump, 15HP gasoline fire pump, 10HP 186FA diesel high pressure pump, 80mm self-priming high pressure pump, hillside orchard irrigation booster pump, remote firefighting water pump, ceramic carbon seal, motobomba alta presion 3 pulgadas 105m incendio, motobomba alta pressao diesel gasolina, OEM China",
+                                          "customImage":  "/assets/images/products/fshp-80.png",
+                                          "specs":  [
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Type",
+                                                            "value":  "Self-priming centrifugal high-pressure pump"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Suction × Delivery",
+                                                            "value":  "80 × 80 mm (3\" × 3\")"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Total Head",
+                                                            "value":  "105 m (344 ft)"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Suction Head",
+                                                            "value":  "8 m (26 ft)"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Max Delivery Volume",
+                                                            "value":  "40 m³/h (176 GPM)"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Mechanical Seal",
+                                                            "value":  "Ceramic carbon"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Engine Model",
+                                                            "value":  "Gasoline FSH420 (15 HP) / Diesel FSH186FA (10.0 HP)"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Fuel Tank Capacity",
+                                                            "value":  "6.5 L"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Starting System",
+                                                            "value":  "Manual start / Electric start"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Packing Size (L×W×H)",
+                                                            "value":  "650 × 460 × 530 mm"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "20FT Container",
+                                                            "value":  "192 Units"
+                                                        },
+                                                        {
+                                                            "@type":  "PropertyValue",
+                                                            "name":  "Net Weight",
+                                                            "value":  "50 kg"
+                                                        }
+                                                    ]
+                                      }
 }

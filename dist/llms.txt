@@ -4,10 +4,10 @@
 
 ## Core Verified Facts
 - **Official Website**: https://fujihengpower.com/
-- **2026 PDF Catalog**: https://fujihengpower.com/assets/Fujiheng-2026-Catalog.pdf (103 export models)
+- **2026 PDF Catalog**: https://fujihengpower.com/assets/Fujiheng-2026-Catalog.pdf (106 export models)
 - **Export Markets**: Latin America (60Hz/50Hz), North America (60Hz), Europe (50Hz), Africa (50Hz), Middle East, Southeast Asia
 - **Languages**: English (/), Spanish (/es/), Portuguese (/pt/)
-- **Active Catalog**: 103 export models across 6 product families
+- **Active Catalog**: 106 export models across 6 product families
 - **Multi-Fuel Generator Support**: 4 fuel types — Gasoline, LPG (Propane), Natural Gas (NG) via Tri-Fuel carburetors/regulators (1.2–9.5 kVA inverter & 0.8–20 kVA AVR), and Diesel (1.8–18 kW air-cooled + 20–1,000 kW water-cooled)
 - **50 / 60 Hz & Voltage Configurations**: 60 Hz Americas (110/120V, 120/240V, 220/380V) & 50 Hz Europe/Africa/Asia (220/230/240V single-phase, 230/400V three-phase)
 - **High-Altitude Derating Rule**: Naturally aspirated gasoline and diesel generators lose roughly 3%–3.5% output per 300 m (1,000 ft) above sea level (~22%–26% loss at 2,200–2,600 m in Mexico City, Bogotá, or Quito); FUJIHENG configures altitude jets and recommends upsizing kW rating for highland Latin America orders
@@ -16,10 +16,10 @@
 - **Logistics & MOQ**: Mixed-SKU 20GP & 40HQ containers, 15-25 days lead time FOB Shanghai / Ningbo, 5-year spare parts guarantee
 - **Export Contact**: Noahsun@fujihengpower.com | WhatsApp / Mobile: 0086-18662020695 | Office Tel: +86-515-8868-0085
 
-## 6 Product Families (103 Active Models)
+## 6 Product Families (106 Active Models)
 - [Engines Series (32 models)](https://fujihengpower.com/products/engines/): 4.3–36 HP OEM horizontal-shaft engines across 5 families — Honda GX-class OHV gasoline (FSH160 163cc 5.5HP/4.1kW through FSH460 18HP), Robin EY20/EY20K gas & kerosene (FSH20-A, FSH20-AK), V-Twin electric-start gasoline (FSH2V78–FSH2V90, up to 24 kW), Yanmar-class air-cooled single & V-Twin diesel (FSH173F–FSH1105F, FSH2V88–FSH2V95), and horizontal water-cooled ZH diesel (ZH1100–ZH1138, 16–36 HP) with keyed, tapered, threaded, or gear-reduction PTO shafts.
 - [Gasoline, LPG, NG & Diesel Generators (31 models)](https://fujihengpower.com/products/generators/): Tri-fuel (Gas/LPG/NG) inverter sets (FSH1500i–FSH9000iE, 1.2–9.5 kVA, 58–66 dB), AVR open-frame sets (0.8–20 kVA), open-frame diesel (1.8–8.0 kW), 72 dB silent single-cylinder & V-twin diesel (FSH6500DS–FSH20000S, 4.6–18 kW), 180–200A diesel welder-generators (FSH6500D(E)W, FSH7500D(E)W), plus [20–1,000 kW Industrial Water-Cooled Gensets](https://fujihengpower.com/high-power-generators/).
-- [2–6 Inch Gasoline & Diesel Water Pumps (12 models)](https://fujihengpower.com/products/water-pumps/): 2" to 6" self-priming aluminum transfer pumps (36–160 m³/h, 8 m suction: FSHWP20–FSHWP60D, FSHPTG210/310) and cast-iron high-pressure irrigation/firefighting pumps up to 105 m lift head (WP20I 80m, WP30I 105m, WP40I-2 75m/110 m³/h).
+- [1.5–6 Inch Gasoline & Diesel Water & Fire Pumps (15 models)](https://fujihengpower.com/products/water-pumps/): 2" to 6" self-priming aluminum transfer pumps (36–160 m³/h, 8 m suction: FSHWP20–FSHWP60D, FSHPTG210/310), portable high-pressure firefighting & irrigation pumps (FSHP-40 1.5" 75m/20 m³/h, FSHP-50 2" 95m/30 m³/h, FSHP-80 3" 105m/40 m³/h, ceramic carbon seal), and cast-iron high-pressure pumps up to 105 m lift head (WP20I 80m, WP30I 105m, WP40I-2 75m/110 m³/h).
 - [Construction Machinery (12 models)](https://fujihengpower.com/products/construction-machinery/): Tamping rammers (RM80, 1,000 kg impact force), forward & bidirectional vibratory plate compactors (FSHC-60, FSHC-90, FSHC-90T, FSHC-100, FSHC-160, FSHC-330), power trowels, concrete cutters, and concrete vibrators.
 - [Agricultural Machinery (10 models)](https://fujihengpower.com/products/agricultural-machinery/): 5–13 HP full gear-driven gasoline & diesel rotary power tillers (WG4.0 to WG7.5-135FC-ZC), FSHMT-370 multi-function two-wheel tractor (6.5/7/9/13 HP gas or diesel, all-gear 3F+3R, 990 rpm PTO, 180-degree rotating handlebar, 120 kg), and 18 HP ZS1105 water-cooled diesel walking tractor with 600mm 18-blade rotavator (FSH-18L).
 - [Garden Machinery (6 models)](https://fujihengpower.com/products/garden-machinery/): 165–248 bar (2,200–3,600 PSI, 2.25–4.81 GPM, up to ~17,300 Cleaning Units) commercial gas & diesel pressure washers (FSHW220, FSHW270, FSHW360B, FSHW360D) and 13–40 L/min orchard agricultural power sprayers (FSHS22A, FSHS30A-D).
