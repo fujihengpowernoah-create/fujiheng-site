@@ -2510,7 +2510,7 @@ $homeNewsRows
     }
 
     $catGuideStrip = if ($mainCat -eq 'water-pumps') {
-      "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>Tools &amp; Guides:</strong> <a href=`"$p/water-pump-sizing-calculator/`" class=`"text-link`">Water Pump Sizing Calculator ›</a> <a href=`"$p/guides/how-to-choose-a-water-pump-size/`" class=`"text-link`">How to Choose a Pump Size (2–6&quot;) ›</a> <a href=`"$p/guides/water-pump-total-head-vs-flow-rate/`" class=`"text-link`">Total Head vs. Flow Rate ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"PUMP-LIST-RFQ`" data-name=`"2–6 Inch Water Pumps Factory Quote`" data-spec=`"Specify Head (m/ft), Flow (m³/h or GPM), Fuel &amp; Port`">Request Pump Quote</button></div>"
+      "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>Tools &amp; Guides:</strong> <a href=`"$p/water-pump-sizing-calculator/`" class=`"text-link`">Water Pump Sizing Calculator ›</a> <a href=`"$p/guides/how-to-choose-a-water-pump-size/`" class=`"text-link`">How to Choose a Pump Size (1.5–6&quot;) ›</a> <a href=`"$p/guides/seawater-alkaline-diesel-chemical-pump-guide/`" class=`"text-link`">Seawater, Alkaline &amp; Diesel Chemical Pump Guide ›</a> <a href=`"$p/guides/water-pump-total-head-vs-flow-rate/`" class=`"text-link`">Total Head vs. Flow Rate ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"PUMP-LIST-RFQ`" data-name=`"1.5–6 Inch Water, Fire &amp; Chemical Pumps Quote`" data-spec=`"Specify Fluid, Head (m/ft), Flow (m³/h or GPM), Fuel &amp; Port`">Request Pump Quote</button></div>"
     } elseif ($mainCat -eq 'generators') {
       "<div style=`"max-width:1280px;margin:0 auto 24px;padding:14px 20px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center;font-size:14px;`"><div style=`"display:flex;flex-wrap:wrap;gap:14px;align-items:center;`"><strong>Tools &amp; Guides:</strong> <a href=`"$p/generator-sizing-calculator/`" class=`"text-link`">50/60 Hz Sizing Calculator ›</a> <a href=`"$p/guides/lpg-vs-natural-gas-vs-gasoline-generators/`" class=`"text-link`">LPG vs. NG vs. Gasoline ›</a> <a href=`"$p/guides/silent-vs-open-frame-diesel-generators/`" class=`"text-link`">Silent vs. Open Diesel ›</a> <a href=`"$p/high-power-generators/`" class=`"text-link`">20–1,000 kW Industrial ›</a></div><button class=`"pill-btn pill-dark add-quote`" style=`"padding:8px 18px;font-size:13px;`" data-id=`"GEN-LIST-RFQ`" data-name=`"Gasoline, LPG, NG &amp; Diesel Generator Quote`" data-spec=`"50/60 Hz · Specify Fuel (Gas/LPG/NG/Diesel), kW &amp; Voltage`">Request Datasheets &amp; Quote</button></div>"
     } elseif ($mainCat -eq 'engines') {
@@ -2749,6 +2749,12 @@ $homeNewsRows
       title = 'OEM Engine PTO Shaft Guide: Keyed, Tapered & Gear | FUJIHENG'
       h1 = 'OEM Engine PTO Shaft & Mounting Guide: Keyed, Tapered, Threaded & Reduction'
       description = 'Match horizontal engine PTO shafts (Q/S keyed, V/T tapered, P threaded, 2:1/6:1 reduction), CCW rotation, and GX/EY20/186F mounting footprints for OEM.'
+    },
+    [pscustomobject]@{
+      path = '/guides/seawater-alkaline-diesel-chemical-pump-guide'
+      title = 'Seawater, Alkaline & Diesel Chemical Pump Selection | FUJIHENG'
+      h1 = 'How to Choose & Operate a Corrosion-Resistant Pump for Seawater, Alkaline Water & Diesel'
+      description = 'Choose eco-plastic chemical pumps (FSHTB-50/80) over aluminum for seawater, alkaline water & diesel transfer—plus seal selection, flushing & safety rules.'
     }
   )
   $allGuides = @($guides) + @($extraGuides)
@@ -3203,6 +3209,114 @@ $homeNewsRows
     </ul>
     <p>Also read our dedicated comparison guides: <a href="$p/guides/ey20-engine-replacement/" class="text-link">Robin EY20 Replacement Guide</a>, <a href="$p/guides/gx160-vs-186f/" class="text-link">GX160 (163 cc) vs. 186F Diesel</a>, and <a href="$p/guides/how-to-choose-a-5-5-hp-engine/" class="text-link">How to Choose a 5.5 HP OEM Engine</a>.</p>
 "@
+    } elseif ($g.path -eq '/guides/seawater-alkaline-diesel-chemical-pump-guide') {
+      if ($L.code -eq 'es') {
+        $gTitle = 'Bomba Química para Agua de Mar, Alcalina y Diésel | FUJIHENG'
+        $gH1    = 'Cómo Elegir y Usar una Bomba Química para Agua de Mar, Agua Alcalina y Diésel'
+        $gDesc  = 'Guía de bombas anticorrosivas FSHTB-50/80 para agua de mar, soluciones alcalinas, fertilizantes y diésel: materiales, sellos, lavado y seguridad.'
+      } elseif ($L.code -eq 'pt') {
+        $gTitle = 'Bomba Química para Água do Mar, Alcalina e Diesel | FUJIHENG'
+        $gH1    = 'Como Escolher e Operar Bombas Químicas para Água do Mar, Água Alcalina e Diesel'
+        $gDesc  = 'Guia de bombas anticorrosivas FSHTB-50/80 para água do mar, água alcalina, fertilizantes e diesel: materiais, selos e vedações, lavagem e segurança.'
+      } else {
+        $gTitle = 'Seawater, Alkaline & Diesel Chemical Pump Selection | FUJIHENG'
+        $gH1    = 'How to Choose & Operate a Corrosion-Resistant Pump for Seawater, Alkaline Water & Diesel'
+        $gDesc  = 'Choose eco-plastic chemical pumps (FSHTB-50/80) over aluminum for seawater, alkaline water & diesel transfer—plus seal selection, flushing & safety rules.'
+      }
+      $gExtra = @"
+    <h2>Quick Answer: Why Standard Aluminum Pumps Fail on Corrosive Fluids</h2>
+    <p>Standard die-cast aluminum transfer pumps (<a href="$p/products/water-pumps/fshwp20/" class="text-link">FSHWP20</a>–<a href="$p/products/water-pumps/fshwp60d/" class="text-link">FSHWP60D</a>) and cast-iron high-pressure pumps (<a href="$p/products/water-pumps/wp20i/" class="text-link">WP20I</a>–<a href="$p/products/water-pumps/wp40i-2/" class="text-link">WP40I-2</a>) are designed for clean fresh water. Pumping <strong>seawater, brine, alkaline solutions, liquid fertilizers, or corrosive fluids</strong> through bare aluminum causes rapid pitting corrosion, seized impellers, and premature mechanical seal leaks. Switch to an <strong>eco-friendly corrosion-resistant engineering plastic chemical pump</strong> (<a href="$p/products/water-pumps/fshtb-50/" class="text-link">FSHTB-50</a> 2&quot; or <a href="$p/products/water-pumps/fshtb-80/" class="text-link">FSHTB-80</a> 3&quot;) matched with the correct elastomer seal for your exact liquid.</p>
+
+    <h2>1. Fluid Compatibility Matrix: Pump Housing &amp; Seal Selection</h2>
+    <p>Before selecting a pump for coastal, agricultural, industrial, or fuel-yard duty, verify both the <strong>pump volute material</strong> and the <strong>internal mechanical seal / O-ring elastomer</strong> against the target medium:</p>
+    <div style="overflow-x:auto;">
+      <table class="spec-sheet" style="margin:24px 0;">
+        <thead>
+          <tr>
+            <th>Liquid / Medium</th>
+            <th>Standard Aluminum (FSHWP)</th>
+            <th>Cast-Iron (WP)</th>
+            <th>Eco-Plastic Chemical (FSHTB-50/80)</th>
+            <th>Seal / Safety Requirement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Seawater / Brine / Aquaculture</strong></td>
+            <td>Not recommended (rapid salt pitting)</td>
+            <td>Short life without flush (rusting)</td>
+            <td><strong>Recommended</strong> (corrosion-free plastic)</td>
+            <td>Flush 2–3 min with fresh water after every use to prevent salt crystals.</td>
+          </tr>
+          <tr>
+            <td><strong>Alkaline Water &amp; Liquid Fertilizers (UAN / NPK)</strong></td>
+            <td>Avoid (alkali attacks aluminum rapidly)</td>
+            <td>Limited (depends on pH)</td>
+            <td><strong>Recommended</strong> (chemical-resistant body)</td>
+            <td>Confirm <strong>EPDM</strong> O-ring/seal compatibility with liquid pH &amp; concentration.</td>
+          </tr>
+          <tr>
+            <td><strong>Diesel Fuel &amp; Light Oils</strong></td>
+            <td>Verify seal (standard NBR may swell)</td>
+            <td>Confirm seal elastomer</td>
+            <td><strong>Suitable w/ Viton/FKM seal</strong></td>
+            <td>Confirm hydrocarbon-rated elastomer (<strong>Viton/FKM</strong>), outdoor ventilation &amp; spill tray.</td>
+          </tr>
+          <tr>
+            <td><strong>Gasoline, Solvents (&lt;55&deg;C Flashpoint) &amp; Hot Strong Acids</strong></td>
+            <td><strong>Prohibited</strong></td>
+            <td><strong>Prohibited</strong></td>
+            <td><strong>Prohibited</strong></td>
+            <td>Explosion/fire or plastic-softening hazard. Use ATEX/EX-rated or PTFE industrial pumps.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. FUJIHENG Corrosion-Resistant Chemical Pumps: FSHTB-50 vs. FSHTB-80</h2>
+    <p>Both <a href="$p/products/water-pumps/fshtb-50/" class="text-link">FSHTB-50</a> and <a href="$p/products/water-pumps/fshtb-80/" class="text-link">FSHTB-80</a> combine a glossy, eco-friendly corrosion-resistant engineering plastic volute with proven 7.0 HP gasoline or air-cooled diesel power—offering lightweight portability and high container density (330 units per 20FT):</p>
+    <div style="overflow-x:auto;">
+      <table class="spec-sheet" style="margin:24px 0;">
+        <thead>
+          <tr>
+            <th>Specification</th>
+            <th><a href="$p/products/water-pumps/fshtb-50/" class="text-link">FSHTB-50 (2&quot;)</a></th>
+            <th><a href="$p/products/water-pumps/fshtb-80/" class="text-link">FSHTB-80 (3&quot;)</a></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Pump Body Material</strong></td><td>Eco-friendly corrosion-resistant engineering plastic</td><td>Eco-friendly corrosion-resistant engineering plastic</td></tr>
+          <tr><td><strong>Suction &times; Delivery</strong></td><td>50 &times; 50 mm (2&quot; &times; 2&quot;)</td><td>80 &times; 80 mm (3&quot; &times; 3&quot;)</td></tr>
+          <tr><td><strong>Max Delivery Volume</strong></td><td>45 m&sup3;/h (198 GPM)</td><td><strong>65 m&sup3;/h (286 GPM)</strong></td></tr>
+          <tr><td><strong>Total Head / Suction</strong></td><td><strong>37 m (121 ft)</strong> / 8 m (26 ft)</td><td>30 m (98 ft) / 8 m (26 ft)</td></tr>
+          <tr><td><strong>Engine Options (7.0 HP)</strong></td><td>FSH210 Gasoline / FSH178F Diesel</td><td>FSH210 Gasoline / FSH178F Diesel</td></tr>
+          <tr><td><strong>Fuel Tank &amp; Start</strong></td><td>3.8 L · Manual / Electric start</td><td>3.8 L · Manual / Electric start</td></tr>
+          <tr><td><strong>Packing / Net Weight</strong></td><td>515 &times; 375 &times; 415 mm · 29 kg</td><td>515 &times; 375 &times; 415 mm · 32 kg</td></tr>
+          <tr><td><strong>20FT Container Qty</strong></td><td>330 Units</td><td>330 Units</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Four Key Selection Rules Before Ordering</h2>
+    <ol>
+      <li><strong>Match the Wetted Body to the Fluid:</strong> Choose eco-plastic <a href="$p/products/water-pumps/fshtb-50/" class="text-link">FSHTB-50</a> / <a href="$p/products/water-pumps/fshtb-80/" class="text-link">FSHTB-80</a> whenever chloride ions (seawater), alkaline pH (washing solutions, liquid fertilizers), or mild chemical agents contact the pump housing.</li>
+      <li><strong>Confirm Elastomer Seals &amp; O-Rings at RFQ:</strong> Never assume one seal works for every fluid. <strong>EPDM</strong> excels with alkaline water, diluted acids, and fertilizers, while <strong>Viton (FKM)</strong> is required for diesel fuel, kerosene, and light petroleum oils. Always state the exact liquid name and concentration when ordering.</li>
+      <li><strong>Account for Specific Gravity &amp; Temperature Limits:</strong> Keep transferred liquids at or below <strong>50–60&deg;C</strong> to protect thermoplastic housing strength. Concentrated brines and liquid fertilizers (specific gravity &gt; 1.1) draw more shaft horsepower and slightly reduce max flow compared with fresh water.</li>
+      <li><strong>Choose Gasoline (FSH210) vs. Diesel (FSH178F):</strong> Choose the lighter 7.0 HP gasoline engine (<a href="$p/products/engines/fsh210/" class="text-link">FSH210</a>) for intermittent marine, farm, or emergency transfer. Choose the 7.0 HP diesel engine (<a href="$p/products/engines/fsh178f/" class="text-link">FSH178F</a>) for continuous multi-shift operation or marine docks, farms, and fuel yards that already standardize on diesel.</li>
+    </ol>
+
+    <h2>4. Seven Essential Operating &amp; Safety Precautions</h2>
+    <ul>
+      <li><strong>1. Never Run Dry — Always Prime First:</strong> Fill the pump casing completely with clean liquid (or compatible carrier water) through the top priming cap before starting the engine. Dry running overheats and cracks the mechanical seal in under 60 seconds.</li>
+      <li><strong>2. Flush With Clean Fresh Water After Every Shift:</strong> When pumping seawater, alkaline water, or fertilizers, run <strong>2–3 minutes of clean fresh water</strong> through the pump immediately after finishing, then open the bottom drain plug to empty the volute. This prevents salt crystallization, chemical residue hardening, and seal seizure during storage.</li>
+      <li><strong>3. Use Chemical-Resistant Hoses, Strainers &amp; Clamps:</strong> Pair the pump with reinforced non-collapsible suction hose, a bottom strainer basket (to block shells, sand, and debris), and stainless-steel or chemical-resistant plastic couplings—keeping vertical suction lift within <strong>8 m (26 ft)</strong> and all suction joints airtight.</li>
+      <li><strong>4. Strict Fire Safety for Diesel &amp; Light Oils:</strong> Operate engine-driven pumps <strong>outdoors with full ventilation</strong>, keep exhaust mufflers clear of spilled oil, ground transfer lines where static may build, and keep a fire extinguisher on hand. <strong>Never use a standard engine-driven pump for gasoline, ethanol, or low-flashpoint solvents (&lt;55&deg;C).</strong></li>
+      <li><strong>5. Respect Temperature &amp; Solid-Handling Limits:</strong> Avoid pumping hot corrosive chemicals above 50–60&deg;C, abrasive sand/gravel slurries, or concentrated oxidizing acids that exceed eco-plastic chemical resistance.</li>
+      <li><strong>6. Coastal Salt-Spray Protection for Engine &amp; Frame:</strong> Wipe down the black steel roll-cage frame, fasteners, recoil starter bolts, and optional electric-start battery terminals with a dry cloth and light anti-rust spray after coastal or dockside shifts.</li>
+      <li><strong>7. Share Fluid Details Before Container Ordering:</strong> Include fluid name, concentration/pH, liquid temperature, target flow (m&sup3;/h or GPM), total head (m or ft), and preferred engine fuel (gasoline or diesel) so FUJIHENG engineers can verify seal compatibility before production.</li>
+    </ul>
+    <p>Compare all 17 water, high-pressure fire, and chemical pumps on our <a href="$p/products/water-pumps/" class="text-link">1.5–6 Inch Water, Fire &amp; Chemical Pumps</a> catalog page, or test your flow and head directly in the <a href="$p/water-pump-sizing-calculator/" class="text-link">Water Pump Sizing Calculator</a>.</p>
+"@
     } else {
       $gTitle = 'Buying from a Chinese Engine Manufacturer: 7-Point Audit Checklist | FUJIHENG'
       $gH1    = 'How to Qualify a Chinese Engine & Generator Factory: 7-Point Checklist'
@@ -3218,19 +3332,19 @@ $homeNewsRows
     <p>Learn more <a href="$p/about/" class="text-link">About FUJIHENG Factory (Est. 2011)</a> or explore our <a href="$p/customization/" class="text-link">Private-Label OEM Program</a>.</p>
 "@
     }
-    $isPumpGuide = ($g.path -like '*water-pump*')
+    $isPumpGuide = ($g.path -like '*water-pump*' -or $g.path -like '*chemical-pump*')
     $gCalloutHtml = if ($isPumpGuide) {
       @"
     <div class="article-callout">
-      <strong>Water Pump Sizing &amp; Quote Checklist</strong>
-      <p style="margin:8px 0 0;">Send your required total head (m), target flow rate (m&sup3;/h or GPM), pipe size (2&quot;–6&quot;), fuel preference (gasoline or diesel), and destination port to get matched model recommendations and 20GP/40HQ loading figures.</p>
+      <strong>Water, Fire &amp; Chemical Pump Sizing Checklist</strong>
+      <p style="margin:8px 0 0;">Send your target fluid (fresh water, seawater, alkaline liquid, or diesel), required total head (m), flow rate (m&sup3;/h or GPM), pipe size (1.5&quot;–6&quot;), fuel preference, and destination port to get matched model &amp; seal recommendations plus 20FT/40HQ loading figures.</p>
     </div>
-    <h2>Explore Matching Water Pumps</h2>
-    <p>Review exact flow, head, suction lift, weight, and 20FT container loading across all 12 FUJIHENG gasoline and diesel water pump models.</p>
+    <h2>Explore Matching Pumps ($cntPump Active Models)</h2>
+    <p>Review exact flow, head, suction lift, weight, material, and 20FT container loading across all $cntPump FUJIHENG gasoline and diesel water, high-pressure fire, and chemical pumps.</p>
     <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px;">
-      <a href="$p/water-pump-sizing-calculator/" class="pill-btn pill-dark">Open Water Pump Sizing Calculator ›</a>
-      <a href="$p/products/water-pumps/" class="pill-btn pill-outline-dark">Browse 2–6 Inch Water Pumps (12 Models)</a>
-      <button class="pill-btn pill-outline-dark add-quote" data-id="PUMP-SIZING-RFQ" data-name="Water Pump Sizing &amp; Quote: $(HtmlEsc $gH1)" data-spec="Head, Flow, Fuel &amp; Destination Port">Request Pump Sizing Quote</button>
+      <a href="$p/water-pump-sizing-calculator/" class="pill-btn pill-dark">Open Pump Sizing Calculator ›</a>
+      <a href="$p/products/water-pumps/" class="pill-btn pill-outline-dark">Browse 1.5–6 Inch Pumps ($cntPump Models)</a>
+      <button class="pill-btn pill-outline-dark add-quote" data-id="PUMP-SIZING-RFQ" data-name="Pump Sizing &amp; Quote: $(HtmlEsc $gH1)" data-spec="Fluid, Head, Flow, Fuel &amp; Destination Port">Request Pump Sizing Quote</button>
     </div>
 "@
     } else {
@@ -4370,6 +4484,7 @@ Write-DistFile 'llms.txt' @"
 - [Tamping Rammer vs. Plate Compactor (Soil & kN Guide)]($($cfg.domain)/guides/tamping-rammer-vs-plate-compactor/)
 - [Commercial Gas vs. Diesel Pressure Washers (PSI, GPM & Bar Guide)]($($cfg.domain)/guides/commercial-pressure-washer-psi-gpm-guide/)
 - [OEM Engine PTO Shaft & Mounting Guide (Keyed, Tapered, Threaded & Reduction)]($($cfg.domain)/guides/oem-engine-pto-shaft-and-mounting-guide/)
+- [Seawater, Alkaline Water & Diesel Chemical Pump Selection & Safety Guide]($($cfg.domain)/guides/seawater-alkaline-diesel-chemical-pump-guide/)
 - [OEM Customization & Private Label]($($cfg.domain)/customization/)
 - [Manufacturing, Automated Lines & Certifications]($($cfg.domain)/certifications/)
 - [Direct Factory RFQ & Contact]($($cfg.domain)/contact/)
