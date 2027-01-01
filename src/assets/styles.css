@@ -1988,6 +1988,8 @@ button, input, select, textarea { font-family: inherit; }
 .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
 .cat-pill {
   display: inline-block;
+  background: var(--white);
+  cursor: pointer;
   border: 1px solid var(--border-strong);
   color: var(--ink-secondary);
   padding: 7px 15px;
@@ -2078,10 +2080,40 @@ button, input, select, textarea { font-family: inherit; }
 .pdp-kpi span { font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .pdp-section { max-width: 1120px; margin: 0 auto; padding: 72px 24px; }
 .pdp-section h2 { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 24px; }
-.spec-sheet { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); }
+.spec-sheet { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); table-layout: auto; }
 .spec-sheet tr { border-bottom: 1px solid var(--border); }
 .spec-sheet th { width: 34%; padding: 15px 12px; text-align: left; font-size: 14px; font-weight: 600; }
 .spec-sheet td { padding: 15px 12px; font-family: var(--font-mono); font-size: 14px; color: var(--ink-secondary); }
+.spec-sheet thead th {
+  width: auto;
+  padding: 13px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  background: #f7f8fa;
+  border-bottom: 1.5px solid #d4d4d8;
+  vertical-align: middle;
+  line-height: 1.35;
+  white-space: normal;
+}
+.spec-sheet thead + tbody td {
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.55;
+  padding: 13px 14px;
+  vertical-align: top;
+  color: var(--ink-secondary);
+}
+.spec-sheet thead + tbody td:first-child {
+  white-space: nowrap;
+  font-weight: 600;
+}
+.spec-sheet thead + tbody tr:hover {
+  background: #fafafa;
+}
+@media (max-width: 768px) {
+  [style*="overflow-x"] > .spec-sheet { min-width: 720px; }
+}
 .logistics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .log-box { background: var(--surface); padding: 26px 22px; }
 .log-box small { display: block; font-size: 11px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
