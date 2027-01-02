@@ -324,6 +324,64 @@ if (Test-Path $ovPath) {
 }
 $categories = @($raw | Where-Object { $_.ok -and $_.path -match '^/products/' -and $_.product -eq $null })
 $guides     = @($raw | Where-Object { $_.ok -and $_.path -match '^/guides/' })
+$extraGuides = @(
+  [pscustomobject]@{
+    path = '/guides/lpg-vs-natural-gas-vs-gasoline-generators'
+    title = 'LPG vs. Natural Gas (NG) vs. Gasoline Generators | FUJIHENG'
+    h1 = 'LPG (Propane) vs. Natural Gas (NG) vs. Gasoline Generators: Tri-Fuel Guide'
+    description = 'Compare LPG, Natural Gas (NG), and Gasoline output, storage, fuel cost, and 50/60 Hz Tri-Fuel generator configurations across 1.2–20 kVA models.'
+  },
+  [pscustomobject]@{
+    path = '/guides/high-altitude-generator-engine-sizing'
+    title = 'High-Altitude Generator & Engine Sizing Guide | FUJIHENG'
+    h1 = 'High-Altitude Generator & Engine Derating Guide (1,000–4,000 m)'
+    description = 'Calculate altitude power loss (~3% per 300 m) for gasoline and diesel generators in Mexico City, Bogotá, Quito, and highland export markets.'
+  },
+  [pscustomobject]@{
+    path = '/guides/generator-fuel-consumption-and-noise-chart'
+    title = 'Generator Noise (dB) & Fuel Runtime Chart (1.2–18 kW) | FUJIHENG'
+    h1 = 'Generator Noise Levels (dB), Tank Capacity & Runtime Reference Chart'
+    description = 'Compare real 7m noise ratings (58–80 dB), fuel tanks, and continuous runtime across inverter, open-frame, and silent diesel generators.'
+  },
+  [pscustomobject]@{
+    path = '/guides/silent-vs-open-frame-diesel-generators'
+    title = 'Silent vs. Open-Frame Diesel Generators: 20GP Guide | FUJIHENG'
+    h1 = 'Silent vs. Open-Frame Diesel Generators: Noise, Weight & 20GP Loading'
+    description = 'Compare 72 dB silent canopy diesel sets against 77–80 dB open-frame sets: power output (1.8–18 kW), net weight, 20GP container qty, and B2B buyer fit.'
+  },
+  [pscustomobject]@{
+    path = '/guides/power-tiller-vs-walking-tractor'
+    title = 'Power Tiller vs. 18HP Diesel Walking Tractor Guide | FUJIHENG'
+    h1 = 'Rotary Power Tiller (5–13 HP) vs. 18HP Diesel Walking Tractor: How to Choose'
+    description = 'Compare mid-tine rotary power tillers (100–135 cm, 75–125 kg) against the 18HP ZS1105 walking tractor (600 mm rotavator, 6F+2R gears) by soil and farm size.'
+  },
+  [pscustomobject]@{
+    path = '/guides/tamping-rammer-vs-plate-compactor'
+    title = 'Tamping Rammer vs. Plate Compactor (Soil & kN Guide) | FUJIHENG'
+    h1 = 'Tamping Rammer vs. Plate Compactor: Soil Type, Impact Force & 20GP Guide'
+    description = 'Choose between an 88 kg tamping rammer (RM80) and 10–50 kN forward or reversible plate compactors by soil cohesion, trench width, and 20GP loading.'
+  },
+  [pscustomobject]@{
+    path = '/guides/commercial-pressure-washer-psi-gpm-guide'
+    title = 'Commercial Pressure Washer PSI, GPM & Diesel Guide | FUJIHENG'
+    h1 = 'Commercial Gas vs. Diesel Pressure Washers: PSI, GPM & Bar Sizing Guide'
+    description = 'Compare 2,200–3,600 PSI (165–248 bar) and 2.25–4.81 GPM commercial gas & diesel pressure washers, Cleaning Units (PSI × GPM), and orchard power sprayers.'
+  },
+  [pscustomobject]@{
+    path = '/guides/oem-engine-pto-shaft-and-mounting-guide'
+    title = 'OEM Engine PTO Shaft Guide: Keyed, Tapered & Gear | FUJIHENG'
+    h1 = 'OEM Engine PTO Shaft & Mounting Guide: Keyed, Tapered, Threaded & Reduction'
+    description = 'Match horizontal engine PTO shafts (Q/S keyed, V/T tapered, P threaded, 2:1/6:1 reduction), CCW rotation, and GX/EY20/186F mounting footprints for OEM.'
+  },
+  [pscustomobject]@{
+    path = '/guides/seawater-alkaline-diesel-chemical-pump-guide'
+    title = 'Seawater, Alkaline & Diesel Chemical Pump Selection | FUJIHENG'
+    h1 = 'How to Choose & Operate a Corrosion-Resistant Pump for Seawater, Alkaline Water & Diesel'
+    description = 'Choose eco-plastic chemical pumps (FSHTB-50/80) over aluminum for seawater, alkaline water & diesel transfer—plus seal selection, flushing & safety rules.'
+  }
+)
+$allGuides  = @($guides) + @($extraGuides)
+$cntGuides  = $allGuides.Count
 $apps       = @($raw | Where-Object { $_.ok -and $_.path -match '^/applications/' })
 $newsPath   = Join-Path $root 'src\data\news.json'
 $newsList   = if (Test-Path $newsPath) { @(Get-Content $newsPath -Raw -Encoding UTF8 | ConvertFrom-Json) } else { @() }
@@ -695,7 +753,7 @@ function Render-Layout($L, [string]$canonicalPath, [string]$title, [string]$desc
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=20270101a">
+  <link rel="stylesheet" href="/assets/styles.css?v=20270102a">
   <script type="application/ld+json">$orgSchema</script>
   $extraLdTag
 $analyticsHead
@@ -819,7 +877,7 @@ $analyticsHead
           <ul>
             <li><a href="$p/customization">$($L.nav.custom)</a></li>
             <li><a href="$p/certifications">$($L.nav.mfg)</a></li>
-            <li><a href="$p/guides/">$($L.nav.guides) (7)</a></li>
+            <li><a href="$p/guides/">$($L.nav.guides) ($cntGuides)</a></li>
             <li><a href="$p/applications/standby-and-site-power">$($L.ui.ft.standby)</a></li>
           </ul>
         </div>
@@ -2700,65 +2758,7 @@ $homeNewsRows
     if ($L.code -eq 'en') { Add-SitemapUrl $prod.path }
   }
 
-  # 5. GUIDES INDEX + 11 ENGINEERING GUIDES (7 BASE + 4 HIGH-INTENT B2B GUIDES)
-  $extraGuides = @(
-    [pscustomobject]@{
-      path = '/guides/lpg-vs-natural-gas-vs-gasoline-generators'
-      title = 'LPG vs. Natural Gas (NG) vs. Gasoline Generators | FUJIHENG'
-      h1 = 'LPG (Propane) vs. Natural Gas (NG) vs. Gasoline Generators: Tri-Fuel Guide'
-      description = 'Compare LPG, Natural Gas (NG), and Gasoline output, storage, fuel cost, and 50/60 Hz Tri-Fuel generator configurations across 1.2–20 kVA models.'
-    },
-    [pscustomobject]@{
-      path = '/guides/high-altitude-generator-engine-sizing'
-      title = 'High-Altitude Generator & Engine Sizing Guide | FUJIHENG'
-      h1 = 'High-Altitude Generator & Engine Derating Guide (1,000–4,000 m)'
-      description = 'Calculate altitude power loss (~3% per 300 m) for gasoline and diesel generators in Mexico City, Bogotá, Quito, and highland export markets.'
-    },
-    [pscustomobject]@{
-      path = '/guides/generator-fuel-consumption-and-noise-chart'
-      title = 'Generator Noise (dB) & Fuel Runtime Chart (1.2–18 kW) | FUJIHENG'
-      h1 = 'Generator Noise Levels (dB), Tank Capacity & Runtime Reference Chart'
-      description = 'Compare real 7m noise ratings (58–80 dB), fuel tanks, and continuous runtime across inverter, open-frame, and silent diesel generators.'
-    },
-    [pscustomobject]@{
-      path = '/guides/silent-vs-open-frame-diesel-generators'
-      title = 'Silent vs. Open-Frame Diesel Generators: 20GP Guide | FUJIHENG'
-      h1 = 'Silent vs. Open-Frame Diesel Generators: Noise, Weight & 20GP Loading'
-      description = 'Compare 72 dB silent canopy diesel sets against 77–80 dB open-frame sets: power output (1.8–18 kW), net weight, 20GP container qty, and B2B buyer fit.'
-    },
-    [pscustomobject]@{
-      path = '/guides/power-tiller-vs-walking-tractor'
-      title = 'Power Tiller vs. 18HP Diesel Walking Tractor Guide | FUJIHENG'
-      h1 = 'Rotary Power Tiller (5–13 HP) vs. 18HP Diesel Walking Tractor: How to Choose'
-      description = 'Compare mid-tine rotary power tillers (100–135 cm, 75–125 kg) against the 18HP ZS1105 walking tractor (600 mm rotavator, 6F+2R gears) by soil and farm size.'
-    },
-    [pscustomobject]@{
-      path = '/guides/tamping-rammer-vs-plate-compactor'
-      title = 'Tamping Rammer vs. Plate Compactor (Soil & kN Guide) | FUJIHENG'
-      h1 = 'Tamping Rammer vs. Plate Compactor: Soil Type, Impact Force & 20GP Guide'
-      description = 'Choose between an 88 kg tamping rammer (RM80) and 10–50 kN forward or reversible plate compactors by soil cohesion, trench width, and 20GP loading.'
-    },
-    [pscustomobject]@{
-      path = '/guides/commercial-pressure-washer-psi-gpm-guide'
-      title = 'Commercial Pressure Washer PSI, GPM & Diesel Guide | FUJIHENG'
-      h1 = 'Commercial Gas vs. Diesel Pressure Washers: PSI, GPM & Bar Sizing Guide'
-      description = 'Compare 2,200–3,600 PSI (165–248 bar) and 2.25–4.81 GPM commercial gas & diesel pressure washers, Cleaning Units (PSI × GPM), and orchard power sprayers.'
-    },
-    [pscustomobject]@{
-      path = '/guides/oem-engine-pto-shaft-and-mounting-guide'
-      title = 'OEM Engine PTO Shaft Guide: Keyed, Tapered & Gear | FUJIHENG'
-      h1 = 'OEM Engine PTO Shaft & Mounting Guide: Keyed, Tapered, Threaded & Reduction'
-      description = 'Match horizontal engine PTO shafts (Q/S keyed, V/T tapered, P threaded, 2:1/6:1 reduction), CCW rotation, and GX/EY20/186F mounting footprints for OEM.'
-    },
-    [pscustomobject]@{
-      path = '/guides/seawater-alkaline-diesel-chemical-pump-guide'
-      title = 'Seawater, Alkaline & Diesel Chemical Pump Selection | FUJIHENG'
-      h1 = 'How to Choose & Operate a Corrosion-Resistant Pump for Seawater, Alkaline Water & Diesel'
-      description = 'Choose eco-plastic chemical pumps (FSHTB-50/80) over aluminum for seawater, alkaline water & diesel transfer—plus seal selection, flushing & safety rules.'
-    }
-  )
-  $allGuides = @($guides) + @($extraGuides)
-
+  # 5. GUIDES INDEX + ALL ENGINEERING GUIDES ($cntGuides TOTAL: $($guides.Count) BASE + $($extraGuides.Count) HIGH-INTENT B2B GUIDES)
   $guideCards = ($allGuides | ForEach-Object {
     @"
       <article class="editorial-card">
@@ -4263,7 +4263,7 @@ Write-DistFile '404.html' @"
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/favicon.png">
   <title>404 Page Not Found | FUJIHENG</title>
-  <link rel="stylesheet" href="/assets/styles.css?v=20270101a">
+  <link rel="stylesheet" href="/assets/styles.css?v=20270102a">
 </head>
 <body style="padding-top:0;background:#ffffff;display:flex;align-items:center;justify-content:center;min-height:100vh;">
   <main style="max-width:560px;padding:40px 24px;text-align:center;">

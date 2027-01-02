@@ -2121,7 +2121,10 @@ button, input, select, textarea { font-family: inherit; }
 .dl-bar { margin-top: 28px; background: var(--surface); padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
 
 /* Article / Guide */
-.article-wrap { max-width: 820px; margin: 0 auto; padding: 64px 24px 96px; }
+.article-wrap { max-width: 940px; margin: 0 auto; padding: 64px 24px 96px; }
+.article-wrap .spec-sheet thead th,
+.article-wrap .spec-sheet thead + tbody td { padding: 11px 12px; font-size: 13px; }
+.article-wrap .spec-sheet thead + tbody td:first-child { white-space: normal; min-width: 130px; }
 .article-wrap h2 { font-size: 24px; font-weight: 600; margin: 36px 0 12px; }
 .article-wrap p { font-size: 16px; color: var(--ink-secondary); line-height: 1.75; margin-bottom: 16px; }
 .article-callout { background: var(--surface); padding: 28px; margin: 32px 0; border-left: 3px solid var(--ink); }
